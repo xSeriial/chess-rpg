@@ -1,0 +1,161 @@
+"""Tests for the workflow rules and the Claude hooks."""
+
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = os.path.realpath(os.path.join(os.path.dirname(__file__), "..", ".."))
+HOOKS = os.path.join(ROOT, ".claude", "hooks")
+sys.path[:0] = [os.path.join(ROOT, "tools"), HOOKS]
+
+import branch_policy as policy  # noqa: E402
+import guard_bash  # noqa: E402
+import post_edit  # noqa: E402
+
+
+class PolicyTest(unittest.TestCase):
+    def test_branch_names(self):
+        for name in ("feat/#12_grid_movement", "docs/#3_readme", "ci/#100_cache_2"):
+            self.assertIsNone(policy.branch_error(name), name)
+        for name in ("main", "develop", "", "feat/12_x", "feat/#12", "feat/#12_Big", "claude/foo", "feature/#1_x"):
+            self.assertIsNotNone(policy.branch_error(name), name)
+
+    def test_commit_subjects(self):
+        for subject in ("feat: add board (#12)", "fix(chess)!: castling (#12)"):
+            self.assertIsNone(policy.subject_error(subject, 12), subject)
+        for subject in ("add board", "feat: add board", "feat: add board (#13)", f"feat: {'x' * 80} (#12)"):
+            self.assertIsNotNone(policy.subject_error(subject, 12), subject)
+
+    def test_code_needs_tests(self):
+        code, test = "src/chess/board.gd", "test/test_board.gd"
+        self.assertIsNotNone(policy.tests_error("feat/#1_x", [code]))
+        self.assertIsNone(policy.tests_error("feat/#1_x", [code, test]))
+        self.assertIsNone(policy.tests_error("refactor/#1_x", [code]))
+        self.assertIsNone(policy.tests_error("feat/#1_x", ["README.md"]))
+
+    def test_pull_requests(self):
+        def errors(base="develop", head="feat/#1_x", title="feat: x (#1)", files=("README.md",), same=True, state="open"):
+            return policy.pr_errors(base, head, title, list(files), same, lambda _: state)
+
+        self.assertEqual(errors(), [])
+        self.assertEqual(errors(head="xSeriial-patch-1", title="Update", files=["TASK.md"]), [])
+        self.assertEqual(errors(base="main", head="develop"), [])
+        self.assertTrue(errors(base="main"))
+        self.assertTrue(errors(base="main", head="develop", same=False))
+        self.assertTrue(errors(title="Add x"))
+        self.assertTrue(errors(files=["src/a.gd"]))
+        for state in ("closed", "missing", None):
+            self.assertTrue(errors(state=state), state)
+
+
+class GuardBashTest(unittest.TestCase):
+    def test_blocked(self):
+        for command in (
+            "git push origin main",
+            "git push -u origin HEAD:develop",
+            "git push origin +feat/#1_x:refs/heads/main",
+            "git push --all",
+            "cd /x && git -C /y push origin develop",
+            "git commit --no-verify -m 'x'",
+            "git commit -nm x",
+            "git push --no-verify",
+            "git config core.hooksPath /dev/null",
+            "git -c core.hooksPath=/dev/null commit -m x",
+            "gh pr merge 3 --squash",
+            "gh api -X PUT repos/o/r/pulls/3/merge -f merge_method=squash",
+            "gh api -X PUT repos/o/r/pulls/3/ccr/auto_merge",
+            "gh api repos/o/r/merges -f base=main -f head=x",
+            "gh api -X PATCH repos/o/r/git/refs/heads/main -f sha=1",
+            "curl -X PUT https://api.github.com/repos/o/r/pulls/3/merge",
+            "bash -c 'git push origin main'",
+            "true\ngit push origin main",
+        ):
+            self.assertIsNotNone(guard_bash.check_command(command), command)
+
+    def test_allowed(self):
+        for command in (
+            "git push -u origin 'feat/#1_main_menu'",
+            "git push",
+            "git fetch origin develop",
+            "git switch -c 'feat/#2_x' origin/develop",
+            "git merge origin/develop",
+            "git commit -m 'docs: explain gh pr merge and git push origin main (#1)'",
+            "git commit -F - <<'EOF'\ndocs: x (#1)\n\ngit push origin main\nEOF",
+            "git config core.hooksPath",
+            "git config core.hooksPath .githooks",
+            "gh api repos/o/r/pulls/3/merge",
+            "gh api repos/o/r/pulls -f base=develop -f head=x",
+            "git log -n 3 main",
+            "echo it's fine",
+        ):
+            self.assertIsNone(guard_bash.check_command(command), command)
+
+
+class HookProcessTest(unittest.TestCase):
+    """Runs the hooks the way Claude Code does, in a temporary copy of the repository."""
+
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.repo = os.path.join(os.path.realpath(temp.name), "repo")
+        for folder in (".claude", "tools"):
+            subprocess.run(["mkdir", "-p", self.repo], check=True)
+            subprocess.run(["cp", "-r", os.path.join(ROOT, folder), self.repo], check=True)
+        subprocess.run(["git", "init", "-q", "-b", "develop", self.repo], check=True)
+
+    def switch(self, branch, issue_open=True):
+        subprocess.run(["git", "symbolic-ref", "HEAD", f"refs/heads/{branch}"], cwd=self.repo, check=True)
+        if issue_open:
+            marker = f"open_issue_{policy.branch_issue(branch)}"
+            with open(os.path.join(self.repo, ".git", marker), "w", encoding="utf-8"):
+                pass
+
+    def hook(self, name, tool, **tool_input):
+        env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+        result = subprocess.run(
+            [sys.executable, os.path.join(self.repo, ".claude", "hooks", name)],
+            input=json.dumps({"tool_name": tool, "tool_input": tool_input}),
+            capture_output=True, text=True, check=True, env=env,
+        )
+        if not result.stdout:
+            return "allow"
+        return json.loads(result.stdout)["hookSpecificOutput"]["permissionDecision"]
+
+    def edit(self, path):
+        return self.hook("guard_edit.py", "Write", file_path=os.path.join(self.repo, path))
+
+    def test_edit_needs_issue_branch(self):
+        self.assertEqual(self.edit("src/new/a.gd"), "deny")
+        self.switch("claude/foo", issue_open=False)
+        self.assertEqual(self.edit("README.md"), "deny")
+        self.switch("feat/#1_x")
+        self.assertEqual(self.edit("src/new/a.gd"), "allow")
+
+    def test_edit_outside_the_repository(self):
+        self.assertEqual(self.hook("guard_edit.py", "Write", file_path="/tmp/other/a.txt"), "allow")
+
+    def test_merge_switch(self):
+        self.switch("feat/#1_x")
+        self.assertEqual(self.edit(".claude/workflow.json"), "ask")
+        merge = {"command": "gh pr merge 1"}
+        self.assertEqual(self.hook("guard_bash.py", "Bash", **merge), "deny")
+        self.assertEqual(self.hook("guard_bash.py", "mcp__github__merge_pull_request"), "deny")
+        with open(os.path.join(self.repo, ".claude", "workflow.json"), "w", encoding="utf-8") as file:
+            json.dump({"allow_agent_merge": True}, file)
+        self.assertEqual(self.hook("guard_bash.py", "Bash", **merge), "allow")
+
+
+class PostEditTest(unittest.TestCase):
+    def test_finds_matching_tests(self):
+        own = "test/test_project_integrity.gd"
+        self.assertEqual(post_edit.tests_for(own), [own])
+        self.assertEqual(post_edit.tests_for("src/a/project_integrity.gd"), [own])
+        self.assertEqual(post_edit.tests_for("src/a/unknown.gd"), [])
+        self.assertEqual(post_edit.tests_for("src/a/project_integrity.tscn"), [])
+
+
+if __name__ == "__main__":
+    unittest.main()
