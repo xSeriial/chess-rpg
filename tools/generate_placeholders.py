@@ -100,6 +100,12 @@ def cursor():
     return image
 
 
+def advance_arrow():
+    image = new(8, 8)
+    ImageDraw.Draw(image).polygon(((0, 2), (7, 2), (4, 5), (3, 5)), fill=INK)
+    return image
+
+
 def title_background():
     image = new(240, 160, "#5098e0")
     image.paste("#78c850", (0, 112, 240, 160))
@@ -122,6 +128,7 @@ PLACEHOLDERS = {
     "boards/classic.png": chess_board,
     "ui/text_box.png": text_box,
     "ui/cursor.png": cursor,
+    "ui/advance_arrow.png": advance_arrow,
     "ui/title_background.png": title_background,
     "ui/title_logo.png": title_logo,
 }
