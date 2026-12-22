@@ -18,4 +18,11 @@ Use PNG with a transparent background, few colours and no smoothing.
 
 `tools/generate_placeholders.py` creates missing placeholders. It never changes existing files.
 
+## Add a theme
+Each theme has its own tile sheet in `tiles/`, and a map can use several of them.
+1. Add `tiles/<theme>.png` with 16x16 tiles, a row in the table above and a placeholder in the generator.
+2. Open `src/overworld/tiles.tres` in Godot, add the sheet as an atlas source and create its tiles.
+3. Tick the custom data `solid` for tiles that block the player.
+
+## Font
 The font is Press Start 2P, always used at 8 pixels or a multiple. Its licence is in `fonts/OFL.txt`.
