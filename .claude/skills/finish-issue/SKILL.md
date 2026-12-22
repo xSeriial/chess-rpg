@@ -16,5 +16,5 @@ description: Test, review and open the pull request for the current issue branch
    - GitHub uses title and body as the squash commit, so keep both clean.
 5. **Watch.** Subscribe to the pull request if the tool exists. Fix failing CI and review comments with new commits, and update title and body if the change grew.
 6. **Merge.** Read `allow_agent_merge` in `.claude/workflow.json`.
-   - `false`: never merge. Give the user the link and the squash title, then stop.
+   - `false`: never merge. Give the user the link and the squash title, then wait for the merge.
    - `true`: squash merge once the review passed and `lint`, `test` and `policy` are green.

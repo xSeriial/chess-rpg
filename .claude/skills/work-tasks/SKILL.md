@@ -19,6 +19,6 @@ One session handles one task, so each task starts with a fresh context. GitHub a
 4. **Tick** the item in `TASK.md` as `- [x] ... (#N)`, on the same branch.
 5. **Finish** with the `finish-issue` skill.
 6. **Stay with the pull request** until it is merged. Fix failing CI and review comments. Step 6 of `finish-issue` decides who merges.
-7. **Stop after the merge.** Delete the local branch and name the next open item. Tell the user to start a new session with `/work-tasks` for it. Do not start it here, unless the user asks for it in this session.
+7. **Stop after the merge.** Run `git fetch origin`, `git switch --detach origin/develop` and delete the local branch. Name the next open item. Tell the user to start a new session with `/work-tasks` for it. Do not start it here, unless the user asks for it in this session.
 
 Do not add new tasks on your own. Suggest them to the user.
