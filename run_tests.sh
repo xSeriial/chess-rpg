@@ -6,6 +6,25 @@
 set -uo pipefail
 cd "$(dirname "$0")" || exit 1
 
+# GUT silently skips files it does not recognise as tests.
+bad=0
+while IFS= read -r file; do
+	if [[ "$(basename "$file")" != test_* ]]; then
+		grep -q '^extends GutTest' "$file" && { echo "run_tests: $file must be named test_*.gd" >&2; bad=1; }
+	elif ! grep -qE '^\s*func test_' "$file"; then
+		echo "run_tests: $file has no test functions" >&2
+		bad=1
+	fi
+done < <(find test -name '*.gd')
+for file in "$@"; do
+	[ -f "$file" ] || { echo "run_tests: $file does not exist" >&2; bad=1; }
+done
+[ "$bad" -eq 0 ] || exit 1
+
+# An endless loop in a test must not hang the hooks.
+limit=()
+command -v timeout >/dev/null && limit=(timeout 600)
+
 log="$(mktemp)"
 trap 'rm -f "$log"' EXIT
 
@@ -25,7 +44,7 @@ else
 	args=(-gdir=res://test -ginclude_subdirs)
 fi
 
-godot --headless -s addons/gut/gut_cmdln.gd "${args[@]}" -gexit -gdisable_colors 2>&1 | tee "$log"
+"${limit[@]}" godot --headless -s addons/gut/gut_cmdln.gd "${args[@]}" -gexit -gdisable_colors 2>&1 | tee "$log"
 status=${PIPESTATUS[0]}
 
 # GUT exits 0 in these cases although tests were skipped.
