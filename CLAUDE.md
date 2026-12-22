@@ -7,7 +7,7 @@ A chess learning game in Godot 4.8 (GDScript) that plays like a GBA monster-coll
 ## Workflow
 Issue first. Nothing is changed without an issue and its branch. Hooks and CI enforce this. The only exception is a pull request by the user that changes just `TASK.md`.
 
-1. `start-issue`: create the issue and the branch `type/#N_name`, e.g. `feat/#12_grid_movement`.
+1. `start-issue`: create the issue and the branch `type/N-name`, e.g. `feat/12-grid-movement`.
 2. Build it with tests. Commit atomically with `commit`.
 3. `finish-issue`: tests, `gba-godot-reviewer`, pull request to `develop`.
 4. The user squash merges. Then the next task starts.

@@ -18,9 +18,10 @@ import post_edit  # noqa: E402
 
 class PolicyTest(unittest.TestCase):
     def test_branch_names(self):
-        for name in ("feat/#12_grid_movement", "docs/#3_readme", "ci/#100_cache_2"):
+        for name in ("feat/12-grid-movement", "docs/3-readme", "ci/100-cache-2"):
             self.assertIsNone(policy.branch_error(name), name)
-        for name in ("main", "develop", "", "feat/12_x", "feat/#12", "feat/#12_Big", "claude/foo", "feature/#1_x"):
+        for name in ("main", "develop", "", "feat/12_x", "feat/#12_x", "feat/#12-x", "feat/12", "feat/12-", "feat/12-a--b", "feat/12-Big",
+                     "12-x", "claude/foo", "feature/1-x"):
             self.assertIsNotNone(policy.branch_error(name), name)
 
     def test_commit_subjects(self):
@@ -31,14 +32,14 @@ class PolicyTest(unittest.TestCase):
 
     def test_code_needs_tests(self):
         code, test = "src/chess/board.gd", "test/test_board.gd"
-        self.assertIsNotNone(policy.tests_error("feat/#1_x", [code]))
-        self.assertIsNone(policy.tests_error("feat/#1_x", [code, test]))
-        self.assertIsNone(policy.tests_error("refactor/#1_x", [code]))
-        self.assertIsNone(policy.tests_error("feat/#1_x", ["README.md"]))
+        self.assertIsNotNone(policy.tests_error("feat/1-x", [code]))
+        self.assertIsNone(policy.tests_error("feat/1-x", [code, test]))
+        self.assertIsNone(policy.tests_error("refactor/1-x", [code]))
+        self.assertIsNone(policy.tests_error("feat/1-x", ["README.md"]))
 
     def test_pull_requests(self):
         def errors(
-            base="develop", head="feat/#1_x", title="feat: x (#1)", files=("README.md",), kept=None, same=True, state="open"
+            base="develop", head="feat/1-x", title="feat: x (#1)", files=("README.md",), kept=None, same=True, state="open"
         ):
             return policy.pr_errors(base, head, title, list(files), list(files if kept is None else kept), same, lambda _: state)
 
@@ -60,7 +61,7 @@ class GuardBashTest(unittest.TestCase):
         for command in (
             "git push origin main",
             "git push -u origin HEAD:develop",
-            "git push origin +feat/#1_x:refs/heads/main",
+            "git push origin +feat/1-x:refs/heads/main",
             "git push --all",
             "cd /x && git -C /y push origin develop",
             "git commit --no-verify -m 'x'",
@@ -103,10 +104,10 @@ class GuardBashTest(unittest.TestCase):
 
     def test_allowed(self):
         for command in (
-            "git push -u origin 'feat/#1_main_menu'",
+            "git push -u origin 'feat/1-main-menu'",
             "git push",
             "git fetch origin develop",
-            "git switch -c 'feat/#2_x' origin/develop",
+            "git switch -c 'feat/2-x' origin/develop",
             "git merge origin/develop",
             "git commit -m 'docs: explain gh pr merge and git push origin main (#1)'",
             "git commit -F - <<'EOF'\ndocs: x (#1)\n\ngit push origin main\nEOF",
@@ -118,7 +119,7 @@ class GuardBashTest(unittest.TestCase):
             "echo it's fine",
             "git commit -mnew",
             "gh api repos/o/r/issues/1/comments -f body='see /pulls/3/merge'",
-            "gh api -X PUT repos/o/r/contents/a.txt -f 'branch=feat/#1_x'",
+            "gh api -X PUT repos/o/r/contents/a.txt -f 'branch=feat/1-x'",
             "cat .claude/workflow.json",
             "cp .claude/workflow.json /tmp/x",
             "curl -fsSL https://api.github.com/repos/o/r/contents/README.md",
@@ -168,14 +169,14 @@ class HookProcessTest(unittest.TestCase):
         self.assertEqual(self.edit("src/new/a.gd"), "deny")
         self.switch("claude/foo", issue_open=False)
         self.assertEqual(self.edit("README.md"), "deny")
-        self.switch("feat/#1_x")
+        self.switch("feat/1-x")
         self.assertEqual(self.edit("src/new/a.gd"), "allow")
 
     def test_edit_outside_the_repository(self):
         self.assertEqual(self.hook("guard_edit.py", "Write", file_path="/tmp/other/a.txt"), "allow")
 
     def test_merge_switch(self):
-        self.switch("feat/#1_x")
+        self.switch("feat/1-x")
         self.assertEqual(self.edit(".claude/workflow.json"), "ask")
         merge = {"command": "gh pr merge 1"}
         self.assertEqual(self.hook("guard_bash.py", "Bash", **merge), "deny")
@@ -194,7 +195,7 @@ class GitHookTest(unittest.TestCase):
         self.repo = temp.name
         for folder in (".githooks", "tools"):
             subprocess.run(["cp", "-r", os.path.join(ROOT, folder), self.repo], check=True)
-        self.git("init", "-q", "-b", "feat/#1_x")
+        self.git("init", "-q", "-b", "feat/1-x")
         self.git("config", "core.hooksPath", ".githooks")
         self.git("config", "commit.gpgsign", "false")
 

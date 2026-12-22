@@ -13,12 +13,12 @@ Start work on: $ARGUMENTS
    - Body: follow `.github/ISSUE_TEMPLATE/task.md`. Acceptance criteria must be testable. Include one for tests.
    - Label: `enhancement`, `bug` or `documentation`.
    - `gh issue` and `gh pr` do not work in cloud sessions. Always use `gh api`.
-3. **Branch.** Quote the name because of the `#`:
+3. **Branch.** `type/issue-name`:
    ```bash
    git fetch origin develop
-   git switch --no-track -c 'feat/#12_grid_movement' origin/develop
+   git switch --no-track -c feat/12-grid-movement origin/develop
    ```
    - Type: `feat`, `fix`, `docs`, `chore`, `refactor`, `test`, `ci`, `perf`, `style` or `build`.
-   - Name: lowercase words with underscores, at most five.
+   - Name: lowercase words with hyphens, at most five.
    - This also replaces a `claude/...` branch that a cloud session starts on.
 4. Report the issue link and the branch name in one line.
