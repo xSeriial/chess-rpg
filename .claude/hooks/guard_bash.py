@@ -18,7 +18,7 @@ HOOKS = "The git hooks must not be skipped or disabled. Fix what they report."
 HEREDOC_RE = re.compile(r"(<<-?\s*(['\"]?)(\w+)\2[^\n]*)\n.*?\n\s*\3(?=\s|\)|$)", re.S)
 MERGE_URL_RE = re.compile(r"/pulls/[^/\s]+/(merge|ccr/auto_merge)\b|/merges\b")
 REF_URL_RE = re.compile(r"/git/refs/heads/(main|develop)\b")
-METHOD_RE = re.compile(r"(?:-X|--method|--request)[= ]?(\w+)")
+METHOD_RE = re.compile(r"(?:^|\s)(?:-[a-zA-Z]*X|--method|--request)[= ]?(\w+)")
 # Options that make gh and curl send a write request when no method is given.
 WRITE_FLAGS = {
     "gh": re.compile(r"-[fF]|--(field|raw-field|input)\b"),

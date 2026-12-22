@@ -95,6 +95,7 @@ class GuardBashTest(unittest.TestCase):
             "echo '{}' > .claude/workflow.json",
             "cp /tmp/x .claude/workflow.json",
             "gh api --method=PUT repos/o/r/pulls/3/merge",
+            "curl -sX PUT https://api.github.com/repos/o/r/pulls/3/merge",
             "gh api -XPUT repos/o/r/pulls/3/merge",
             "curl -d '{}' https://api.github.com/repos/o/r/merges",
         ):
