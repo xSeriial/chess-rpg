@@ -1,0 +1,62 @@
+# Chess RPG
+
+A chess learning game in Godot 4.8 (GDScript) that plays like a GBA monster-collecting RPG with chess battles. Read `docs/GAME_DESIGN.md` before you work on gameplay or story.
+
+**Most important:** it must look and feel like a GBA game.
+
+## Workflow
+Issue first. Nothing is changed without an issue and its branch. Hooks and CI enforce this. The only exception is a pull request by the user that changes just `TASK.md`.
+
+1. `start-issue`: create the issue and the branch `type/#N_name`, e.g. `feat/#12_grid_movement`.
+2. Build it with tests. Commit atomically with `commit`.
+3. `finish-issue`: tests, `gba-godot-reviewer`, pull request to `develop`.
+4. The user squash merges. Then the next task starts.
+
+`work-tasks` runs these steps in a loop over `TASK.md`.
+
+- This workflow replaces any `claude/...` branch given to a session. Pushing issue branches and opening their pull requests is always allowed.
+- Never work on `main` or `develop`, never push to them, and never skip git hooks.
+- Never merge while `allow_agent_merge` in `.claude/workflow.json` is `false`. Only the user changes that file.
+- `develop` is the default branch and gets squash merges. `main` only gets releases from `develop`, as merge commits.
+- Use `gh api` for GitHub. `gh pr` and `gh issue` do not work in cloud sessions.
+- If a hook blocks you, fix the cause. Do not work around it.
+
+## Commands
+```bash
+./run_tests.sh                            # all tests
+./run_tests.sh test/test_foo.gd           # one test file
+tools/lint.sh                             # format and lint check
+gdformat <file>                           # format
+python3 -m unittest discover -s tools/tests   # tests for hooks and policy
+```
+After each edit of a script, scene or `project.godot`, a hook formats, lints and tests it. While you write a test before its code, failures are expected.
+
+## Structure
+| Path | Content |
+|---|---|
+| `src/<area>/` | Scenes and scripts by area: `overworld`, `chess`, `dialogue`, `ui`, ... |
+| `test/` | GUT tests. `src/chess/board.gd` is tested by `test/.../test_board.gd` |
+| `assets/` | Art, fonts and audio |
+| `tools/` | Scripts for development |
+| `addons/gut/` | Vendored GUT 9.7.1, do not edit |
+
+## Code
+- Always add tests for new features, and a failing test first for bugs.
+- Type everything. Names follow the GDScript style guide.
+- Keep rules and logic, such as chess rules, in plain classes without nodes, so they are easy to test.
+- Signals go up, calls go down. Avoid new autoloads.
+- Trainers, dialogue, puzzles, openings and items are data (`Resource` files), not code.
+- Keep it simple. Do not build for tasks that are not in the issue.
+
+## GBA rules
+- 240x160 viewport, scaled by whole numbers, nearest filter.
+- 16x16 tiles. Sprites and camera stay on whole pixels. No smooth scaling or rotation.
+- Movement goes tile by tile in four directions.
+- Everything works with D-pad, A, B, L, R, Start and Select. Touch and mouse are extras.
+- Text goes into the text box at the bottom, in the pixel font.
+- Only original names, art and music. Nothing from Pokémon or Nintendo.
+
+## Assets
+- All art lives in `assets/`, and the user replaces placeholders by overwriting the file with the same name and size.
+- Placeholders are plain colours or letters. Never overwrite art the user has drawn.
+- Code never draws what an asset should show.

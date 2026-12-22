@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [develop, main]
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [develop, main]
+
+permissions:
+  contents: read
+  issues: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install gdtoolkit==4.8.0
+      - run: tools/lint.sh
+      - run: python -m unittest discover -s tools/tests
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - id: godot
+        run: echo "version=$(cat .godot-version)" >> "$GITHUB_OUTPUT"
+      - id: cache
+        uses: actions/cache@v6
+        with:
+          path: ~/godot
+          key: godot-${{ steps.godot.outputs.version }}
+      - name: Download Godot
+        if: steps.cache.outputs.cache-hit != 'true'
+        env:
+          VERSION: ${{ steps.godot.outputs.version }}
+        run: |
+          name="Godot_v${VERSION}_linux.x86_64"
+          base="https://github.com/godotengine/godot/releases/download/${VERSION}"
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -O "$base/$name.zip" -O "$base/SHA512-SUMS.txt"
+          grep " $name.zip\$" SHA512-SUMS.txt | sha512sum -c -
+          unzip -q "$name.zip"
+          install -D -m 755 "$name" ~/godot/godot
+      - run: echo "$HOME/godot" >> "$GITHUB_PATH"
+      - run: ./run_tests.sh
+
+  policy:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - run: python3 tools/branch_policy.py pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_REF: ${{ github.base_ref }}
+          HEAD_REF: ${{ github.head_ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          PR_TITLE: ${{ github.event.pull_request.title }}

@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Commit subject: type(scope): subject (#issue)
+exec python3 tools/branch_policy.py commit-msg "$1"
