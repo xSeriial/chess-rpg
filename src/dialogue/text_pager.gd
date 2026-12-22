@@ -10,7 +10,7 @@ const ROWS := 2
 static func paginate(texts: Array[String]) -> Array[String]:
 	var pages: Array[String] = []
 	for text in texts:
-		var lines := wrap_lines(text)
+		var lines := wrap_lines(text.strip_edges(false))
 		for start in range(0, lines.size(), ROWS):
 			pages.append("\n".join(lines.slice(start, start + ROWS)))
 	return pages

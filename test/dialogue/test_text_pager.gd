@@ -31,3 +31,7 @@ func test_cuts_words_that_are_longer_than_a_line() -> void:
 
 func test_keeps_line_breaks() -> void:
 	assert_eq(TextPager.wrap_lines("Yes.\nNo."), ["Yes.", "No."] as Array[String])
+
+
+func test_a_trailing_line_break_adds_no_blank_page() -> void:
+	assert_eq(TextPager.paginate(["One\nTwo\n"]), ["One\nTwo"] as Array[String])
