@@ -1,0 +1,61 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://src/dialogue/dialogue_box.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/text_box.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/ui/advance_arrow.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/ui/cursor.png" id="4"]
+
+[node name="DialogueBox" type="CanvasLayer"]
+visible = false
+script = ExtResource("1")
+
+[node name="Frame" type="NinePatchRect" parent="."]
+offset_top = 112.0
+offset_right = 240.0
+offset_bottom = 160.0
+texture = ExtResource("2")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+
+[node name="Text" type="Label" parent="Frame"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 224.0
+offset_bottom = 36.0
+theme_override_colors/font_color = Color(0.1254902, 0.1254902, 0.21960784, 1)
+theme_override_constants/line_spacing = 8
+
+[node name="Arrow" type="TextureRect" parent="Frame"]
+visible = false
+layout_mode = 0
+offset_left = 224.0
+offset_top = 34.0
+offset_right = 232.0
+offset_bottom = 42.0
+texture = ExtResource("3")
+
+[node name="Choices" type="NinePatchRect" parent="."]
+visible = false
+texture = ExtResource("2")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+
+[node name="Labels" type="Label" parent="Choices"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 12.0
+theme_override_colors/font_color = Color(0.1254902, 0.1254902, 0.21960784, 1)
+theme_override_constants/line_spacing = 8
+
+[node name="Cursor" type="TextureRect" parent="Choices"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 12.0
+offset_right = 16.0
+offset_bottom = 20.0
+texture = ExtResource("4")
