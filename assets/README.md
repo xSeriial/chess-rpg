@@ -13,6 +13,7 @@ Use PNG with a transparent background, few colours and no smoothing.
 | `boards/classic.png` | 32x16 | 16x16 squares: light, dark |
 | `ui/text_box.png` | 24x24 | Frame in 8x8 parts. Corners stay, edges and middle stretch |
 | `ui/cursor.png` | 8x8 | Points right |
+| `ui/advance_arrow.png` | 8x8 | Points down, shown when A continues the text |
 | `ui/title_background.png` | 240x160 | Full screen |
 | `ui/title_logo.png` | 160x32 | Game name |
 
