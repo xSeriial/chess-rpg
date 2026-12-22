@@ -27,6 +27,8 @@ Issue first. Nothing is changed without an issue and its branch. Hooks and CI en
 ./run_tests.sh test/test_foo.gd           # one test file
 tools/lint.sh                             # format and lint check
 gdformat <file>                           # format
+tools/screenshot.sh <scene> <out.png>     # render a scene at 240x160
+tools/generate_placeholders.py            # create missing placeholder art
 python3 -m unittest discover -s tools/tests   # tests for hooks and policy
 ```
 After each edit of a script, scene or `project.godot`, a hook formats, lints and tests it. While you write a test before its code, failures are expected.
@@ -57,6 +59,7 @@ After each edit of a script, scene or `project.godot`, a hook formats, lints and
 - Only original names, art and music. Nothing from Pokémon or Nintendo.
 
 ## Assets
-- All art lives in `assets/`, and the user replaces placeholders by overwriting the file with the same name and size.
+- All art lives in `assets/`. Names, sizes and layouts are in `assets/README.md`. Add new files there and to the placeholder generator.
+- The user replaces placeholders by overwriting the file with the same name and size.
 - Placeholders are plain colours or letters. Never overwrite art the user has drawn.
 - Code never draws what an asset should show.
