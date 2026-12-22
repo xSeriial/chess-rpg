@@ -23,7 +23,7 @@ done
 
 # An endless loop in a test must not hang the hooks.
 limit=()
-command -v timeout >/dev/null && limit=(timeout 240)
+command -v timeout >/dev/null && limit=(timeout 120)
 
 log="$(mktemp)"
 trap 'rm -f "$log"' EXIT
@@ -46,6 +46,7 @@ fi
 
 "${limit[@]}" godot --headless -s addons/gut/gut_cmdln.gd "${args[@]}" -gexit -gdisable_colors 2>&1 | tee "$log"
 status=${PIPESTATUS[0]}
+[ "$status" -eq 124 ] && echo "run_tests: time limit reached" >&2
 
 # GUT exits 0 in these cases although tests were skipped.
 if grep -qE 'Ignoring script|could not be loaded|Nothing was run|Parse Error' "$log"; then
