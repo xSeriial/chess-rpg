@@ -1,0 +1,39 @@
+# Game design
+
+A rough outline that grows bit by bit.
+
+## Idea
+A multi-platform game for learning and improving at chess. It plays like the old GBA monster-collecting RPGs: the player explores a pixel-art world, but battles are chess games with the normal rules of chess.
+
+## Look and feel
+This is the most important requirement: it must look and feel like a GBA RPG.
+- 240x160 pixels, scaled only by whole numbers
+- 16x16 tiles, top-down view, small colour palettes
+- Step-by-step movement on a grid in four directions
+- Text box at the bottom, menus with a cursor, short fades and battle transitions
+- Playable with D-pad, A, B, L, R, Start and Select
+- Own names, art and music. Nothing is taken from Pokémon or Nintendo
+
+## World
+- **Trainers:** many difficulty levels. The first ones are very easy, later ones get harder step by step.
+- **Arenas:** extra hard leaders. Each is weak to certain openings, which the player can learn shortly before the arena.
+- **Teachers:** people around the map who teach openings and strategies.
+- **School:** the fixed place to learn mating patterns and other basics.
+- **Puzzles:** challenges that give money or random items.
+- **Shop:** sells random chess pieces, accessories and battle items.
+
+## Items
+- **Cosmetics:** chess pieces, board styles and clothing accessories in different rarities. They only change the look.
+- **Hints:** give an engine recommendation during a game.
+- **Drawbacks:** can be applied after making a bad move.
+
+## Story
+1. **Small town.** The player's best friend tells them about a game called chess and plays against them. The friend is really bad, which motivates the player to get into it.
+2. **School days.** Each day has one class, such as maths or chemistry. Answering 3 simple questions passes it. Then comes the chess club, where the player freely learns openings or plays other students. After a match the player can go to bed, which starts the next day.
+3. **Discovery.** This repeats until the player beats the best player in school. A talent scout notices, and the world opens up.
+4. **Journey.** Trainers, cities and arenas.
+5. **Championship.** The final competition against the best chess player.
+
+## Open questions
+- Own chess engine or Stockfish? Stockfish is GPL, which affects distribution and app stores.
+- What exactly does a drawback do: take back the move, or give the opponent a handicap?

@@ -1,2 +1,26 @@
-# chess-rpg
-A GBA style story game to learn and improve in chess.
+# Chess RPG
+
+A story game in classic GBA style that teaches chess. Explore a pixel-art world, meet trainers and battle them on the chessboard.
+
+Built with [Godot 4.8](https://godotengine.org). In early development.
+
+## Run
+```bash
+godot --path .
+```
+
+## Test
+```bash
+./run_tests.sh
+```
+
+## Contribute
+Every change starts with an issue. Set up once:
+```bash
+pip install gdtoolkit==4.8.0
+git config core.hooksPath .githooks
+```
+
+- [Game design](docs/GAME_DESIGN.md)
+- [Workflow and conventions](CLAUDE.md)
+- [Open tasks](TASK.md)
