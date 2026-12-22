@@ -3,4 +3,10 @@
 set -euo pipefail
 python3 tools/branch_policy.py branch
 mapfile -t files < <(git diff --cached --name-only --diff-filter=ACMR -- '*.gd' ':!addons/')
-[ ${#files[@]} -eq 0 ] || tools/lint.sh "${files[@]}"
+[ ${#files[@]} -gt 0 ] || exit 0
+
+# Lint the staged content, which can differ from the working tree.
+staged="$(mktemp -d)"
+trap 'rm -rf "$staged"' EXIT
+git checkout-index --prefix="$staged/" -- "${files[@]}"
+tools/lint.sh "${files[@]/#/$staged/}"

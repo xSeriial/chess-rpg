@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# No local merges into main or develop.
+exec python3 tools/branch_policy.py branch

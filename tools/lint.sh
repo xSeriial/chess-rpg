@@ -5,7 +5,9 @@ cd "$(dirname "$0")/.." || exit 1
 
 files=("$@")
 if [ $# -eq 0 ]; then
-	mapfile -t files < <(git ls-files --cached --others --exclude-standard '*.gd' ':!addons/')
+	while IFS= read -r file; do
+		[ -f "$file" ] && files+=("$file")
+	done < <(git ls-files --cached --others --exclude-standard '*.gd' ':!addons/')
 fi
 [ ${#files[@]} -eq 0 ] && exit 0
 
