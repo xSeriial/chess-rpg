@@ -52,6 +52,7 @@ jobs:
           install -D -m 755 "$name" ~/godot/godot
       - run: echo "$HOME/godot" >> "$GITHUB_PATH"
       - run: ./run_tests.sh
+      - run: python3 -m unittest tools/tests/test_screenshot.py
 
   policy:
     if: github.event_name == 'pull_request'
