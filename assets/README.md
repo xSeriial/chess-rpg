@@ -1,0 +1,20 @@
+# Assets
+
+To replace a placeholder, overwrite its file. Keep the name, the size and the layout.
+Use PNG with a transparent background, few colours and no smoothing.
+
+| File | Size | Layout |
+|---|---|---|
+| `tiles/overworld.png` | 128x16 | 16x16 tiles: grass, path, water, tree, house wall, roof, door, floor |
+| `characters/player.png` | 48x128 | 16x32 frames. Columns: stand, step left, step right. Rows: down, up, left, right |
+| `characters/npc.png` | 48x128 | Same as the player |
+| `pieces/classic.png` | 96x32 | 16x16 pieces: king, queen, rook, bishop, knight, pawn. Rows: white, black |
+| `boards/classic.png` | 32x16 | 16x16 squares: light, dark |
+| `ui/text_box.png` | 24x24 | Frame in 8x8 parts. Corners stay, edges and middle stretch |
+| `ui/cursor.png` | 8x8 | Points right |
+| `ui/title_background.png` | 240x160 | Full screen |
+| `ui/title_logo.png` | 160x32 | Game name |
+
+`tools/generate_placeholders.py` creates missing placeholders. It never changes existing files.
+
+The font is Press Start 2P, always used at 8 pixels or a multiple. Its licence is in `fonts/OFL.txt`.
