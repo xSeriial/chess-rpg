@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Only commit on issue branches, and only linted GDScript.
+set -euo pipefail
+python3 tools/branch_policy.py branch
+mapfile -t files < <(git diff --cached --name-only --diff-filter=ACMR -- '*.gd' ':!addons/')
+[ ${#files[@]} -eq 0 ] || tools/lint.sh "${files[@]}"
