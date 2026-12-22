@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
-      - run: pip install gdtoolkit==4.8.0
+      - run: pip install gdtoolkit==4.8.0 pillow==13.0.0
       - run: tools/lint.sh
       - run: python -m unittest discover -s tools/tests
 
@@ -52,6 +52,7 @@ jobs:
           install -D -m 755 "$name" ~/godot/godot
       - run: echo "$HOME/godot" >> "$GITHUB_PATH"
       - run: ./run_tests.sh
+      - run: python3 -m unittest tools/tests/test_screenshot.py
 
   policy:
     if: github.event_name == 'pull_request'

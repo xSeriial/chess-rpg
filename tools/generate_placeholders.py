@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""Create missing placeholder art in assets/. Existing files are never touched.
+
+Needs Pillow. Sizes and names are documented in assets/README.md.
+"""
+
+import os
+import sys
+
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = os.path.realpath(os.path.join(os.path.dirname(__file__), ".."))
+FONT = os.path.join(ROOT, "assets", "fonts", "press_start_2p.ttf")
+TILE = 16
+
+INK = "#202038"
+PAPER = "#f8f8f0"
+
+
+def text(image, position, letters, color, size=8):
+    draw = ImageDraw.Draw(image)
+    draw.fontmode = "1"  # No smoothing, so every pixel has a palette colour.
+    draw.text(position, letters, font=ImageFont.truetype(FONT, size), fill=color)
+
+
+def new(width, height, color=(0, 0, 0, 0)):
+    return Image.new("RGBA", (width, height), color)
+
+
+def overworld_tiles():
+    tiles = [
+        ("G", "#78c850"), ("P", "#e0c890"), ("W", "#5098e0"), ("T", "#308040"),
+        ("H", "#c8a078"), ("R", "#d05848"), ("D", "#805030"), ("F", "#d8d0c0"),
+    ]
+    image = new(len(tiles) * TILE, TILE)
+    for index, (letter, color) in enumerate(tiles):
+        image.paste(color, (index * TILE, 0, (index + 1) * TILE, TILE))
+        text(image, (index * TILE + 4, 4), letter, INK)
+    return image
+
+
+def character(color):
+    """3 walk frames per row. Rows face down, up, left, right."""
+    image = new(3 * TILE, 4 * 2 * TILE)
+    draw = ImageDraw.Draw(image)
+    for row, letter in enumerate("DULR"):
+        for frame in range(3):
+            x, y = frame * TILE, row * 2 * TILE
+            draw.rectangle((x + 4, y + 9, x + 11, y + 16), fill="#f0c8a0", outline=INK)
+            draw.rectangle((x + 2, y + 17, x + 13, y + 28), fill=color, outline=INK)
+            text(image, (x + 4, y + 19), letter, PAPER)
+            # The feet show the step: both, left, right.
+            if frame != 2:
+                draw.rectangle((x + 4, y + 29, x + 6, y + 31), fill=INK)
+            if frame != 1:
+                draw.rectangle((x + 9, y + 29, x + 11, y + 31), fill=INK)
+    return image
+
+
+def chess_pieces():
+    image = new(6 * TILE, 2 * TILE)
+    draw = ImageDraw.Draw(image)
+    for row, (fill, ink) in enumerate(((PAPER, INK), (INK, PAPER))):
+        for column, letter in enumerate("KQRBNP"):
+            x, y = column * TILE, row * TILE
+            draw.rectangle((x + 2, y + 2, x + 13, y + 13), fill=fill, outline=ink)
+            text(image, (x + 4, y + 4), letter, ink)
+    return image
+
+
+def chess_board():
+    image = new(2 * TILE, TILE, "#e8d8a8")
+    image.paste("#88a060", (TILE, 0, 2 * TILE, TILE))
+    return image
+
+
+def text_box():
+    image = new(24, 24)
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((0, 0, 23, 23), fill=INK)
+    draw.rectangle((1, 1, 22, 22), fill="#5098e0")
+    draw.rectangle((3, 3, 20, 20), fill=PAPER, outline=INK)
+    return image
+
+
+def cursor():
+    image = new(8, 8)
+    ImageDraw.Draw(image).polygon(((2, 0), (6, 3), (6, 4), (2, 7)), fill=INK)
+    return image
+
+
+def title_background():
+    image = new(240, 160, "#5098e0")
+    image.paste("#78c850", (0, 112, 240, 160))
+    return image
+
+
+def title_logo():
+    image = new(160, 32)
+    text(image, (10, 10), "CHESS RPG", INK, 16)
+    text(image, (8, 8), "CHESS RPG", PAPER, 16)
+    return image
+
+
+PLACEHOLDERS = {
+    "tiles/overworld.png": overworld_tiles,
+    "characters/player.png": lambda: character("#d05848"),
+    "characters/npc.png": lambda: character("#5868b0"),
+    "pieces/classic.png": chess_pieces,
+    "boards/classic.png": chess_board,
+    "ui/text_box.png": text_box,
+    "ui/cursor.png": cursor,
+    "ui/title_background.png": title_background,
+    "ui/title_logo.png": title_logo,
+}
+
+
+def generate(directory):
+    """Write the missing files and return their names."""
+    created = []
+    for name, draw in PLACEHOLDERS.items():
+        path = os.path.join(directory, name)
+        if os.path.exists(path):
+            continue
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        draw().save(path)
+        created.append(name)
+    return created
+
+
+if __name__ == "__main__":
+    names = generate(os.path.join(ROOT, "assets"))
+    print("\n".join(f"created assets/{name}" for name in names) or "nothing to create")
+    sys.exit(0)
