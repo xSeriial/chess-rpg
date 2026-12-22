@@ -27,16 +27,27 @@ def new(width, height, color=(0, 0, 0, 0)):
     return Image.new("RGBA", (width, height), color)
 
 
-def overworld_tiles():
-    tiles = [
-        ("G", "#78c850"), ("P", "#e0c890"), ("W", "#5098e0"), ("T", "#308040"),
-        ("H", "#c8a078"), ("R", "#d05848"), ("D", "#805030"), ("F", "#d8d0c0"),
-    ]
+def tile_sheet(*tiles):
+    """One 16x16 tile per letter and colour, side by side."""
     image = new(len(tiles) * TILE, TILE)
     for index, (letter, color) in enumerate(tiles):
         image.paste(color, (index * TILE, 0, (index + 1) * TILE, TILE))
         text(image, (index * TILE + 4, 4), letter, INK)
     return image
+
+
+def overworld_tiles():
+    return tile_sheet(
+        ("G", "#78c850"), ("P", "#e0c890"), ("W", "#5098e0"), ("T", "#308040"),
+        ("H", "#c8a078"), ("R", "#d05848"), ("D", "#805030"), ("F", "#d8d0c0"),
+    )
+
+
+def indoor_tiles():
+    return tile_sheet(
+        ("F", "#d8d0c0"), ("R", "#d05848"), ("W", "#c8a078"), ("G", "#5098e0"),
+        ("T", "#a87848"), ("S", "#805030"), ("B", "#8890d8"), ("P", "#308040"),
+    )
 
 
 def character(color):
@@ -104,6 +115,7 @@ def title_logo():
 
 PLACEHOLDERS = {
     "tiles/overworld.png": overworld_tiles,
+    "tiles/indoor.png": indoor_tiles,
     "characters/player.png": lambda: character("#d05848"),
     "characters/npc.png": lambda: character("#5868b0"),
     "pieces/classic.png": chess_pieces,
