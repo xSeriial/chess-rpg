@@ -9,4 +9,4 @@ mapfile -t files < <(git diff --cached --name-only --diff-filter=ACMR -- '*.gd' 
 staged="$(mktemp -d)"
 trap 'rm -rf "$staged"' EXIT
 git checkout-index --prefix="$staged/" -- "${files[@]}"
-tools/lint.sh "${files[@]/#/$staged/}"
+tools/lint.sh "${files[@]/#/$staged/}" 2>&1 | sed "s|$staged/||g" >&2

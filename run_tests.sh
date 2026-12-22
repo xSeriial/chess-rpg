@@ -10,7 +10,7 @@ cd "$(dirname "$0")" || exit 1
 bad=0
 while IFS= read -r file; do
 	if [[ "$(basename "$file")" != test_* ]]; then
-		grep -q '^extends GutTest' "$file" && { echo "run_tests: $file must be named test_*.gd" >&2; bad=1; }
+		grep -q '^extends GutTest' "$file" && ! grep -q '^@abstract' "$file" && { echo "run_tests: $file must be named test_*.gd" >&2; bad=1; }
 	elif ! grep -qE '^\s*func test_' "$file"; then
 		echo "run_tests: $file has no test functions" >&2
 		bad=1
@@ -23,13 +23,13 @@ done
 
 # An endless loop in a test must not hang the hooks.
 limit=()
-command -v timeout >/dev/null && limit=(timeout 600)
+command -v timeout >/dev/null && limit=(timeout 240)
 
 log="$(mktemp)"
 trap 'rm -f "$log"' EXIT
 
 # Registers new class_name scripts and imports new assets.
-if ! godot --headless --import >"$log" 2>&1; then
+if ! "${limit[@]}" godot --headless --import >"$log" 2>&1; then
 	cat "$log"
 	echo "run_tests: project import failed" >&2
 	exit 1
