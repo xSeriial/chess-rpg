@@ -17,7 +17,7 @@ import sys
 
 TYPES = "feat|fix|docs|chore|refactor|test|ci|perf|style|build"
 PROTECTED = ("main", "develop")
-BRANCH_RE = re.compile(rf"({TYPES})/#(\d+)_[a-z0-9_]+")
+BRANCH_RE = re.compile(rf"({TYPES})/(\d+)-[a-z0-9]+(-[a-z0-9]+)*")
 SUBJECT_RE = re.compile(rf"({TYPES})(\([a-z0-9_-]+\))?!?: \S.* \(#(\d+)\)")
 MAX_SUBJECT = 80
 NEEDS_TESTS = ("feat", "fix")
@@ -29,12 +29,12 @@ def branch_error(name):
     if name in PROTECTED:
         return (
             f"'{name}' is protected. Create an issue first, then work on a branch "
-            "like feat/#12_grid_movement."
+            "like feat/12-grid-movement."
         )
     if not BRANCH_RE.fullmatch(name):
         return (
-            f"Branch '{name}' must be named type/#issue_name, for example "
-            f"feat/#12_grid_movement. Types: {TYPES.replace('|', ', ')}."
+            f"Branch '{name}' must be named type/issue-name, for example "
+            f"feat/12-grid-movement. Types: {TYPES.replace('|', ', ')}."
         )
     return None
 
