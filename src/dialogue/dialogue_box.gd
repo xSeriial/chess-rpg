@@ -106,12 +106,15 @@ func _select(index: int) -> void:
 
 
 func _pick(choice: DialogueChoice) -> void:
-	_choices.hide()
-	chosen.emit(choice)
 	if choice.next:
 		open(choice.next)
-	else:
-		_close()
+		chosen.emit(choice)
+		return
+	hide()
+	chosen.emit(choice)
+	# A listener may have opened the next dialogue already.
+	if not visible:
+		finished.emit()
 
 
 func _close() -> void:

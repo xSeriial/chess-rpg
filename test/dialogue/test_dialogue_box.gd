@@ -131,6 +131,20 @@ func test_a_choice_can_lead_to_another_dialogue() -> void:
 	assert_signal_not_emitted(_box, "finished")
 
 
+func test_a_dialogue_opened_by_the_chosen_signal_stays_open() -> void:
+	var answer := _dialogue(["Correct!"])
+	_box.chosen.connect(func(_choice: DialogueChoice) -> void: _box.open(answer))
+	_box.open(_dialogue(["2 + 2?"], ["4"]))
+	_press(&"button_a")
+	_press(&"button_a")
+	assert_true(_box.visible)
+	assert_eq(_text.text, "Correct!")
+	assert_signal_not_emitted(_box, "finished")
+	_press(&"button_a")
+	_press(&"button_a")
+	assert_signal_emit_count(_box, "finished", 1)
+
+
 func test_empty_dialogue_closes_at_once() -> void:
 	_box.open(_dialogue([]))
 	assert_false(_box.visible)
