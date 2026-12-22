@@ -20,8 +20,11 @@ class PolicyTest(unittest.TestCase):
     def test_branch_names(self):
         for name in ("feat/12-grid-movement", "docs/3-readme", "ci/100-cache-2"):
             self.assertIsNone(policy.branch_error(name), name)
-        for name in ("main", "develop", "", "feat/12_x", "feat/#12_x", "feat/#12-x", "feat/12", "feat/12-", "feat/12-a--b", "feat/12-Big",
-                     "12-x", "claude/foo", "feature/1-x"):
+        for name in (
+            "main", "develop", "", "12-x", "claude/foo", "feature/1-x",
+            "feat/12_x", "feat/#12_x", "feat/#12-x",
+            "feat/12", "feat/12-", "feat/12-a--b", "feat/12-Big",
+        ):
             self.assertIsNotNone(policy.branch_error(name), name)
 
     def test_commit_subjects(self):
