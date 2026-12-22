@@ -5,7 +5,7 @@ A chess learning game in Godot 4.8 (GDScript) that plays like a GBA monster-coll
 **Most important:** it must look and feel like a GBA game.
 
 ## Workflow
-Issue first. Nothing is changed without an issue and its branch. Hooks and CI enforce this.
+Issue first. Nothing is changed without an issue and its branch. Hooks and CI enforce this. The only exception is a pull request by the user that changes just `TASK.md`.
 
 1. `start-issue`: create the issue and the branch `type/#N_name`, e.g. `feat/#12_grid_movement`.
 2. Build it with tests. Commit atomically with `commit`.
@@ -29,7 +29,7 @@ tools/lint.sh                             # format and lint check
 gdformat <file>                           # format
 python3 -m unittest discover -s tools/tests   # tests for hooks and policy
 ```
-After each edit a hook formats, lints and tests the file. While you write a test before its code, failures are expected.
+After each edit of a script, scene or `project.godot`, a hook formats, lints and tests it. While you write a test before its code, failures are expected.
 
 ## Structure
 | Path | Content |

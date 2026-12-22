@@ -3,7 +3,7 @@ name: finish-issue
 description: Test, review and open the pull request for the current issue branch. Use when the work on an issue is done.
 ---
 
-1. **Check.** Everything is committed (see the `commit` skill). Run `./run_tests.sh` and `tools/lint.sh`. If `origin/develop` moved, merge it into the branch.
+1. **Check.** Everything is committed (see the `commit` skill). Run `./run_tests.sh` and `tools/lint.sh`. Run `git fetch origin develop`. If it moved, merge it into the branch.
 2. **Review.** Run the `gba-godot-reviewer` agent on the branch.
    - `CHANGES REQUIRED`: fix every MUST FIX item in its own commit, then review again.
    - Fix lints when it is quick.

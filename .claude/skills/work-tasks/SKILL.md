@@ -8,7 +8,7 @@ GitHub and git hold the state, not your memory. Start every round here, also aft
 1. **Find the state** and continue at the matching step:
    | State | Next |
    |---|---|
-   | A pull request to `develop` is open | Fix its CI or comments. If it is green, wait for the merge and stop here |
+   | A pull request to `develop` is open | Fix its CI or comments. If it is green, merge it when `allow_agent_merge` is `true`, else stop and wait for the user |
    | An issue branch with unmerged work exists | Continue it at step 3 |
    | Neither | Step 2 |
 2. **Pick** the first `- [ ]` item in `TASK.md` on a fresh `origin/develop`. Run `start-issue` with it.
@@ -17,7 +17,7 @@ GitHub and git hold the state, not your memory. Start every round here, also aft
 3. **Build** it with tests. Commit atomically with the `commit` skill.
 4. **Tick** the item in `TASK.md` as `- [x] ... (#N)`, on the same branch.
 5. **Finish** with the `finish-issue` skill.
-6. **Wait for the merge.** Never start the next task while a pull request is open. After the merge, delete the local branch and go back to step 1.
+6. **Merge.** `finish-issue` step 6 decides who merges. Never start the next task while a pull request is open. After the merge, delete the local branch and go back to step 1.
 
 Stop when no `- [ ]` item is left, and tell the user.
 Do not add new tasks on your own. Suggest them to the user.
