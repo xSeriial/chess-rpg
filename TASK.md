@@ -5,7 +5,7 @@ A pull request that changes only this file needs no issue.
 
 ## Overworld
 - [x] Grid movement: walk on a 16x16 grid in four directions with collision, a run button and a following camera, supports several tile sheets, one per theme (#8)
-- [ ] Dialogue box: text box at the bottom, letters appear one by one, A advances, supports choices
+- [x] Dialogue box: text box at the bottom, letters appear one by one, A advances, supports choices (#12)
 - [ ] NPC interaction: face an NPC or sign and press A to talk, each NPC's look is an image set in its data
 - [ ] Doors and map changes: fade between maps and appear at the right spot
 - [ ] Start menu: opens with Start, closes with B
