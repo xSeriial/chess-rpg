@@ -38,7 +38,7 @@ class PolicyTest(unittest.TestCase):
 
     def test_pull_requests(self):
         def errors(base="develop", head="feat/#1_x", title="feat: x (#1)", files=("README.md",), same=True, state="open"):
-            return policy.pr_errors(base, head, title, list(files), same, lambda _: state)
+            return policy.pr_errors(base, head, title, list(files), list(files), same, lambda _: state)
 
         self.assertEqual(errors(), [])
         self.assertEqual(errors(head="xSeriial-patch-1", title="Update", files=["TASK.md"]), [])
@@ -72,6 +72,23 @@ class GuardBashTest(unittest.TestCase):
             "curl -X PUT https://api.github.com/repos/o/r/pulls/3/merge",
             "bash -c 'git push origin main'",
             "true\ngit push origin main",
+            "git config --unset core.hooksPath",
+            "git config unset core.hooksPath",
+            "git push origin \\\n  main",
+            "gh api -X PUT \\\n  repos/o/r/pulls/3/merge",
+            "gh api -X PUT repos/o/r/pulls/$PR/merge",
+            "gh -R o/r pr merge 3",
+            "gh pr --repo o/r merge 3",
+            "git commit -nF -",
+            "git commit -anm x",
+            "if true; then git push origin main; fi",
+            "{ git push origin main; }",
+            "timeout 60 git push origin main",
+            "bash -lc 'git push origin main'",
+            "gh api -X PUT repos/o/r/contents/a.txt -f branch=develop",
+            "gh api -X PUT repos/o/r/contents/a.txt -f message=x",
+            "sed -i s/false/true/ .claude/workflow.json",
+            "echo '{}' > .claude/workflow.json",
         ):
             self.assertIsNotNone(guard_bash.check_command(command), command)
 
@@ -90,6 +107,10 @@ class GuardBashTest(unittest.TestCase):
             "gh api repos/o/r/pulls -f base=develop -f head=x",
             "git log -n 3 main",
             "echo it's fine",
+            "git commit -mnew",
+            "gh api repos/o/r/issues/1/comments -f body='see /pulls/3/merge'",
+            "gh api -X PUT repos/o/r/contents/a.txt -f 'branch=feat/#1_x'",
+            "cat .claude/workflow.json",
         ):
             self.assertIsNone(guard_bash.check_command(command), command)
 
@@ -146,6 +167,46 @@ class HookProcessTest(unittest.TestCase):
         with open(os.path.join(self.repo, ".claude", "workflow.json"), "w", encoding="utf-8") as file:
             json.dump({"allow_agent_merge": True}, file)
         self.assertEqual(self.hook("guard_bash.py", "Bash", **merge), "allow")
+
+
+class GitHookTest(unittest.TestCase):
+    """Commits in a temporary repository with the real git hooks."""
+
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.repo = temp.name
+        for folder in (".githooks", "tools"):
+            subprocess.run(["cp", "-r", os.path.join(ROOT, folder), self.repo], check=True)
+        self.git("init", "-q", "-b", "feat/#1_x")
+        self.git("config", "core.hooksPath", ".githooks")
+        self.git("config", "commit.gpgsign", "false")
+
+    def git(self, *args):
+        env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+        identity = ["-c", "user.name=t", "-c", "user.email=t@example.com"]
+        return subprocess.run(
+            ["git", *identity, *args], cwd=self.repo, env=env, capture_output=True, text=True, check=False
+        ).returncode
+
+    def write(self, text):
+        with open(os.path.join(self.repo, "a.gd"), "w", encoding="utf-8") as file:
+            file.write(text)
+
+    def test_commit_message_and_branch(self):
+        self.assertNotEqual(self.git("commit", "--allow-empty", "-m", "no format"), 0)
+        self.assertNotEqual(self.git("commit", "--allow-empty", "-m", "feat: x (#2)"), 0)
+        self.assertEqual(self.git("commit", "--allow-empty", "-m", "feat: x (#1)"), 0)
+        self.git("switch", "-q", "-c", "develop")
+        self.assertNotEqual(self.git("commit", "--allow-empty", "-m", "feat: x (#1)"), 0)
+
+    def test_lints_what_is_staged(self):
+        self.write("extends Node\nvar  a=1\n")
+        self.git("add", "a.gd")
+        self.write("extends Node\n\nvar a = 1\n")
+        self.assertNotEqual(self.git("commit", "-m", "feat: x (#1)"), 0)
+        self.git("add", "a.gd")
+        self.assertEqual(self.git("commit", "-m", "feat: x (#1)"), 0)
 
 
 class PostEditTest(unittest.TestCase):

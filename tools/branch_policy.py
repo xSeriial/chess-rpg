@@ -21,6 +21,8 @@ BRANCH_RE = re.compile(rf"({TYPES})/#(\d+)_[a-z0-9_]+")
 SUBJECT_RE = re.compile(rf"({TYPES})(\([a-z0-9_-]+\))?!?: \S.* \(#(\d+)\)")
 MAX_SUBJECT = 80
 NEEDS_TESTS = ("feat", "fix")
+# git diff option that leaves out deleted files.
+KEPT = "--diff-filter=d"
 
 
 def branch_error(name):
@@ -117,11 +119,11 @@ def issue_error(number, state):
     return None
 
 
-def changed_files(base, cwd=None):
-    return git("diff", "--name-only", f"{base}...HEAD", cwd=cwd).splitlines()
+def changed_files(base, *options):
+    return git("diff", "--name-only", *options, f"{base}...HEAD").splitlines()
 
 
-def pr_errors(base, head, title, files, same_repo, state_of=issue_state):
+def pr_errors(base, head, title, files, kept_files, same_repo, state_of=issue_state):
     if base == "main":
         ok = head == "develop" and same_repo
         return [] if ok else ["Pull requests to main must come from develop."]
@@ -135,7 +137,7 @@ def pr_errors(base, head, title, files, same_repo, state_of=issue_state):
     errors = [
         subject_error(title, number),
         issue_error(number, state),
-        tests_error(head, files),
+        tests_error(head, kept_files),
     ]
     if state is None:
         errors.append(f"Could not read issue #{number} from GitHub.")
@@ -152,7 +154,7 @@ def main(argv):
         generated = subject.startswith(("Merge ", "Revert ", "fixup! ", "squash! "))
         errors = [] if generated else [subject_error(subject, branch_issue(current_branch()))]
     elif command == "tests":
-        errors = [tests_error(current_branch(), changed_files(argv[2]))]
+        errors = [tests_error(current_branch(), changed_files(argv[2], KEPT))]
     elif command == "pr":
         env = os.environ
         errors = pr_errors(
@@ -160,6 +162,7 @@ def main(argv):
             env["HEAD_REF"],
             env["PR_TITLE"],
             changed_files(f"origin/{env['BASE_REF']}"),
+            changed_files(f"origin/{env['BASE_REF']}", KEPT),
             env["HEAD_REPO"] == env["GITHUB_REPOSITORY"],
         )
     else:

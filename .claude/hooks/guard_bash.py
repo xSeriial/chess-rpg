@@ -16,10 +16,21 @@ PROTECTED = "main and develop only change through pull requests."
 HOOKS = "The git hooks must not be skipped or disabled. Fix what they report."
 
 HEREDOC_RE = re.compile(r"(<<-?\s*(['\"]?)(\w+)\2[^\n]*)\n.*?\n\s*\3(?=\s|\)|$)", re.S)
-MERGE_URL_RE = re.compile(r"/pulls/\d+/(merge|ccr/auto_merge)\b|/merges\b")
+MERGE_URL_RE = re.compile(r"/pulls/[^/\s]+/(merge|ccr/auto_merge)\b|/merges\b")
 REF_URL_RE = re.compile(r"/git/refs/heads/(main|develop)\b")
 WRITE_FLAG_RE = re.compile(r"-[fFdX].*|--(field|raw-field|method|input|data|request)\b.*")
+SWITCH_WRITE_RE = re.compile(r">\s*['\"]?[^\s;&|]*\.claude/workflow\.json")
+SWITCH = "Only the user changes .claude/workflow.json."
 SHELLS = ("bash", "sh", "zsh")
+# Words that can stand in front of the real command.
+PREFIXES = (
+    "env", "sudo", "command", "time", "exec", "nohup", "timeout",
+    "if", "then", "elif", "else", "while", "until", "do", "!", "{",
+)
+GH_VALUE_OPTIONS = (
+    "-R", "--repo", "-X", "--method", "-f", "--raw-field", "-F", "--field",
+    "-H", "--header", "--input", "-q", "--jq", "-t", "--template", "--hostname",
+)
 
 
 def merge_allowed():
@@ -32,7 +43,7 @@ def merge_allowed():
 
 def split_commands(text):
     """Split shell text into argument lists, one per simple command."""
-    lexer = shlex.shlex(HEREDOC_RE.sub(r"\1", text), posix=True, punctuation_chars=";&|()\n")
+    lexer = shlex.shlex(text, posix=True, punctuation_chars=";&|()\n")
     lexer.whitespace = " \t\r"
     lexer.whitespace_split = True
     lexer.commenters = ""
@@ -45,9 +56,32 @@ def split_commands(text):
     return [c for c in commands if c]
 
 
+def strip_prefixes(args):
+    while args:
+        if re.fullmatch(r"\w+=.*", args[0], re.S):
+            args = args[1:]
+        elif args[0] in PREFIXES:
+            is_timeout = args[0] == "timeout"
+            args = args[1:]
+            while is_timeout and args and re.fullmatch(r"-.*|[\d.]+[smhd]?", args[0]):
+                args = args[1:]
+        else:
+            break
+    return args
+
+
+def skips_hooks(option):
+    """True for -n, also inside a cluster such as -anm. Text after -m, -F, -C, -c is a value."""
+    if not re.match(r"-[a-zA-Z]", option):
+        return False
+    return "n" in re.split(r"[mFCctuS]", option[1:])[0]
+
+
 def check_git(args):
-    if any(a.lower().startswith("core.hookspath") for a in args):
-        reading = "--get" in args or args[-1].lower() == "core.hookspath"
+    names = [a.lower() for a in args]
+    if any(a.startswith("core.hookspath") for a in names):
+        reading = "--get" in names or (names[-2:] == ["config", "core.hookspath"])
+        reading = reading or names[-3:] == ["config", "get", "core.hookspath"]
         if not reading and args[-2:] != ["core.hooksPath", ".githooks"]:
             return HOOKS
     # Skip options before the subcommand, such as -C <dir>.
@@ -59,7 +93,7 @@ def check_git(args):
     subcommand, options = rest[0], rest[1:]
     if subcommand in ("commit", "push", "merge") and "--no-verify" in options:
         return HOOKS
-    if subcommand == "commit" and any(re.fullmatch(r"-[aqsv]*n[aqsvm]*", o) for o in options):
+    if subcommand == "commit" and any(skips_hooks(o) for o in options):
         return HOOKS
     if subcommand == "push":
         if "--all" in options or "--mirror" in options:
@@ -71,39 +105,71 @@ def check_git(args):
     return None
 
 
-def check_api(args):
-    if not any(WRITE_FLAG_RE.fullmatch(a) for a in args):
+def positionals(args):
+    found, skip = [], False
+    for arg in args:
+        if skip:
+            skip = False
+        elif arg in GH_VALUE_OPTIONS:
+            skip = True
+        elif not arg.startswith("-"):
+            found.append(arg)
+    return found
+
+
+def check_api(args, urls):
+    if not any(WRITE_FLAG_RE.match(a) for a in args):
         return None
-    if any(MERGE_URL_RE.search(a) for a in args) and not merge_allowed():
+    if any(MERGE_URL_RE.search(u) for u in urls) and not merge_allowed():
         return MERGE
-    if any(REF_URL_RE.search(a) for a in args):
+    if any(REF_URL_RE.search(u) for u in urls):
         return PROTECTED
+    if any("/contents/" in u for u in urls):
+        branches = re.findall(r"\bbranch[\"']?\s*[=:]\s*[\"']?([^\s\"',}]+)", "\n".join(args))
+        # Without a branch GitHub writes to the default branch.
+        if not branches or any(b in ("main", "develop") for b in branches):
+            return PROTECTED
     return None
 
 
 def check_command(text):
+    text = HEREDOC_RE.sub(r"\1", text.replace("\\\n", " "))
+    if SWITCH_WRITE_RE.search(text):
+        return SWITCH
     try:
         commands = split_commands(text)
     except ValueError:
         # Unbalanced quotes, for example in a comment: check line by line.
         commands = [line.split() for line in text.splitlines() if line.split()]
     for args in commands:
-        while args and (re.fullmatch(r"\w+=.*", args[0], re.S) or args[0] in ("env", "sudo", "command", "time")):
-            args = args[1:]
+        args = strip_prefixes(args)
         if not args:
             continue
-        name = os.path.basename(args[0])
-        problem = None
-        if name == "git":
-            problem = check_git(args[1:])
-        elif name == "gh" and args[1:3] == ["pr", "merge"]:
-            problem = None if merge_allowed() else MERGE
-        elif name in ("gh", "curl"):
-            problem = check_api(args[1:])
-        elif name in SHELLS and "-c" in args[:-1]:
-            problem = check_command(args[args.index("-c") + 1])
+        problem = check_simple(os.path.basename(args[0]), args[1:])
         if problem:
             return problem
+    return None
+
+
+def check_simple(name, args):
+    if name == "git":
+        return check_git(args)
+    if name == "gh":
+        words = positionals(args)
+        if words[:2] == ["pr", "merge"]:
+            return None if merge_allowed() else MERGE
+        return check_api(args, words)
+    if name == "curl":
+        return check_api(args, [a for a in args if a.startswith("http")])
+    if name in SHELLS:
+        for index, arg in enumerate(args[:-1]):
+            if re.fullmatch(r"-[a-z]*c", arg):
+                return check_command(args[index + 1])
+    edits = name in ("tee", "cp", "mv", "rm") or (
+        name in ("sed", "perl") and any(re.match(r"-[a-zA-Z]*i|--in-place", a) for a in args)
+    )
+    if edits and any(a.endswith(".claude/workflow.json") for a in args):
+        return SWITCH
     return None
 
 

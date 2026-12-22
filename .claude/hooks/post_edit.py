@@ -40,7 +40,7 @@ def tests_for(path):
 def main():
     path = json.load(sys.stdin).get("tool_input", {}).get("file_path", "")
     path = os.path.relpath(os.path.realpath(path), ROOT)
-    if path.startswith(("..", "addons/")) or not os.path.exists(os.path.join(ROOT, path)):
+    if path.startswith(("..", "addons/", ".claude/")) or not os.path.exists(os.path.join(ROOT, path)):
         return
     is_script = path.endswith(".gd")
     if not is_script and not path.endswith(SCENE_FILES) and path != "project.godot":
