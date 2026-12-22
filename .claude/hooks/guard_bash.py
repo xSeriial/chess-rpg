@@ -18,7 +18,12 @@ HOOKS = "The git hooks must not be skipped or disabled. Fix what they report."
 HEREDOC_RE = re.compile(r"(<<-?\s*(['\"]?)(\w+)\2[^\n]*)\n.*?\n\s*\3(?=\s|\)|$)", re.S)
 MERGE_URL_RE = re.compile(r"/pulls/[^/\s]+/(merge|ccr/auto_merge)\b|/merges\b")
 REF_URL_RE = re.compile(r"/git/refs/heads/(main|develop)\b")
-WRITE_FLAG_RE = re.compile(r"-[fFdX].*|--(field|raw-field|method|input|data|request)\b.*")
+METHOD_RE = re.compile(r"(?:-X|--method|--request)[= ]?(\w+)")
+# Options that make gh and curl send a write request when no method is given.
+WRITE_FLAGS = {
+    "gh": re.compile(r"-[fF]|--(field|raw-field|input)\b"),
+    "curl": re.compile(r"-[dFT]|--(data|form|json|upload-file)"),
+}
 SWITCH_WRITE_RE = re.compile(r">\s*['\"]?[^\s;&|]*\.claude/workflow\.json")
 SWITCH = "Only the user changes .claude/workflow.json."
 SHELLS = ("bash", "sh", "zsh")
@@ -77,20 +82,29 @@ def skips_hooks(option):
     return "n" in re.split(r"[mFCctuS]", option[1:])[0]
 
 
+def changes_hooks_path(options):
+    options = [o for o in options if not re.match(r"\d*[<>]", o)]
+    names = [o.lower() for o in options]
+    if "core.hookspath" not in names:
+        return False
+    if any("unset" in n for n in names):
+        return True
+    value = options[names.index("core.hookspath") + 1:]
+    return bool(value) and value != [".githooks"]
+
+
 def check_git(args):
-    names = [a.lower() for a in args]
-    if any(a.startswith("core.hookspath") for a in names):
-        reading = "--get" in names or (names[-2:] == ["config", "core.hookspath"])
-        reading = reading or names[-3:] == ["config", "get", "core.hookspath"]
-        if not reading and args[-2:] != ["core.hooksPath", ".githooks"]:
-            return HOOKS
     # Skip options before the subcommand, such as -C <dir>.
     rest = list(args)
     while rest and rest[0].startswith("-"):
+        if rest[0] == "-c" and "".join(rest[1:2]).lower().startswith("core.hookspath"):
+            return HOOKS
         rest = rest[2:] if rest[0] in ("-C", "-c") else rest[1:]
     if not rest:
         return None
     subcommand, options = rest[0], rest[1:]
+    if subcommand == "config" and changes_hooks_path(options):
+        return HOOKS
     if subcommand in ("commit", "push", "merge") and "--no-verify" in options:
         return HOOKS
     if subcommand == "commit" and any(skips_hooks(o) for o in options):
@@ -117,8 +131,15 @@ def positionals(args):
     return found
 
 
-def check_api(args, urls):
-    if not any(WRITE_FLAG_RE.match(a) for a in args):
+def is_write(name, args):
+    method = METHOD_RE.search(" ".join(a for a in args if "\n" not in a))
+    if method:
+        return method.group(1).upper() not in ("GET", "HEAD")
+    return any(WRITE_FLAGS[name].match(a) for a in args)
+
+
+def check_api(name, args, urls):
+    if not is_write(name, args):
         return None
     if any(MERGE_URL_RE.search(u) for u in urls) and not merge_allowed():
         return MERGE
@@ -158,17 +179,19 @@ def check_simple(name, args):
         words = positionals(args)
         if words[:2] == ["pr", "merge"]:
             return None if merge_allowed() else MERGE
-        return check_api(args, words)
+        return check_api(name, args, words)
     if name == "curl":
-        return check_api(args, [a for a in args if a.startswith("http")])
+        return check_api(name, args, [a for a in args if a.startswith("http")])
     if name in SHELLS:
         for index, arg in enumerate(args[:-1]):
             if re.fullmatch(r"-[a-z]*c", arg):
                 return check_command(args[index + 1])
-    edits = name in ("tee", "cp", "mv", "rm") or (
+    edits = name in ("tee", "mv", "rm") or (
         name in ("sed", "perl") and any(re.match(r"-[a-zA-Z]*i|--in-place", a) for a in args)
     )
     if edits and any(a.endswith(".claude/workflow.json") for a in args):
+        return SWITCH
+    if name == "cp" and args and args[-1].endswith(".claude/workflow.json"):
         return SWITCH
     return None
 
