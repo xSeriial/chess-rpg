@@ -29,6 +29,7 @@ func test_scaling_keeps_pixels_crisp() -> void:
 		Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST
 	)
 	assert_true(ProjectSettings.get_setting("rendering/2d/snap/snap_2d_transforms_to_pixel"))
+	assert_true(ProjectSettings.get_setting("rendering/2d/snap/snap_2d_vertices_to_pixel"))
 
 
 func test_renderer_runs_on_every_platform() -> void:
