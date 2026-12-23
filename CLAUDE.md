@@ -21,6 +21,7 @@ Issue first. Nothing is changed without an issue and its branch. Hooks and CI en
 - Never merge while `allow_agent_merge` in `.claude/workflow.json` is `false`. Only the user changes that file.
 - `develop` is the default branch and gets squash merges. `main` only gets releases from `develop`, as merge commits.
 - Use `gh api` for GitHub. `gh pr` and `gh issue` do not work in cloud sessions.
+- No Claude attribution or session links in commits and pull requests.
 - If a hook blocks you, fix the cause. Do not work around it.
 
 ## Commands
