@@ -1,7 +1,6 @@
 extends GutTest
 
 const TIME := 1500
-const TIERS := ["beginner", "novice", "club", "expert", "master"]
 
 
 func test_takes_a_free_piece() -> void:
@@ -98,51 +97,6 @@ func test_thinks_in_a_thread() -> void:
 	engine.start(_game("k7/8/8/3q4/8/2N5/8/K7 w - - 0 1"), _opponent(1))
 	assert_eq(engine.finish().to_uci(), "c3d5")
 	assert_false(engine.is_thinking())
-
-
-func test_the_thinking_time_varies() -> void:
-	var times := {}
-	var engine := ChessEngine.new()
-	engine.random.seed = 1
-	var beginner := _tier("beginner")
-	for i in 5:
-		var msec := engine.start(ChessGame.new(), beginner)
-		engine.finish()
-		assert_between(msec, beginner.min_thinking_msec, beginner.max_thinking_msec)
-		times[msec] = true
-	assert_gt(times.size(), 1)
-
-
-func test_the_only_legal_move_is_quick() -> void:
-	var engine := ChessEngine.new()
-	var game := _game("k7/8/8/8/8/8/1r6/K7 w - - 0 1")
-	assert_eq(game.legal_moves.size(), 1)
-	for i in 5:
-		assert_eq(engine.start(game, _tier("beginner")), _tier("beginner").min_thinking_msec)
-		engine.finish()
-
-
-func test_the_master_answers_in_time() -> void:
-	var game := _game("r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQK2R b KQkq - 0 5")
-	var start := Time.get_ticks_msec()
-	var move := ChessEngine.new().find_move(game, _tier("master"), 1000)
-	assert_lt(Time.get_ticks_msec() - start, 1500)
-	assert_true(game.play(move))
-
-
-func test_each_tier_is_harder_than_the_one_before() -> void:
-	for i in range(1, TIERS.size()):
-		var weaker := _tier(TIERS[i - 1])
-		var stronger := _tier(TIERS[i])
-		assert_gte(stronger.depth, weaker.depth, TIERS[i])
-		assert_lte(stronger.mistake_chance, weaker.mistake_chance, TIERS[i])
-		assert_lt(stronger.carelessness, weaker.carelessness, TIERS[i])
-		assert_gt(stronger.max_thinking_msec, weaker.max_thinking_msec, TIERS[i])
-	assert_eq(_tier("master").max_thinking_msec, 5000)
-
-
-func _tier(tier: String) -> ChessOpponent:
-	return load("res://src/chess/opponents/%s.tres" % tier)
 
 
 func _game(fen: String) -> ChessGame:

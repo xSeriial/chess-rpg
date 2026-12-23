@@ -20,7 +20,7 @@ var _found: ChessMove
 ## Returns the time the opponent takes, although the move can be found earlier.
 func start(game: ChessGame, opponent: ChessOpponent) -> int:
 	var thinking_msec := opponent.min_thinking_msec
-	if game.legal_moves.size() > 1:
+	if game.legal_moves.size() > 1 and opponent.opening_moves(game.board).is_empty():
 		thinking_msec = opponent.pick_thinking_msec(random)
 	_task = WorkerThreadPool.add_task(
 		func() -> void: _found = find_move(game, opponent, thinking_msec), false, "Chess engine"
@@ -43,6 +43,11 @@ func finish() -> ChessMove:
 ## The game must have legal moves and must not change during the search. When the time is over
 ## the search stops, even if it did not look as far ahead as it should.
 func find_move(game: ChessGame, opponent: ChessOpponent, thinking_msec: int) -> ChessMove:
+	var opening_moves := opponent.opening_moves(game.board)
+	if opening_moves:
+		return opening_moves[random.randi() % opening_moves.size()]
+	if opponent.is_weakened(game):
+		opponent = opponent.weakened()
 	var moves: Array[ChessMove] = game.legal_moves.duplicate()
 	_end_msec = Time.get_ticks_msec() + thinking_msec
 	_shuffle(moves)

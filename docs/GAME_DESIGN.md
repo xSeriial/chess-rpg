@@ -32,6 +32,7 @@ The game uses its own engine, written in GDScript on top of the rules in `src/ch
 - Opponents come in tiers: beginner, novice, club, expert and master. A tier is a file in `src/chess/opponents/`.
 - Each move takes a random time, up to 5 seconds for the master. Quick moves are more often mistakes, slow ones are better.
 - The tiers are fixed points. A trainer can have its own file with values in between, so the game gets harder step by step.
+- Openings are files in `src/chess/openings/`. An opponent plays its own ones, and walks into those it is weak against. After such an opening it plays worse for the rest of the game.
 - It runs on every platform without native builds.
 - It can play as weakly as a beginner, make human-like mistakes and be weak against certain openings.
 - It will not reach the strength of Stockfish. If it gets too slow or too weak, its slow parts can move to native code.

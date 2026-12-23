@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="ChessOpening" format=3]
+
+[ext_resource type="Script" path="res://src/chess/opening.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Caro-Kann Defence"
+moves = "e2e4 c7c6 d2d4 d7d5 b1c3 d5e4 c3e4 c8f5"
