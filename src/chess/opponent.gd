@@ -26,6 +26,8 @@ const WEAK_CARELESSNESS := 50
 @export var openings: Array[ChessOpening] = []
 ## Walks into these openings when the player uses them, and plays worse for the rest of the game.
 @export var weaknesses: Array[ChessOpening] = []
+## Said once per game when the player completes such an opening. Nothing if it is empty.
+@export_multiline var weakness_text := ""
 
 
 func pick_side(random: RandomNumberGenerator) -> ChessPiece.Side:

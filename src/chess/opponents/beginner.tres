@@ -13,3 +13,4 @@ carelessness = 150
 min_thinking_msec = 500
 max_thinking_msec = 2000
 weaknesses = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4")])
+weakness_text = "Oh no, not this opening!"

@@ -111,6 +111,13 @@ func test_tiers_with_a_weakness_have_one_for_each_colour() -> void:
 		assert_eq(sides.size(), 0 if tier == "master" else 2, tier)
 
 
+func test_every_tier_with_a_weakness_says_a_short_line() -> void:
+	for tier: String in TIERS:
+		var opponent := _load_tier(tier)
+		assert_eq(opponent.weakness_text != "", opponent.weaknesses.size() > 0, tier)
+		assert_lte(TextPager.paginate([opponent.weakness_text]).size(), 1, tier)
+
+
 func test_strong_tiers_have_openings_for_both_colours() -> void:
 	for tier: String in ["club", "expert", "master"]:
 		var sides := {}

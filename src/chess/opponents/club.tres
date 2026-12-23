@@ -16,3 +16,4 @@ min_thinking_msec = 500
 max_thinking_msec = 3000
 openings = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4")])
 weaknesses = Array[ExtResource("2")]([ExtResource("5"), ExtResource("6")])
+weakness_text = "Not this one! I lose to it every time."

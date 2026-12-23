@@ -36,6 +36,7 @@ var _move: ChessMove
 var _last_move: Array[int] = []
 var _ticks := 0
 var _is_over := false
+var _is_weakness_told := false
 var _engine := ChessEngine.new()
 
 @onready var _view: BoardView = $Board
@@ -143,18 +144,31 @@ func _on_slid() -> void:
 	_next_turn()
 
 
+## Also continues the game after a text.
 func _next_turn() -> void:
 	_view.board = game.board
+	_status.text = _status_text()
 	if game.result != ChessGame.Result.ONGOING:
 		_state = State.ENDING
 		_ticks = ENDING_TICKS
+	elif _is_weakness_new():
+		_is_weakness_told = true
+		var line := Dialogue.new()
+		line.pages = [opponent.weakness_text]
+		_talk(line)
 	elif game.board.turn == _player_side:
 		_state = State.CHOOSING
 	else:
 		_state = State.THINKING
 		_ticks = _engine.start(game, opponent) * Engine.physics_ticks_per_second / 1000
-	set_physics_process(_state != State.CHOOSING)
-	_status.text = _status_text()
+	set_physics_process(_state in [State.ENDING, State.THINKING])
+
+
+## True until the opponent has said that the player hit a weakness.
+func _is_weakness_new() -> bool:
+	if _is_weakness_told or opponent.weakness_text.is_empty():
+		return false
+	return opponent.is_weakened(game, ChessPiece.opponent(_player_side))
 
 
 ## At most 9 characters per line.
@@ -195,4 +209,4 @@ func _on_dialogue_finished() -> void:
 	if _is_over:
 		finished.emit()
 	else:
-		_state = State.CHOOSING
+		_next_turn()
