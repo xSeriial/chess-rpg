@@ -1,6 +1,6 @@
 class_name ChessBattle
 extends CanvasLayer
-## A game of chess on the battle screen. The player is white, the opponent plays random moves.
+## A game of chess on the battle screen. The player is white.
 
 ## The result was read and the battle can be closed.
 signal finished
@@ -25,6 +25,8 @@ const PLAYER := ChessPiece.Side.WHITE
 ## The last choice gives up.
 @export var give_up: Dialogue
 
+## Must be set before the battle enters the tree.
+var opponent: ChessOpponent
 ## Can be replaced before the battle enters the tree.
 var game := ChessGame.new()
 
@@ -34,6 +36,7 @@ var _move: ChessMove
 var _last_move: Array[int] = []
 var _ticks := 0
 var _is_over := false
+var _engine := ChessEngine.new()
 
 @onready var _view: BoardView = $Board
 @onready var _status: Label = $Status/Text
@@ -49,13 +52,18 @@ func _ready() -> void:
 	_next_turn()
 
 
+func _exit_tree() -> void:
+	_engine.cancel()
+	_engine.finish()
+
+
 func _physics_process(_delta: float) -> void:
 	_ticks -= 1
-	if _ticks > 0:
+	if _ticks > 0 or _engine.is_thinking():
 		return
 	set_physics_process(false)
 	if _state == State.THINKING:
-		_start_move(game.legal_moves.pick_random())
+		_start_move(_engine.finish())
 	else:
 		_is_over = true
 		_talk(_result_text())
@@ -144,6 +152,7 @@ func _next_turn() -> void:
 	else:
 		_state = State.THINKING
 		_ticks = THINKING_TICKS
+		_engine.start(game, opponent)
 	set_physics_process(_state != State.CHOOSING)
 	_status.text = _status_text()
 

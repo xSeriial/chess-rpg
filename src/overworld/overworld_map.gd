@@ -8,11 +8,12 @@ signal door_entered(door: Door)
 ## The player pressed Start.
 signal menu_requested
 ## The player agreed to a game of chess and the dialogue is over.
-signal battle_requested
+signal battle_requested(opponent: ChessOpponent)
 
 const SOLID := "solid"
 
-var _battle_follows := false
+## Set when a battle follows the dialogue.
+var _opponent: ChessOpponent
 
 @onready var _player: Player = $Player
 @onready var _dialogue_box: DialogueBox = $DialogueBox
@@ -86,11 +87,13 @@ func _on_player_interacted(cell: Vector2i, facing: Vector2i) -> void:
 
 
 func _on_choice_chosen(choice: DialogueChoice) -> void:
-	_battle_follows = _battle_follows or choice.starts_battle
+	if choice.opponent:
+		_opponent = choice.opponent
 
 
 func _on_dialogue_finished() -> void:
 	_player.is_busy = false
-	if _battle_follows:
-		_battle_follows = false
-		battle_requested.emit()
+	if _opponent:
+		var opponent := _opponent
+		_opponent = null
+		battle_requested.emit(opponent)
