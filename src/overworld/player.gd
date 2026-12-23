@@ -1,11 +1,14 @@
 class_name Player
 extends Node2D
 ## The player on a map. Walks with the D-pad, runs while B is held and interacts with A.
+## Start asks for the menu.
 
 ## A was pressed while the player faces this cell.
 signal interacted(cell: Vector2i, facing: Vector2i)
 ## A step to this cell is over.
 signal stepped(cell: Vector2i)
+## Start was pressed. During a step, this waits until the step is over.
+signal menu_requested
 
 const DIRECTIONS: Dictionary[StringName, Vector2i] = {
 	&"pad_down": Vector2i.DOWN,
@@ -16,10 +19,11 @@ const DIRECTIONS: Dictionary[StringName, Vector2i] = {
 ## Rows of the character sheet from top to bottom.
 const SHEET_ROWS: Array[Vector2i] = [Vector2i.DOWN, Vector2i.UP, Vector2i.LEFT, Vector2i.RIGHT]
 
-## While true, the player stands still and ignores A.
+## While true, the player stands still and ignores A and Start.
 var is_busy := false
 
 var _walker: GridWalker
+var _wants_menu := false
 ## Held directions, the newest one first.
 var _held: Array[Vector2i] = []
 
@@ -37,6 +41,10 @@ func _physics_process(_delta: float) -> void:
 	if _walker == null:
 		return
 	var was_on_tile := _walker.is_on_tile()
+	if _wants_menu and was_on_tile:
+		_wants_menu = false
+		menu_requested.emit()
+		return
 	var direction := Vector2i.ZERO if is_busy else _read_direction()
 	_walker.tick(direction, Input.is_action_pressed(&"button_b"))
 	_show_walker()
@@ -45,9 +53,13 @@ func _physics_process(_delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if is_busy or _walker == null or not _walker.is_on_tile():
+	if is_busy or _walker == null:
 		return
-	if Input.is_action_just_pressed_by_event(&"button_a", event):
+	if Input.is_action_just_pressed_by_event(&"button_start", event):
+		_wants_menu = true
+	elif not _walker.is_on_tile() or _wants_menu:
+		return
+	elif Input.is_action_just_pressed_by_event(&"button_a", event):
 		get_viewport().set_input_as_handled()
 		interacted.emit(_walker.faced_cell(), _walker.facing)
 

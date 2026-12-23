@@ -5,6 +5,8 @@ extends Node2D
 
 ## The player stepped on a door.
 signal door_entered(door: Door)
+## The player pressed Start.
+signal menu_requested
 
 const SOLID := "solid"
 
@@ -17,6 +19,7 @@ func _ready() -> void:
 	y_sort_enabled = true
 	_player.interacted.connect(_on_player_interacted)
 	_player.stepped.connect(_on_player_stepped)
+	_player.menu_requested.connect(menu_requested.emit)
 	_dialogue_box.finished.connect(_on_dialogue_finished)
 	_player.enter(Vector2i(_player.position) / GridWalker.TILE_SIZE, is_blocked)
 
