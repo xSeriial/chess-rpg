@@ -96,11 +96,10 @@ func _search_root(
 
 ## The score for the side to move. Only exact between alpha and beta.
 func _search(board: ChessBoard, depth: int, ply: int, alpha: int, beta: int) -> int:
-	if _is_stopped():
-		return 0
-	if board.quiet_moves >= ChessGame.MAX_QUIET_MOVES:
+	if _is_stopped() or board.is_insufficient_material():
 		return DRAW
-	if depth == 0:
+	var is_last := board.quiet_moves >= ChessGame.MAX_QUIET_MOVES
+	if depth == 0 and not is_last:
 		return _search_captures(board, alpha, beta)
 	var has_legal_move := false
 	var moves := board.possible_moves()
@@ -109,6 +108,9 @@ func _search(board: ChessBoard, depth: int, ply: int, alpha: int, beta: int) -> 
 		var next := board.after(move)
 		if next.can_take_king():
 			continue
+		if is_last:
+			# Only a mate counts more than the fifty move rule.
+			return DRAW
 		has_legal_move = true
 		alpha = maxi(alpha, -_search(next, depth - 1, ply + 1, -beta, -alpha))
 		if alpha >= beta:
@@ -119,13 +121,17 @@ func _search(board: ChessBoard, depth: int, ply: int, alpha: int, beta: int) -> 
 	return ply - MATE if board.is_check() else DRAW
 
 
-## Follows captures to their end, so that no exchange is judged halfway.
+## Follows captures and promotions to their end, so that no exchange is judged halfway.
 func _search_captures(board: ChessBoard, alpha: int, beta: int) -> int:
 	alpha = maxi(alpha, ChessEvaluation.evaluate(board))
 	if alpha >= beta or _is_stopped():
 		return alpha
 	var captures: Array[ChessMove] = board.possible_moves().filter(
-		func(move: ChessMove) -> bool: return board.piece_at(move.to) != ChessPiece.Kind.NONE
+		func(move: ChessMove) -> bool:
+			return (
+				board.piece_at(move.to) != ChessPiece.Kind.NONE
+				or move.promotion != ChessPiece.Kind.NONE
+			)
 	)
 	_sort_captures_first(board, captures)
 	for move in captures:

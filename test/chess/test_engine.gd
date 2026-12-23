@@ -28,6 +28,21 @@ func test_a_careless_opponent_does_not_miss_a_mate_it_sees() -> void:
 		assert_eq(_find("7k/8/6K1/8/8/8/8/R7 w - - 0 1", 2, 0, 300, i), "a1a8")
 
 
+func test_finds_mate_with_the_last_quiet_move() -> void:
+	for i in 10:
+		assert_eq(_find("7k/8/6K1/8/8/8/8/R7 w - - 99 90", 2, 0, 0, i), "a1a8")
+
+
+func test_does_not_trade_into_a_dead_draw() -> void:
+	# Taking the knight loses the last pawn.
+	assert_ne(_find("8/8/8/8/2k5/1n6/P7/K1B5 w - - 0 1", 3), "a2b3")
+
+
+func test_sees_a_promotion_as_the_answer() -> void:
+	# The rook must guard d1.
+	assert_has(["h5h1", "h5d5"], _find("k7/8/8/7R/8/8/K2p4/8 w - - 0 1", 1))
+
+
 func test_avoids_stalemate_when_winning() -> void:
 	var game := _game("7k/8/5K2/8/8/8/8/6Q1 w - - 0 1")
 	game.play(ChessEngine.new().find_move(game, _opponent(2)))
