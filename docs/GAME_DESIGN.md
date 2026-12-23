@@ -27,6 +27,13 @@ This is the most important requirement: it must look and feel like a GBA RPG.
 - **Hints:** give an engine recommendation during a game.
 - **Drawbacks:** can be applied after making a bad move.
 
+## Chess engine
+The game uses its own engine, written in GDScript on top of the rules in `src/chess/`. It plays the opponents and gives the hints.
+- It runs on every platform without native builds.
+- It can play as weakly as a beginner, make human-like mistakes and be weak against certain openings.
+- It will not reach the strength of Stockfish. If it gets too slow or too weak, its slow parts can move to native code.
+- Stockfish is not used. Its GPL licence affects distribution and app stores.
+
 ## Story
 1. **Small town.** The player's best friend tells them about a game called chess and plays against them. The friend is really bad, which motivates the player to get into it.
 2. **School days.** Each day has one class, such as maths or chemistry. Answering 3 simple questions passes it. Then comes the chess club, where the player freely learns openings or plays other students. After a match the player can go to bed, which starts the next day.
@@ -35,5 +42,4 @@ This is the most important requirement: it must look and feel like a GBA RPG.
 5. **Championship.** The final competition against the best chess player.
 
 ## Open questions
-- Own chess engine or Stockfish? Stockfish is GPL, which affects distribution and app stores.
 - What exactly does a drawback do: take back the move, or give the opponent a handicap?
