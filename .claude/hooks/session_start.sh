@@ -18,6 +18,5 @@ echo "Current branch: ${branch:-detached HEAD}"
 if ! python3 tools/branch_policy.py branch "$branch" 2>/dev/null; then
 	echo "Edits are blocked here. Use the start-issue skill to create an issue and its branch first."
 fi
-next="$(grep -m1 -E '^- \[ \] ' TASK.md 2>/dev/null)"
-echo "Next open item in TASK.md: ${next:-none}"
+echo "Next issue: $(python3 tools/next_issue.py 2>&1 | tail -1)"
 exit 0

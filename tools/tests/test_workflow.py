@@ -42,19 +42,17 @@ class PolicyTest(unittest.TestCase):
 
     def test_pull_requests(self):
         def errors(
-            base="develop", head="feat/1-x", title="feat: x (#1)", files=("README.md",), kept=None, same=True, state="open"
+            base="develop", head="feat/1-x", title="feat: x (#1)", files=("README.md",), same=True, state="open"
         ):
-            return policy.pr_errors(base, head, title, list(files), list(files if kept is None else kept), same, lambda _: state)
+            return policy.pr_errors(base, head, title, list(files), same, lambda _: state)
 
         self.assertEqual(errors(), [])
-        self.assertEqual(errors(head="xSeriial-patch-1", title="Update", files=["TASK.md"]), [])
+        self.assertTrue(errors(head="xSeriial-patch-1", title="Update"))
         self.assertEqual(errors(base="main", head="develop"), [])
         self.assertTrue(errors(base="main"))
         self.assertTrue(errors(base="main", head="develop", same=False))
         self.assertTrue(errors(title="Add x"))
         self.assertTrue(errors(files=["src/a.gd"]))
-        # A deleted test does not count as a test.
-        self.assertTrue(errors(files=["src/a.gd", "test/test_a.gd"], kept=["src/a.gd"]))
         for state in ("closed", "missing", None):
             self.assertTrue(errors(state=state), state)
 
@@ -209,8 +207,8 @@ class GitHookTest(unittest.TestCase):
             ["git", *identity, *args], cwd=self.repo, env=env, capture_output=True, text=True, check=False
         ).returncode
 
-    def write(self, text):
-        with open(os.path.join(self.repo, "a.gd"), "w", encoding="utf-8") as file:
+    def write(self, text, path="a.gd"):
+        with open(os.path.join(self.repo, path), "w", encoding="utf-8") as file:
             file.write(text)
 
     def test_commit_message_and_branch(self):
@@ -227,6 +225,23 @@ class GitHookTest(unittest.TestCase):
         self.assertNotEqual(self.git("commit", "-m", "feat: x (#1)"), 0)
         self.git("add", "a.gd")
         self.assertEqual(self.git("commit", "-m", "feat: x (#1)"), 0)
+
+    def test_deleted_tests_do_not_count(self):
+        os.makedirs(os.path.join(self.repo, "test"))
+        os.makedirs(os.path.join(self.repo, "src"))
+        self.write("extends Node\n", "test/test_a.gd")
+        self.git("add", "test")
+        self.assertEqual(self.git("commit", "-m", "test: x (#1)"), 0)
+        self.git("tag", "base")
+        self.git("rm", "-q", "test/test_a.gd")
+        self.write("extends Node\n", "src/a.gd")
+        self.git("add", "src")
+        self.assertEqual(self.git("commit", "-m", "feat: x (#1)"), 0)
+        policy_script = os.path.join(self.repo, "tools", "branch_policy.py")
+        result = subprocess.run(
+            [sys.executable, policy_script, "tests", "base"], cwd=self.repo, capture_output=True, check=False
+        )
+        self.assertEqual(result.returncode, 1)
 
 
 class PostEditTest(unittest.TestCase):

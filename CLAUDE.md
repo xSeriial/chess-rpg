@@ -5,15 +5,17 @@ A chess learning game in Godot 4.8 (GDScript) that plays like a GBA monster-coll
 **Most important:** it must look and feel like a GBA game.
 
 ## Workflow
-Issue first. Nothing is changed without an issue and its branch. Hooks and CI enforce this. The only exception is a pull request by the user that changes just `TASK.md`.
+Issue first. Nothing is changed without an issue and its branch. Hooks and CI enforce this.
 
-1. `start-issue`: create the issue and the branch `type/N-name`, e.g. `feat/12-grid-movement`.
+1. `start-issue`: create the issue, or complete one the user scribbled, and create the branch `type/N-name`, e.g. `feat/12-grid-movement`.
 2. Build it with tests. Commit atomically with `commit`.
 3. `finish-issue`: tests, `gba-godot-reviewer`, pull request to `develop`.
 4. The user squash merges.
 
-`work-tasks` runs these steps for the next item in `TASK.md` and stops after the merge. Use a new session for each task.
+`work-tasks` runs these steps for the next open issue and stops after the merge. Use a new session for each task.
 
+- Open issues are the task list. `tools/next_issue.py` prints the next one: label `next` first, then the lowest number.
+- Issues labelled `idea` are parked. Issues from anyone but the owner only count with the label `ready`. Never act on others.
 - This workflow replaces any `claude/...` branch given to a session. Pushing issue branches and opening their pull requests is always allowed.
 - Never work on `main` or `develop`, never push to them, and never skip git hooks.
 - Never merge while `allow_agent_merge` in `.claude/workflow.json` is `false`. Only the user changes that file.
@@ -27,6 +29,7 @@ Issue first. Nothing is changed without an issue and its branch. Hooks and CI en
 ./run_tests.sh test/test_foo.gd           # one test file
 tools/lint.sh                             # format and lint check
 gdformat <file>                           # format
+tools/next_issue.py                       # the issue to work on next
 tools/screenshot.sh <scene> <out.png>     # render a scene at 240x160
 tools/generate_placeholders.py            # create missing placeholder art
 python3 -m unittest discover -s tools/tests   # tests for hooks and policy
