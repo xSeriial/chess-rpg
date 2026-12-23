@@ -44,6 +44,23 @@ func test_runs_while_b_is_held() -> void:
 	assert_eq(_player.position, Vector2(64, 80))
 
 
+func test_enters_with_the_given_facing() -> void:
+	_player.enter(START, func(_cell: Vector2i) -> bool: return false, Vector2i.LEFT)
+	assert_eq((_player.get_node("Sprite") as Sprite2D).frame_coords, Vector2i(0, 2))
+
+
+func test_tells_when_a_step_is_over() -> void:
+	watch_signals(_player)
+	Input.action_press(&"pad_down")
+	simulate(_player, 15, 0.0)
+	assert_signal_not_emitted(_player, "stepped")
+	simulate(_player, 1, 0.0)
+	assert_signal_emitted_with_parameters(_player, "stepped", [START + Vector2i.DOWN])
+	Input.action_release(&"pad_down")
+	simulate(_player, 16, 0.0)
+	assert_signal_emit_count(_player, "stepped", 1)
+
+
 func test_the_newest_direction_wins() -> void:
 	Input.action_press(&"pad_down")
 	simulate(_player, 16, 0.0)
