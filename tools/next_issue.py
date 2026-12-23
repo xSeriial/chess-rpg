@@ -42,6 +42,6 @@ def open_issues():
 if __name__ == "__main__":
     try:
         issue = next_issue(open_issues())
-    except (OSError, subprocess.SubprocessError) as error:
+    except (OSError, ValueError, subprocess.SubprocessError) as error:
         sys.exit(f"next_issue: could not read the issues from GitHub: {error}")
     print(f"#{issue['number']} {issue['title']}" if issue else "none")
