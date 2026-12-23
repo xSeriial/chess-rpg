@@ -32,6 +32,11 @@ func test_scaling_keeps_pixels_crisp() -> void:
 	assert_true(ProjectSettings.get_setting("rendering/2d/snap/snap_2d_vertices_to_pixel"))
 
 
+func test_outside_of_a_map_is_black() -> void:
+	var setting := "rendering/environment/defaults/default_clear_color"
+	assert_eq(ProjectSettings.get_setting(setting), Color.BLACK)
+
+
 func test_renderer_runs_on_every_platform() -> void:
 	for setting in ["rendering_method", "rendering_method.mobile"]:
 		assert_eq(ProjectSettings.get_setting("rendering/renderer/" + setting), "gl_compatibility")

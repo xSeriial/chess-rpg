@@ -19,7 +19,7 @@ func test_press_start_blinks() -> void:
 	assert_true(label.visible)
 
 
-func test_start_opens_the_test_map() -> void:
+func test_start_opens_the_overworld() -> void:
 	var screen: TitleScreen = load(SCENE).instantiate()
 	add_child_autofree(screen)
 	var event := InputEventAction.new()
@@ -27,9 +27,9 @@ func test_start_opens_the_test_map() -> void:
 	event.pressed = true
 	screen._unhandled_input(event)
 	await wait_process_frames(2)
-	var map := get_tree().current_scene as OverworldMap
-	assert_not_null(map)
-	if map:
+	var overworld := get_tree().current_scene as Overworld
+	assert_not_null(overworld)
+	if overworld:
 		get_tree().unload_current_scene()
 		await wait_process_frames(2)
 

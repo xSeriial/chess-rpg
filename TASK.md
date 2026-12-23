@@ -7,7 +7,7 @@ A pull request that changes only this file needs no issue.
 - [x] Grid movement: walk on a 16x16 grid in four directions with collision, a run button and a following camera, supports several tile sheets, one per theme (#8)
 - [x] Dialogue box: text box at the bottom, letters appear one by one, A advances, supports choices (#12)
 - [x] NPC interaction: face an NPC or sign and press A to talk, each NPC's look is an image set in its data (#18)
-- [ ] Doors and map changes: fade between maps and appear at the right spot
+- [x] Doors and map changes: fade between maps and appear at the right spot (#20)
 - [ ] Start menu: opens with Start, closes with B
 - [ ] Save and load: position, story progress and inventory
 

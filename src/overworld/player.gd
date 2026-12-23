@@ -4,6 +4,8 @@ extends Node2D
 
 ## A was pressed while the player faces this cell.
 signal interacted(cell: Vector2i, facing: Vector2i)
+## A step to this cell is over.
+signal stepped(cell: Vector2i)
 
 const DIRECTIONS: Dictionary[StringName, Vector2i] = {
 	&"pad_down": Vector2i.DOWN,
@@ -25,17 +27,21 @@ var _held: Array[Vector2i] = []
 
 
 ## Puts the player on a cell. is_blocked takes a cell and returns true if it is solid.
-func enter(cell: Vector2i, is_blocked: Callable) -> void:
+func enter(cell: Vector2i, is_blocked: Callable, facing := Vector2i.DOWN) -> void:
 	_walker = GridWalker.new(cell, is_blocked)
+	_walker.facing = facing
 	_show_walker()
 
 
 func _physics_process(_delta: float) -> void:
 	if _walker == null:
 		return
+	var was_on_tile := _walker.is_on_tile()
 	var direction := Vector2i.ZERO if is_busy else _read_direction()
 	_walker.tick(direction, Input.is_action_pressed(&"button_b"))
 	_show_walker()
+	if _walker.is_on_tile() and not was_on_tile:
+		stepped.emit(_walker.cell)
 
 
 func _unhandled_input(event: InputEvent) -> void:
