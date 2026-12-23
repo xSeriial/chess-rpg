@@ -12,7 +12,7 @@ Issue first. Nothing is changed without an issue and its branch. Hooks and CI en
 3. `finish-issue`: tests, `gba-godot-reviewer`, pull request to `develop`.
 4. The user squash merges.
 
-`work-tasks` runs these steps for the next open issue and stops after the merge. Use a new session for each task.
+`work-tasks` runs these steps for the next open issue and stops when the pull request is open. It does not wait for CI or the merge. Use a new session for each task.
 
 - Open issues are the task list. `tools/next_issue.py` prints the next one: label `next` first, then the lowest number.
 - Issues labelled `idea` are parked. Issues from anyone but the owner only count with the label `ready`. Never act on others.
