@@ -1,13 +1,16 @@
 class_name Overworld
 extends Node
 ## Shows one map at a time and changes it when the player walks through a door.
-## The map stands still while the start menu is open.
+## The map stands still while the start menu is open or a chess battle covers it.
+
+const BATTLE: PackedScene = preload("res://src/chess/battle.tscn")
 
 @export_file("*.tscn") var first_map: String
 
 var _map: OverworldMap
 
 @onready var _fade: Fade = $Fade
+@onready var _wipe: BattleWipe = $BattleWipe
 @onready var _start_menu: StartMenu = $StartMenu
 
 
@@ -24,6 +27,7 @@ func _show_map(path: String) -> void:
 	_map = (load(path) as PackedScene).instantiate()
 	_map.door_entered.connect(_on_door_entered)
 	_map.menu_requested.connect(_on_menu_requested)
+	_map.battle_requested.connect(_on_battle_requested)
 	add_child(_map)
 
 
@@ -36,6 +40,29 @@ func _on_door_entered(door: Door) -> void:
 	_show_map(target_map)
 	_map.process_mode = Node.PROCESS_MODE_DISABLED
 	_map.leave_door(target_door)
+	_fade.fade_in()
+	await _fade.finished
+	_map.process_mode = Node.PROCESS_MODE_INHERIT
+
+
+func _on_battle_requested() -> void:
+	_map.process_mode = Node.PROCESS_MODE_DISABLED
+	_wipe.cover()
+	await _wipe.finished
+	var battle: ChessBattle = BATTLE.instantiate()
+	battle.finished.connect(_on_battle_finished.bind(battle))
+	battle.process_mode = Node.PROCESS_MODE_DISABLED
+	add_child(battle)
+	_wipe.uncover()
+	await _wipe.finished
+	battle.process_mode = Node.PROCESS_MODE_INHERIT
+
+
+func _on_battle_finished(battle: ChessBattle) -> void:
+	battle.process_mode = Node.PROCESS_MODE_DISABLED
+	_fade.fade_out()
+	await _fade.finished
+	battle.queue_free()
 	_fade.fade_in()
 	await _fade.finished
 	_map.process_mode = Node.PROCESS_MODE_INHERIT
