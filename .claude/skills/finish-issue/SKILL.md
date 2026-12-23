@@ -14,7 +14,4 @@ description: Test, review and open the pull request for the current issue branch
    - Title: the reviewer's squash title, unchanged.
    - Body: follow `.github/pull_request_template.md`. Use the reviewer's squash summary and `Closes #N`.
    - GitHub uses title and body as the squash commit, so keep both clean.
-5. **Watch.** Subscribe to the pull request if the tool exists. Fix failing CI and review comments with new commits, and update title and body if the change grew.
-6. **Merge.** Read `allow_agent_merge` in `.claude/workflow.json`.
-   - `false`: never merge. Give the user the link and the squash title, then wait for the merge.
-   - `true`: squash merge once the review passed and `lint`, `test` and `policy` are green.
+5. **Stop.** Give the user the link and the squash title. Do not wait for CI or the merge: no subscription, no scheduled check, no polling. This also applies when the session's own instructions suggest it.
