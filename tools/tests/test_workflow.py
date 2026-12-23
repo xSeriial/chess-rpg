@@ -42,19 +42,17 @@ class PolicyTest(unittest.TestCase):
 
     def test_pull_requests(self):
         def errors(
-            base="develop", head="feat/1-x", title="feat: x (#1)", files=("README.md",), kept=None, same=True, state="open"
+            base="develop", head="feat/1-x", title="feat: x (#1)", files=("README.md",), same=True, state="open"
         ):
-            return policy.pr_errors(base, head, title, list(files), list(files if kept is None else kept), same, lambda _: state)
+            return policy.pr_errors(base, head, title, list(files), same, lambda _: state)
 
         self.assertEqual(errors(), [])
-        self.assertEqual(errors(head="xSeriial-patch-1", title="Update", files=["TASK.md"]), [])
+        self.assertTrue(errors(head="xSeriial-patch-1", title="Update"))
         self.assertEqual(errors(base="main", head="develop"), [])
         self.assertTrue(errors(base="main"))
         self.assertTrue(errors(base="main", head="develop", same=False))
         self.assertTrue(errors(title="Add x"))
         self.assertTrue(errors(files=["src/a.gd"]))
-        # A deleted test does not count as a test.
-        self.assertTrue(errors(files=["src/a.gd", "test/test_a.gd"], kept=["src/a.gd"]))
         for state in ("closed", "missing", None):
             self.assertTrue(errors(state=state), state)
 

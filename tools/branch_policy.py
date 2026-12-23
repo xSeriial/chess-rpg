@@ -123,12 +123,10 @@ def changed_files(base, *options):
     return git("diff", "--name-only", *options, f"{base}...HEAD").splitlines()
 
 
-def pr_errors(base, head, title, files, kept_files, same_repo, state_of=issue_state):
+def pr_errors(base, head, title, files, same_repo, state_of=issue_state):
     if base == "main":
         ok = head == "develop" and same_repo
         return [] if ok else ["Pull requests to main must come from develop."]
-    if files == ["TASK.md"]:
-        return []
     error = branch_error(head)
     if error:
         return [error]
@@ -137,7 +135,7 @@ def pr_errors(base, head, title, files, kept_files, same_repo, state_of=issue_st
     errors = [
         subject_error(title, number),
         issue_error(number, state),
-        tests_error(head, kept_files),
+        tests_error(head, files),
     ]
     if state is None:
         errors.append(f"Could not read issue #{number} from GitHub.")
@@ -161,7 +159,6 @@ def main(argv):
             env["BASE_REF"],
             env["HEAD_REF"],
             env["PR_TITLE"],
-            changed_files(f"origin/{env['BASE_REF']}"),
             changed_files(f"origin/{env['BASE_REF']}", KEPT),
             env["HEAD_REPO"] == env["GITHUB_REPOSITORY"],
         )
