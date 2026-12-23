@@ -20,6 +20,26 @@ func test_a_fixed_time_does_not_change_the_mistake_chance() -> void:
 	assert_eq(opponent.mistake_chance_in(1000), 20)
 
 
+func test_a_random_colour_is_white_in_half_of_the_games() -> void:
+	var random := RandomNumberGenerator.new()
+	random.seed = 1
+	var white := 0
+	for i in 1000:
+		if ChessOpponent.new().pick_side(random) == ChessPiece.Side.WHITE:
+			white += 1
+	assert_between(white, 450, 550)
+
+
+func test_a_fixed_colour_is_always_the_same() -> void:
+	var opponent := ChessOpponent.new()
+	var random := RandomNumberGenerator.new()
+	for i in 20:
+		opponent.colour = ChessOpponent.Colour.WHITE
+		assert_eq(opponent.pick_side(random), ChessPiece.Side.WHITE)
+		opponent.colour = ChessOpponent.Colour.BLACK
+		assert_eq(opponent.pick_side(random), ChessPiece.Side.BLACK)
+
+
 func test_each_tier_is_harder_than_the_one_before() -> void:
 	for i in range(1, TIERS.size()):
 		var weaker := _load_tier(TIERS[i - 1])

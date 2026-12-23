@@ -2,11 +2,15 @@ class_name ChessOpponent
 extends Resource
 ## How well someone plays chess. The files in opponents/ go from beginner to master.
 
+## The colour an opponent plays. RANDOM gives the player white in half of the games.
+enum Colour { RANDOM, WHITE, BLACK }
+
 ## How much worse someone plays after an opening they are weak against.
 const WEAK_MAX_DEPTH := 2
 const WEAK_MISTAKE_CHANCE := 25
 const WEAK_CARELESSNESS := 50
 
+@export var colour := Colour.RANDOM
 ## Moves of both sides to look ahead. Captures are always followed to their end.
 @export_range(1, 6) var depth := 1
 ## Percent of the moves that are played without looking at the answer, on average. Quick
@@ -22,6 +26,15 @@ const WEAK_CARELESSNESS := 50
 @export var openings: Array[ChessOpening] = []
 ## Walks into these openings when the player uses them, and plays worse for the rest of the game.
 @export var weaknesses: Array[ChessOpening] = []
+
+
+func pick_side(random: RandomNumberGenerator) -> ChessPiece.Side:
+	match colour:
+		Colour.WHITE:
+			return ChessPiece.Side.WHITE
+		Colour.BLACK:
+			return ChessPiece.Side.BLACK
+	return ChessPiece.Side.WHITE if random.randi() % 2 == 0 else ChessPiece.Side.BLACK
 
 
 func pick_thinking_msec(random: RandomNumberGenerator) -> int:

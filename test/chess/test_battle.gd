@@ -86,7 +86,7 @@ func test_buttons_do_nothing_while_the_opponent_moves() -> void:
 
 
 func test_the_opponent_takes_its_time_although_the_move_is_found() -> void:
-	var opponent := ChessOpponent.new()
+	var opponent := _opponent()
 	opponent.min_thinking_msec = 2000
 	opponent.max_thinking_msec = 2000
 	_start_game(ChessGame.new(ChessBoard.from_fen("k7/8/8/8/8/8/7p/K7 b - - 0 1")), opponent)
@@ -100,7 +100,7 @@ func test_leaving_while_the_opponent_thinks_does_not_wait_for_the_move() -> void
 	var game := ChessGame.new()
 	game.play(ChessMove.from_uci("e2e4"))
 	var start := Time.get_ticks_msec()
-	_start_game(game, load("res://src/chess/opponents/master.tres"))
+	_start_game(game, _tier("master", ChessOpponent.Colour.BLACK))
 	assert_eq(_status(), "THINKING")
 	remove_child(_battle)
 	assert_lt(Time.get_ticks_msec() - start, 500)

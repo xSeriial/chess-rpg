@@ -15,8 +15,14 @@ func _start(fen: String = ChessBoard.START_FEN) -> void:
 	_start_game(ChessGame.new(ChessBoard.from_fen(fen)))
 
 
+func _start_as_black(fen: String = ChessBoard.START_FEN) -> void:
+	var opponent := _tier("beginner", ChessOpponent.Colour.WHITE)
+	_start_game(ChessGame.new(ChessBoard.from_fen(fen)), opponent)
+
+
+## The player is white unless the opponent has another colour.
 func _start_game(
-	game: ChessGame, opponent: ChessOpponent = load("res://src/chess/opponents/beginner.tres")
+	game: ChessGame, opponent: ChessOpponent = _tier("beginner", ChessOpponent.Colour.BLACK)
 ) -> void:
 	_battle = load("res://src/chess/battle.tscn").instantiate()
 	_battle.game = game
@@ -26,6 +32,18 @@ func _start_game(
 	_view = _battle.get_node("Board")
 	_promotions = _battle.get_node("Promotions")
 	_box = _battle.get_node("DialogueBox")
+
+
+func _tier(tier: String, colour: ChessOpponent.Colour) -> ChessOpponent:
+	var opponent: ChessOpponent = load("res://src/chess/opponents/%s.tres" % tier).duplicate()
+	opponent.colour = colour
+	return opponent
+
+
+func _opponent() -> ChessOpponent:
+	var opponent := ChessOpponent.new()
+	opponent.colour = ChessOpponent.Colour.BLACK
+	return opponent
 
 
 ## Plays a move and lets the opponent answer.
@@ -56,7 +74,7 @@ func _assert_text_and_end(dialogue: Dialogue) -> void:
 ## Moves the cursor to a square with the pad and presses A.
 func _press_on(square: String) -> void:
 	var target := ChessMove.square(square)
-	var way := Vector2i(target % 8 - _view.cursor % 8, target / 8 - _view.cursor / 8)
+	var way := _view.cell_of(target) - _view.cell_of(_view.cursor)
 	for i in absi(way.x):
 		_press(&"pad_right" if way.x > 0 else &"pad_left")
 	for i in absi(way.y):
