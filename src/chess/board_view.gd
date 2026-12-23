@@ -1,6 +1,6 @@
 class_name BoardView
 extends Node2D
-## Draws a chess board with white at the bottom, its pieces and markers.
+## Draws a chess board with its pieces and markers.
 
 ## The piece has arrived. The board is still the one from before the move.
 signal slid
@@ -18,6 +18,11 @@ const SLIDE_TICKS := 12
 var board: ChessBoard:
 	set(value):
 		board = value
+		queue_redraw()
+## The side the board is seen from.
+var bottom_side := ChessPiece.Side.WHITE:
+	set(value):
+		bottom_side = value
 		queue_redraw()
 var cursor := 0:
 	set(value):
@@ -46,6 +51,18 @@ func slide(move: ChessMove) -> void:
 	_sliding = move
 	_ticks = 0
 	set_physics_process(true)
+
+
+## The column and row of a square on the screen.
+func cell_of(square: int) -> Vector2i:
+	var place := square if bottom_side == ChessPiece.Side.WHITE else 63 - square
+	return Vector2i(place % 8, place / 8)
+
+
+## The square in a column and row on the screen.
+func square_at(cell: Vector2i) -> int:
+	var place := cell.y * 8 + cell.x
+	return place if bottom_side == ChessPiece.Side.WHITE else 63 - place
 
 
 ## Where the piece of a square is drawn, in whole pixels.
@@ -99,4 +116,4 @@ func _draw_tile(sheet: Texture2D, tile: Vector2i, at: Vector2i) -> void:
 
 
 func _corner(square: int) -> Vector2i:
-	return Vector2i(square % 8, square / 8) * SQUARE
+	return cell_of(square) * SQUARE

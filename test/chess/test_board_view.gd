@@ -29,3 +29,26 @@ func test_a_piece_slides_to_its_target() -> void:
 	simulate(_view, BoardView.SLIDE_TICKS / 2, 0.0, true)
 	assert_signal_emit_count(_view, "slid", 1)
 	assert_false(_view.is_physics_processing())
+
+
+func test_the_board_can_be_turned_around() -> void:
+	_view.bottom_side = ChessPiece.Side.BLACK
+	assert_eq(_view.piece_position(ChessMove.square("h1")), Vector2i(0, 0))
+	assert_eq(_view.piece_position(ChessMove.square("a8")), Vector2i(112, 112))
+	assert_eq(_view.piece_position(ChessMove.square("e8")), Vector2i(48, 112))
+
+
+func test_every_cell_leads_back_to_its_square() -> void:
+	for side: ChessPiece.Side in [ChessPiece.Side.WHITE, ChessPiece.Side.BLACK]:
+		_view.bottom_side = side
+		for square in 64:
+			assert_eq(_view.square_at(_view.cell_of(square)), square)
+
+
+func test_a_piece_slides_on_the_turned_board() -> void:
+	_view.bottom_side = ChessPiece.Side.BLACK
+	var from := ChessMove.square("g8")
+	_view.slide(ChessMove.from_uci("g8f6"))
+	assert_eq(_view.piece_position(from), Vector2i(16, 112))
+	simulate(_view, BoardView.SLIDE_TICKS / 2, 0.0, true)
+	assert_eq(_view.piece_position(from), Vector2i(24, 96))
