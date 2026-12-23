@@ -5,4 +5,4 @@
 [resource]
 script = ExtResource("1")
 title = "London System"
-moves = "d2d4 d7d5 g1f3 g8f6 c1f4"
+moves = "d2d4 d7d5 c1f4 g8f6 g1f3"
