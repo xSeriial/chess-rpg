@@ -1,7 +1,10 @@
 class_name OverworldMap
 extends Node2D
-## A map made of tile layers with a player, a dialogue box, NPCs and signs.
+## A map made of tile layers with a player, a dialogue box, NPCs, signs and doors.
 ## Everyone starts where the scene puts them.
+
+## The player stepped on a door.
+signal door_entered(door: Door)
 
 const SOLID := "solid"
 
@@ -13,14 +16,25 @@ func _ready() -> void:
 	# Whoever stands further down is drawn in front.
 	y_sort_enabled = true
 	_player.interacted.connect(_on_player_interacted)
+	_player.stepped.connect(_on_player_stepped)
 	_dialogue_box.finished.connect(_on_dialogue_finished)
 	_player.enter(Vector2i(_player.position) / GridWalker.TILE_SIZE, is_blocked)
 
 
+## Puts the player in front of a door, as if they just came out of it.
+func leave_door(door_name: StringName) -> void:
+	var door: Door = get_node(NodePath(door_name))
+	var direction := door.exit_direction()
+	_player.enter(door.cell() + direction, is_blocked, direction)
+
+
 ## Blocked are cells without any tile, with a solid tile on any layer, or with an NPC or sign.
+## Doors are free, also on a solid tile.
 func is_blocked(cell: Vector2i) -> bool:
 	if _find_interactable(cell):
 		return true
+	if _find_door(cell):
+		return false
 	var has_tile := false
 	for child in get_children():
 		var layer := child as TileMapLayer
@@ -39,6 +53,20 @@ func _find_interactable(cell: Vector2i) -> Interactable:
 		if interactable and interactable.cell() == cell:
 			return interactable
 	return null
+
+
+func _find_door(cell: Vector2i) -> Door:
+	for child in get_children():
+		var door := child as Door
+		if door and door.cell() == cell:
+			return door
+	return null
+
+
+func _on_player_stepped(cell: Vector2i) -> void:
+	var door := _find_door(cell)
+	if door:
+		door_entered.emit(door)
 
 
 func _on_player_interacted(cell: Vector2i, facing: Vector2i) -> void:

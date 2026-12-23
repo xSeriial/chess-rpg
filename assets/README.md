@@ -31,5 +31,10 @@ Each theme has its own tile sheet in `tiles/`, and a map can use several of them
 2. Create an `NpcData` resource in `src/overworld/npcs/`. Set its image and dialogue.
 3. Put `src/overworld/npc.tscn` directly under the map and set its data and the way it looks at the start.
 
+## Add a door
+1. Paint the door tile. Add a `Marker2D` with the script `src/overworld/door.gd` directly under the map, on the cell of the tile.
+2. Do the same on the other map.
+3. Set the target map and the name of the target door on both, and the direction the player comes out in.
+
 ## Font
 The font is Press Start 2P, always used at 8 pixels or a multiple. Its licence is in `fonts/OFL.txt`.
