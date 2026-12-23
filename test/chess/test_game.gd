@@ -105,3 +105,13 @@ func _game(fen: String) -> ChessGame:
 func _play(game: ChessGame, moves: String) -> void:
 	for text in moves.split(" "):
 		assert_true(game.play(ChessMove.from_uci(text)), text)
+
+
+func test_knows_which_positions_were_on_the_board() -> void:
+	var game := ChessGame.new()
+	var start := game.board
+	var other := start.after(ChessMove.from_uci("d2d4"))
+	game.play(ChessMove.from_uci("e2e4"))
+	assert_true(game.was_on_board(start))
+	assert_true(game.was_on_board(game.board))
+	assert_false(game.was_on_board(other))

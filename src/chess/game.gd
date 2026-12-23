@@ -51,6 +51,11 @@ func winner() -> ChessPiece.Side:
 	return ChessPiece.opponent(board.turn)
 
 
+## True if the position was already reached in this game.
+func was_on_board(position: ChessBoard) -> bool:
+	return position.is_same_position(board) or _past.any(position.is_same_position)
+
+
 func _set_board(new_board: ChessBoard) -> void:
 	board = new_board
 	legal_moves = board.legal_moves()

@@ -67,6 +67,16 @@ static func from_fen(fen: String = START_FEN) -> ChessBoard:
 	return board
 
 
+## The piece on a square as its kind, plus BLACK_PIECE for black. 0 if it is empty.
+func piece_at(square: int) -> int:
+	return _cells[square]
+
+
+## All 64 squares as in piece_at().
+func pieces() -> PackedByteArray:
+	return _cells
+
+
 func kind_at(square: int) -> ChessPiece.Kind:
 	return (_cells[square] % BLACK_PIECE) as ChessPiece.Kind
 
@@ -76,15 +86,39 @@ func side_at(square: int) -> ChessPiece.Side:
 	return ChessPiece.Side.BLACK if _cells[square] > BLACK_PIECE else ChessPiece.Side.WHITE
 
 
+## Moves that do not leave the own king in check.
 func legal_moves() -> Array[ChessMove]:
 	var moves: Array[ChessMove] = []
-	for move in _possible_moves():
-		if not after(move)._is_king_attacked(turn):
+	for move in possible_moves():
+		if not after(move).can_take_king():
 			moves.append(move)
 	return moves
 
 
-## The position after a move, which must be legal.
+## All moves of the side to move, also those that leave its king in check.
+func possible_moves() -> Array[ChessMove]:
+	var moves: Array[ChessMove] = []
+	for square in 64:
+		if _cells[square] == ChessPiece.Kind.NONE or side_at(square) != turn:
+			continue
+		match kind_at(square):
+			ChessPiece.Kind.KING:
+				_add_steps(moves, square, ALL_DIRECTIONS, false)
+				_add_castling(moves, square)
+			ChessPiece.Kind.QUEEN:
+				_add_steps(moves, square, ALL_DIRECTIONS, true)
+			ChessPiece.Kind.ROOK:
+				_add_steps(moves, square, STRAIGHT, true)
+			ChessPiece.Kind.BISHOP:
+				_add_steps(moves, square, DIAGONAL, true)
+			ChessPiece.Kind.KNIGHT:
+				_add_steps(moves, square, KNIGHT_JUMPS, false)
+			ChessPiece.Kind.PAWN:
+				_add_pawn_moves(moves, square)
+	return moves
+
+
+## The position after a possible move.
 func after(move: ChessMove) -> ChessBoard:
 	var next := ChessBoard.new()
 	next._cells = _cells.duplicate()
@@ -114,6 +148,11 @@ func after(move: ChessMove) -> ChessBoard:
 ## True if the side to move is in check.
 func is_check() -> bool:
 	return _is_king_attacked(turn)
+
+
+## True if the last move was illegal because it left its own king in check.
+func can_take_king() -> bool:
+	return _is_king_attacked(ChessPiece.opponent(turn))
 
 
 ## True if neither side can ever give mate.
@@ -206,29 +245,6 @@ func _is_attacked(square: int, by: ChessPiece.Side) -> bool:
 		):
 			return true
 	return false
-
-
-## All moves of the side to move, also those that leave its king in check.
-func _possible_moves() -> Array[ChessMove]:
-	var moves: Array[ChessMove] = []
-	for square in 64:
-		if _cells[square] == ChessPiece.Kind.NONE or side_at(square) != turn:
-			continue
-		match kind_at(square):
-			ChessPiece.Kind.KING:
-				_add_steps(moves, square, ALL_DIRECTIONS, false)
-				_add_castling(moves, square)
-			ChessPiece.Kind.QUEEN:
-				_add_steps(moves, square, ALL_DIRECTIONS, true)
-			ChessPiece.Kind.ROOK:
-				_add_steps(moves, square, STRAIGHT, true)
-			ChessPiece.Kind.BISHOP:
-				_add_steps(moves, square, DIAGONAL, true)
-			ChessPiece.Kind.KNIGHT:
-				_add_steps(moves, square, KNIGHT_JUMPS, false)
-			ChessPiece.Kind.PAWN:
-				_add_pawn_moves(moves, square)
-	return moves
 
 
 func _add_steps(moves: Array[ChessMove], from: int, steps: Array[Vector2i], slides: bool) -> void:
