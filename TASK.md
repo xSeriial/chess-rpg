@@ -8,7 +8,7 @@ A pull request that changes only this file needs no issue.
 - [x] Dialogue box: text box at the bottom, letters appear one by one, A advances, supports choices (#12)
 - [x] NPC interaction: face an NPC or sign and press A to talk, each NPC's look is an image set in its data (#18)
 - [x] Doors and map changes: fade between maps and appear at the right spot (#20)
-- [ ] Start menu: opens with Start, closes with B
+- [x] Start menu: opens with Start, closes with B (#22)
 - [ ] Save and load: position, story progress and inventory
 
 ## Chess
