@@ -98,6 +98,16 @@ func test_takes_back_moves_and_the_result() -> void:
 	assert_same(game.board, start)
 
 
+func test_knows_which_positions_were_on_the_board() -> void:
+	var game := ChessGame.new()
+	var start := game.board
+	var other := start.after(ChessMove.from_uci("d2d4"))
+	game.play(ChessMove.from_uci("e2e4"))
+	assert_true(game.was_on_board(start))
+	assert_true(game.was_on_board(game.board))
+	assert_false(game.was_on_board(other))
+
+
 func _game(fen: String) -> ChessGame:
 	return ChessGame.new(ChessBoard.from_fen(fen))
 

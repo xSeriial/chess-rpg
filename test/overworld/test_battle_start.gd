@@ -36,6 +36,7 @@ func test_the_battle_appears_when_the_screen_is_covered() -> void:
 	assert_null(_battle())
 	simulate(_wipe, 1, 0.0, true)
 	assert_not_null(_battle())
+	assert_eq(_battle().opponent, load("res://src/chess/opponents/beginner.tres"))
 	assert_false(_battle().can_process(), "still covered")
 	simulate(_wipe, WIPE, 0.0, true)
 	assert_true(_battle().can_process())
@@ -62,7 +63,7 @@ func test_a_battle_waits_for_the_rest_of_the_dialogue() -> void:
 	var box: DialogueBox = _map.get_node("DialogueBox")
 	watch_signals(_map)
 	var yes := DialogueChoice.new()
-	yes.starts_battle = true
+	yes.opponent = ChessOpponent.new()
 	yes.next = Dialogue.new()
 	yes.next.pages = ["Good luck!"]
 	box.chosen.emit(yes)
@@ -70,6 +71,7 @@ func test_a_battle_waits_for_the_rest_of_the_dialogue() -> void:
 	box.finished.emit()
 	box.finished.emit()
 	assert_signal_emit_count(_map, "battle_requested", 1)
+	assert_signal_emitted_with_parameters(_map, "battle_requested", [yes.opponent])
 
 
 func test_wipe_covers_dark_squares_first() -> void:

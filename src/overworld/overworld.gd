@@ -45,11 +45,12 @@ func _on_door_entered(door: Door) -> void:
 	_map.process_mode = Node.PROCESS_MODE_INHERIT
 
 
-func _on_battle_requested() -> void:
+func _on_battle_requested(opponent: ChessOpponent) -> void:
 	_map.process_mode = Node.PROCESS_MODE_DISABLED
 	_wipe.cover()
 	await _wipe.finished
 	var battle: ChessBattle = BATTLE.instantiate()
+	battle.opponent = opponent
 	battle.finished.connect(_on_battle_finished.bind(battle))
 	battle.process_mode = Node.PROCESS_MODE_DISABLED
 	add_child(battle)
