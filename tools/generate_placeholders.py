@@ -68,6 +68,15 @@ def character(color):
     return image
 
 
+def sign():
+    image = new(TILE, TILE)
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((6, 11, 9, 15), fill="#805030", outline=INK)
+    draw.rectangle((1, 1, 14, 11), fill="#c8a078", outline=INK)
+    text(image, (4, 3), "S", INK)
+    return image
+
+
 def chess_pieces():
     image = new(6 * TILE, 2 * TILE)
     draw = ImageDraw.Draw(image)
@@ -124,6 +133,7 @@ PLACEHOLDERS = {
     "tiles/indoor.png": indoor_tiles,
     "characters/player.png": lambda: character("#d05848"),
     "characters/npc.png": lambda: character("#5868b0"),
+    "objects/sign.png": sign,
     "pieces/classic.png": chess_pieces,
     "boards/classic.png": chess_board,
     "ui/text_box.png": text_box,

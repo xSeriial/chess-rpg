@@ -78,6 +78,15 @@ func test_feet_alternate_with_every_tile() -> void:
 	assert_eq(strides, [1, 0, 2, 0, 1, 0] as Array[int])
 
 
+func test_knows_the_faced_cell_and_when_a_step_is_over() -> void:
+	assert_eq(_walker.faced_cell(), START + Vector2i.DOWN)
+	assert_true(_walker.is_on_tile())
+	_tick(Vector2i.DOWN, 15)
+	assert_false(_walker.is_on_tile())
+	_tick(Vector2i.DOWN, 1)
+	assert_true(_walker.is_on_tile())
+
+
 func _tick(direction: Vector2i, times: int, run := false) -> void:
 	for i in times:
 		_walker.tick(direction, run)

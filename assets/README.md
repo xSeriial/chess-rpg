@@ -9,6 +9,7 @@ Use PNG with a transparent background, few colours and no smoothing.
 | `tiles/indoor.png` | 128x16 | 16x16 tiles: floor, rug, wall, window, table, shelf, bed, plant |
 | `characters/player.png` | 48x128 | 16x32 frames. Columns: stand, step left, step right. Rows: down, up, left, right |
 | `characters/npc.png` | 48x128 | Same as the player |
+| `objects/sign.png` | 16x16 | A sign the player can read |
 | `pieces/classic.png` | 96x32 | 16x16 pieces: king, queen, rook, bishop, knight, pawn. Rows: white, black |
 | `boards/classic.png` | 32x16 | 16x16 squares: light, dark |
 | `ui/text_box.png` | 24x24 | Frame in 8x8 parts. Corners stay, edges and middle stretch |
@@ -24,6 +25,11 @@ Each theme has its own tile sheet in `tiles/`, and a map can use several of them
 1. Add `tiles/<theme>.png` with 16x16 tiles, a row in the table above and a placeholder in the generator.
 2. Open `src/overworld/tiles.tres` in Godot, add the sheet as an atlas source and create its tiles.
 3. Tick the custom data `solid` for tiles that block the player.
+
+## Add an NPC
+1. Add `characters/<name>.png` in the layout of the player, a row in the table above and a placeholder in the generator.
+2. Create an `NpcData` resource in `src/overworld/npcs/`. Set its image and dialogue.
+3. Put `src/overworld/npc.tscn` directly under the map and set its data and the way it looks at the start.
 
 ## Font
 The font is Press Start 2P, always used at 8 pixels or a multiple. Its licence is in `fonts/OFL.txt`.

@@ -3,6 +3,15 @@
 [ext_resource type="Script" path="res://src/overworld/overworld_map.gd" id="1_sgysq"]
 [ext_resource type="TileSet" path="res://src/overworld/tiles.tres" id="2_j8ij2"]
 [ext_resource type="PackedScene" path="res://src/overworld/player.tscn" id="3_i5sbw"]
+[ext_resource type="PackedScene" path="res://src/dialogue/dialogue_box.tscn" id="4_box"]
+[ext_resource type="PackedScene" path="res://src/overworld/npc.tscn" id="5_npc"]
+[ext_resource type="Resource" path="res://src/overworld/npcs/test_npc.tres" id="6_data"]
+[ext_resource type="PackedScene" path="res://src/overworld/sign.tscn" id="7_sign"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue.gd" id="8_text"]
+
+[sub_resource type="Resource" id="SignText"]
+script = ExtResource("8_text")
+pages = Array[String](["Test map. Walk with the D-pad, run with B."])
 
 [node name="TestMap" type="Node2D" unique_id=742453191]
 script = ExtResource("1_sgysq")
@@ -17,3 +26,13 @@ tile_set = ExtResource("2_j8ij2")
 
 [node name="Player" type="Node2D" parent="." unique_id=2098911858 instance=ExtResource("3_i5sbw")]
 position = Vector2(304, 240)
+
+[node name="Npc" parent="." instance=ExtResource("5_npc")]
+position = Vector2(272, 224)
+data = ExtResource("6_data")
+
+[node name="Sign" parent="." instance=ExtResource("7_sign")]
+position = Vector2(336, 224)
+dialogue = SubResource("SignText")
+
+[node name="DialogueBox" parent="." instance=ExtResource("4_box")]

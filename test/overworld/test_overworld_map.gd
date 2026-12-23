@@ -18,6 +18,9 @@ func before_each() -> void:
 	player.name = "Player"
 	player.position = Vector2(16, 0)
 	_map.add_child(player)
+	var box: DialogueBox = load("res://src/dialogue/dialogue_box.tscn").instantiate()
+	box.name = "DialogueBox"
+	_map.add_child(box)
 	for x in 4:
 		_ground.set_cell(Vector2i(x, 0), 0, GRASS)
 	add_child_autofree(_map)
