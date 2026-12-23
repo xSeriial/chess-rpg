@@ -11,6 +11,7 @@ func test_all_openings_have_a_title_and_legal_moves() -> void:
 		assert_ne(opening.title, "", file)
 		var game := _play(opening.moves)
 		assert_true(opening.was_played(game), file)
+		assert_ne(game.board.turn, opening.side, "%s ends with its own side" % file)
 
 
 func test_follows_the_moves_to_the_end() -> void:

@@ -46,7 +46,7 @@ func find_move(game: ChessGame, opponent: ChessOpponent, thinking_msec: int) -> 
 	var opening_moves := opponent.opening_moves(game.board)
 	if opening_moves:
 		return opening_moves[random.randi() % opening_moves.size()]
-	if opponent.is_weakened(game):
+	if opponent.is_weakened(game, game.board.turn):
 		opponent = opponent.weakened()
 	var moves: Array[ChessMove] = game.legal_moves.duplicate()
 	_end_msec = Time.get_ticks_msec() + thinking_msec

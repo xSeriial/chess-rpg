@@ -5,4 +5,5 @@
 [resource]
 script = ExtResource("1")
 title = "Queen's Gambit Declined"
+side = 1
 moves = "d2d4 d7d5 c2c4 e7e6 b1c3 g8f6"

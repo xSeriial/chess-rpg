@@ -1,18 +1,18 @@
 class_name ChessBattle
 extends CanvasLayer
-## A game of chess on the battle screen. The player is white.
+## A game of chess on the battle screen, seen from the side of the player.
 
 ## The result was read and the battle can be closed.
 signal finished
 
 enum State { CHOOSING, PROMOTING, SLIDING, THINKING, ENDING, TALKING }
 
-const START_CURSOR := 52
+## The pawn in front of the king: e2 for white and e7 for black.
+const START_CURSORS := {ChessPiece.Side.WHITE: 52, ChessPiece.Side.BLACK: 12}
 ## Time to look at the final position before the text box covers a part of it.
 const ENDING_TICKS := 60
 ## In the order of ChessBoard.PROMOTIONS.
 const PROMOTION_LABELS: Array[String] = ["QUEEN", "ROOK", "BISHOP", "KNIGHT"]
-const PLAYER := ChessPiece.Side.WHITE
 
 @export var won: Dialogue
 @export var lost: Dialogue
@@ -30,11 +30,13 @@ var opponent: ChessOpponent
 var game := ChessGame.new()
 
 var _state := State.CHOOSING
+var _player_side := ChessPiece.Side.WHITE
 var _picked := ChessBoard.NO_SQUARE
 var _move: ChessMove
 var _last_move: Array[int] = []
 var _ticks := 0
 var _is_over := false
+var _is_weakness_told := false
 var _engine := ChessEngine.new()
 
 @onready var _view: BoardView = $Board
@@ -47,7 +49,9 @@ func _ready() -> void:
 	_view.slid.connect(_on_slid)
 	_box.chosen.connect(_on_chosen)
 	_box.finished.connect(_on_dialogue_finished)
-	_view.cursor = START_CURSOR
+	_player_side = ChessPiece.opponent(opponent.pick_side(_engine.random))
+	_view.bottom_side = _player_side
+	_view.cursor = START_CURSORS[_player_side]
 	_next_turn()
 
 
@@ -91,9 +95,8 @@ func _unhandled_input(event: InputEvent) -> void:
 func _move_cursor(event: InputEvent) -> void:
 	for action in Player.DIRECTIONS:
 		if Input.is_action_just_pressed_by_event(action, event):
-			var cell := Vector2i(_view.cursor % 8, _view.cursor / 8) + Player.DIRECTIONS[action]
-			cell = cell.clampi(0, 7)
-			_view.cursor = cell.y * 8 + cell.x
+			var cell := _view.cell_of(_view.cursor) + Player.DIRECTIONS[action]
+			_view.cursor = _view.square_at(cell.clampi(0, 7))
 
 
 ## Picks the piece under the cursor, or moves the picked one there.
@@ -141,18 +144,31 @@ func _on_slid() -> void:
 	_next_turn()
 
 
+## Also continues the game after a text.
 func _next_turn() -> void:
 	_view.board = game.board
+	_status.text = _status_text()
 	if game.result != ChessGame.Result.ONGOING:
 		_state = State.ENDING
 		_ticks = ENDING_TICKS
-	elif game.board.turn == PLAYER:
+	elif _is_weakness_new():
+		_is_weakness_told = true
+		var line := Dialogue.new()
+		line.pages = [opponent.weakness_text]
+		_talk(line)
+	elif game.board.turn == _player_side:
 		_state = State.CHOOSING
 	else:
 		_state = State.THINKING
 		_ticks = _engine.start(game, opponent) * Engine.physics_ticks_per_second / 1000
-	set_physics_process(_state != State.CHOOSING)
-	_status.text = _status_text()
+	set_physics_process(_state in [State.ENDING, State.THINKING])
+
+
+## True until the opponent has said that the player hit a weakness.
+func _is_weakness_new() -> bool:
+	if _is_weakness_told or opponent.weakness_text.is_empty():
+		return false
+	return opponent.is_weakened(game, ChessPiece.opponent(_player_side))
 
 
 ## At most 9 characters per line.
@@ -161,7 +177,7 @@ func _status_text() -> String:
 		return "CHECKMATE"
 	if game.result != ChessGame.Result.ONGOING:
 		return "DRAW"
-	var text := "YOUR TURN" if game.board.turn == PLAYER else "THINKING"
+	var text := "YOUR TURN" if game.board.turn == _player_side else "THINKING"
 	return text + "\nCHECK!" if game.board.is_check() else text
 
 
@@ -175,7 +191,7 @@ func _result_text() -> Dialogue:
 			return threefold_repetition
 		ChessGame.Result.FIFTY_MOVE_RULE:
 			return fifty_move_rule
-	return won if game.winner() == PLAYER else lost
+	return won if game.winner() == _player_side else lost
 
 
 func _talk(dialogue: Dialogue) -> void:
@@ -193,4 +209,4 @@ func _on_dialogue_finished() -> void:
 	if _is_over:
 		finished.emit()
 	else:
-		_state = State.CHOOSING
+		_next_turn()

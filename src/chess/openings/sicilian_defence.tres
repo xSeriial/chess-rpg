@@ -5,4 +5,5 @@
 [resource]
 script = ExtResource("1")
 title = "Sicilian Defence"
+side = 1
 moves = "e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6"

@@ -2,11 +2,15 @@ class_name ChessOpponent
 extends Resource
 ## How well someone plays chess. The files in opponents/ go from beginner to master.
 
+## The colour an opponent plays. RANDOM gives the player white in half of the games.
+enum Colour { RANDOM, WHITE, BLACK }
+
 ## How much worse someone plays after an opening they are weak against.
 const WEAK_MAX_DEPTH := 2
 const WEAK_MISTAKE_CHANCE := 25
 const WEAK_CARELESSNESS := 50
 
+@export var colour := Colour.RANDOM
 ## Moves of both sides to look ahead. Captures are always followed to their end.
 @export_range(1, 6) var depth := 1
 ## Percent of the moves that are played without looking at the answer, on average. Quick
@@ -18,10 +22,21 @@ const WEAK_CARELESSNESS := 50
 ## How much worse than the best move a move may look and still be played, in hundredths
 ## of a pawn.
 @export_range(0, 300) var carelessness := 0
-## Played as long as the game follows them.
+## Played as long as the game follows them, each one only with its own side.
 @export var openings: Array[ChessOpening] = []
-## Walks into these openings and plays worse for the rest of the game.
+## Walks into these openings when the player uses them, and plays worse for the rest of the game.
 @export var weaknesses: Array[ChessOpening] = []
+## Said once per game when the player completes such an opening. Nothing if it is empty.
+@export_multiline var weakness_text := ""
+
+
+func pick_side(random: RandomNumberGenerator) -> ChessPiece.Side:
+	match colour:
+		Colour.WHITE:
+			return ChessPiece.Side.WHITE
+		Colour.BLACK:
+			return ChessPiece.Side.BLACK
+	return ChessPiece.Side.WHITE if random.randi() % 2 == 0 else ChessPiece.Side.BLACK
 
 
 func pick_thinking_msec(random: RandomNumberGenerator) -> int:
@@ -36,14 +51,19 @@ func mistake_chance_in(thinking_msec: int) -> int:
 	return mini(roundi(mistake_chance * 2 * haste), 100)
 
 
-## The moves that follow an opening. Weaknesses come first, so that the player can use them.
+## The moves of the side to move that follow an opening. Weaknesses come first, so that the
+## player can use them.
 func opening_moves(board: ChessBoard) -> Array[ChessMove]:
-	var moves := _next_moves(weaknesses, board)
-	return moves if moves else _next_moves(openings, board)
+	var moves := _next_moves(weaknesses, ChessPiece.opponent(board.turn), board)
+	return moves if moves else _next_moves(openings, board.turn, board)
 
 
-func is_weakened(game: ChessGame) -> bool:
-	return weaknesses.any(func(opening: ChessOpening) -> bool: return opening.was_played(game))
+## True if the other side used an opening this opponent is weak against.
+func is_weakened(game: ChessGame, own_side: ChessPiece.Side) -> bool:
+	return weaknesses.any(
+		func(opening: ChessOpening) -> bool:
+			return opening.side != own_side and opening.was_played(game)
+	)
 
 
 func weakened() -> ChessOpponent:
@@ -54,10 +74,12 @@ func weakened() -> ChessOpponent:
 	return weak
 
 
-static func _next_moves(from: Array[ChessOpening], board: ChessBoard) -> Array[ChessMove]:
+static func _next_moves(
+	from: Array[ChessOpening], side: ChessPiece.Side, board: ChessBoard
+) -> Array[ChessMove]:
 	var moves: Array[ChessMove] = []
 	for opening in from:
-		var move := opening.next_move(board)
+		var move := opening.next_move(board) if opening.side == side else null
 		if move:
 			moves.append(move)
 	return moves

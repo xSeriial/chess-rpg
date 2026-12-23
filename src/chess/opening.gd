@@ -3,6 +3,8 @@ extends Resource
 ## The first moves of a game, as they are taught. The files are in openings/.
 
 @export var title := ""
+## The side that uses the opening. It makes the last move.
+@export var side := ChessPiece.Side.WHITE
 ## The moves of both sides from the start position, e.g. "e2e4 e7e5".
 @export var moves := ""
 
