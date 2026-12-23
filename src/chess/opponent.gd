@@ -2,6 +2,11 @@ class_name ChessOpponent
 extends Resource
 ## How well someone plays chess. The files in opponents/ go from beginner to master.
 
+## How much worse someone plays after an opening they are weak against.
+const WEAK_MAX_DEPTH := 2
+const WEAK_MISTAKE_CHANCE := 25
+const WEAK_CARELESSNESS := 50
+
 ## Moves of both sides to look ahead. Captures are always followed to their end.
 @export_range(1, 6) var depth := 1
 ## Percent of the moves that are played without looking at the answer, on average. Quick
@@ -13,6 +18,10 @@ extends Resource
 ## How much worse than the best move a move may look and still be played, in hundredths
 ## of a pawn.
 @export_range(0, 300) var carelessness := 0
+## Played as long as the game follows them.
+@export var openings: Array[ChessOpening] = []
+## Walks into these openings and plays worse for the rest of the game.
+@export var weaknesses: Array[ChessOpening] = []
 
 
 func pick_thinking_msec(random: RandomNumberGenerator) -> int:
@@ -25,3 +34,30 @@ func mistake_chance_in(thinking_msec: int) -> int:
 		return mistake_chance
 	var haste := float(max_thinking_msec - thinking_msec) / (max_thinking_msec - min_thinking_msec)
 	return mini(roundi(mistake_chance * 2 * haste), 100)
+
+
+## The moves that follow an opening. Weaknesses come first, so that the player can use them.
+func opening_moves(board: ChessBoard) -> Array[ChessMove]:
+	var moves := _next_moves(weaknesses, board)
+	return moves if moves else _next_moves(openings, board)
+
+
+func is_weakened(game: ChessGame) -> bool:
+	return weaknesses.any(func(opening: ChessOpening) -> bool: return opening.was_played(game))
+
+
+func weakened() -> ChessOpponent:
+	var weak: ChessOpponent = duplicate()
+	weak.depth = clampi(depth - 1, 1, WEAK_MAX_DEPTH)
+	weak.mistake_chance = mini(mistake_chance + WEAK_MISTAKE_CHANCE, 100)
+	weak.carelessness = carelessness + WEAK_CARELESSNESS
+	return weak
+
+
+static func _next_moves(from: Array[ChessOpening], board: ChessBoard) -> Array[ChessMove]:
+	var moves: Array[ChessMove] = []
+	for opening in from:
+		var move := opening.next_move(board)
+		if move:
+			moves.append(move)
+	return moves
