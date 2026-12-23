@@ -20,6 +20,7 @@ Issue first. Nothing is changed without an issue and its branch. Hooks and CI en
 - Never work on `main` or `develop`, never push to them, and never skip git hooks.
 - Never merge while `allow_agent_merge` in `.claude/workflow.json` is `false`. Only the user changes that file.
 - `develop` is the default branch and gets squash merges. `main` only gets releases from `develop`, as merge commits.
+- Never write secrets into files, issues or pull requests: no keys, passwords, tokens or signing files. The commit hook and CI scan with gitleaks. For a false alarm, add a narrow exception to `.gitleaks.toml`, never a general one.
 - Use `gh api` for GitHub. `gh pr` and `gh issue` do not work in cloud sessions.
 - No Claude attribution or session links in commits and pull requests.
 - If a hook blocks you, fix the cause. Do not work around it.
