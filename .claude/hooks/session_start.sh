@@ -11,6 +11,13 @@ if ! command -v gdlint >/dev/null; then
 		echo "WARNING: gdlint is missing. Install it with: pip install gdtoolkit==4.8.0"
 	fi
 fi
+if ! command -v gitleaks >/dev/null; then
+	if [ "${CLAUDE_CODE_REMOTE:-}" = "true" ]; then
+		tools/install_gitleaks.sh /usr/local/bin >/dev/null 2>&1 || echo "WARNING: installing gitleaks failed, commits are NOT scanned for secrets."
+	else
+		echo "WARNING: gitleaks is missing, commits are NOT scanned for secrets. See README.md."
+	fi
+fi
 command -v godot >/dev/null || echo "WARNING: godot is missing, tests will not run."
 
 branch="$(git branch --show-current)"
