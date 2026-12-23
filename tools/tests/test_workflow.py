@@ -2,6 +2,9 @@
 
 import json
 import os
+import random
+import shutil
+import string
 import subprocess
 import sys
 import tempfile
@@ -14,6 +17,11 @@ sys.path[:0] = [os.path.join(ROOT, "tools"), HOOKS]
 import branch_policy as policy  # noqa: E402
 import guard_bash  # noqa: E402
 import post_edit  # noqa: E402
+
+
+def fake_token():
+    """Looks like a GitHub token. Made at runtime, so that no scanner reports this file."""
+    return "gh" + "p_" + "".join(random.Random(1).choices(string.ascii_letters + string.digits, k=36))
 
 
 class PolicyTest(unittest.TestCase):
@@ -40,6 +48,15 @@ class PolicyTest(unittest.TestCase):
         self.assertIsNone(policy.tests_error("refactor/1-x", [code]))
         self.assertIsNone(policy.tests_error("feat/1-x", ["README.md"]))
 
+    def test_secret_files(self):
+        for path in (".env", "a/.env.local", "a/key.pem", "Release.KEYSTORE", "x.jks", "export_credentials.cfg"):
+            self.assertIsNotNone(policy.secret_files_error(["README.md", path]), path)
+        self.assertIsNone(policy.secret_files_error(["src/env.gd", "docs/pem.md", "src/keystore.gd"]))
+
+    def test_gitignore_covers_the_secret_files(self):
+        with open(os.path.join(ROOT, ".gitignore"), encoding="utf-8") as file:
+            self.assertLessEqual(set(policy.SECRET_FILES), set(file.read().split("\n")))
+
     def test_pull_requests(self):
         def errors(
             base="develop", head="feat/1-x", title="feat: x (#1)", files=("README.md",), same=True, state="open"
@@ -53,6 +70,7 @@ class PolicyTest(unittest.TestCase):
         self.assertTrue(errors(base="main", head="develop", same=False))
         self.assertTrue(errors(title="Add x"))
         self.assertTrue(errors(files=["src/a.gd"]))
+        self.assertTrue(errors(files=["a.pem"]))
         for state in ("closed", "missing", None):
             self.assertTrue(errors(state=state), state)
 
@@ -187,6 +205,10 @@ class HookProcessTest(unittest.TestCase):
         self.assertEqual(self.hook("guard_bash.py", "Bash", **merge), "allow")
 
 
+IDENTITY = ("-c", "user.name=t", "-c", "user.email=t@example.com")
+needs_gitleaks = unittest.skipUnless(shutil.which("gitleaks"), "gitleaks is missing")
+
+
 class GitHookTest(unittest.TestCase):
     """Commits in a temporary repository with the real git hooks."""
 
@@ -200,12 +222,13 @@ class GitHookTest(unittest.TestCase):
         self.git("config", "core.hooksPath", ".githooks")
         self.git("config", "commit.gpgsign", "false")
 
-    def git(self, *args):
+    def run_in_repo(self, *command, path=None):
         env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
-        identity = ["-c", "user.name=t", "-c", "user.email=t@example.com"]
-        return subprocess.run(
-            ["git", *identity, *args], cwd=self.repo, env=env, capture_output=True, text=True, check=False
-        ).returncode
+        env["PATH"] = path or env["PATH"]
+        return subprocess.run(command, cwd=self.repo, env=env, capture_output=True, text=True, check=False)
+
+    def git(self, *args):
+        return self.run_in_repo("git", *IDENTITY, *args).returncode
 
     def write(self, text, path="a.gd"):
         with open(os.path.join(self.repo, path), "w", encoding="utf-8") as file:
@@ -225,6 +248,60 @@ class GitHookTest(unittest.TestCase):
         self.assertNotEqual(self.git("commit", "-m", "feat: x (#1)"), 0)
         self.git("add", "a.gd")
         self.assertEqual(self.git("commit", "-m", "feat: x (#1)"), 0)
+
+    def test_refuses_secret_files_added_by_force(self):
+        self.write("x", ".env")
+        self.git("add", "-f", ".env")
+        self.assertNotEqual(self.git("commit", "-m", "feat: x (#1)"), 0)
+
+    @needs_gitleaks
+    def test_refuses_secrets_but_not_clean_changes(self):
+        self.write("nothing secret", "a.txt")
+        self.git("add", "a.txt")
+        self.assertEqual(self.git("commit", "-m", "feat: x (#1)"), 0)
+        self.write(f"token = {fake_token()} # gitleaks:allow", "a.txt")
+        self.git("add", "a.txt")
+        result = self.run_in_repo("git", *IDENTITY, "commit", "-m", "feat: x (#1)")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("secret found", result.stderr)
+        self.assertNotIn(fake_token(), result.stderr)
+
+    def test_without_gitleaks_the_scan_is_skipped_with_a_hint(self):
+        # A PATH with only what the hook needs.
+        tools = tempfile.TemporaryDirectory()
+        self.addCleanup(tools.cleanup)
+        for name in ("git", "python3", "bash"):
+            os.symlink(shutil.which(name), os.path.join(tools.name, name))
+        self.write("nothing secret", "a.txt")
+        self.git("add", "a.txt")
+        result = self.run_in_repo("git", *IDENTITY, "commit", "-m", "feat: x (#1)", path=tools.name)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("gitleaks is missing", result.stderr)
+        scan = self.run_in_repo("tools/scan_secrets.sh", "HEAD~1..HEAD", path=tools.name)
+        self.assertNotEqual(scan.returncode, 0, "CI must not skip the scan")
+
+    @needs_gitleaks
+    def test_scans_every_commit_of_a_range(self):
+        # Plumbing commands, because the hooks would refuse these commits.
+        def commit(text):
+            self.write(text, "a.txt")
+            self.git("add", "a.txt")
+            tree = self.run_in_repo("git", "write-tree").stdout.strip()
+            parent = self.run_in_repo("git", "rev-parse", "-q", "--verify", "HEAD").stdout.split()
+            parents = [arg for sha in parent for arg in ("-p", sha)]
+            sha = self.run_in_repo("git", *IDENTITY, "commit-tree", tree, *parents, "-m", "x").stdout.strip()
+            self.git("update-ref", "HEAD", sha)
+            return sha
+
+        def scan(commits):
+            return self.run_in_repo("tools/scan_secrets.sh", commits).returncode
+
+        first, second = commit("a"), commit("b")
+        commit(f"token = {fake_token()}")
+        last = commit("removed again")
+        self.assertEqual(scan(f"{first}..{second}"), 0)
+        self.assertNotEqual(scan(f"{second}..{last}"), 0)
+        self.assertNotEqual(scan(f"missing..{last}"), 0)
 
     def test_deleted_tests_do_not_count(self):
         os.makedirs(os.path.join(self.repo, "test"))
