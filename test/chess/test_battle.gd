@@ -2,7 +2,6 @@ extends GutTest
 ## Games on the battle screen, played with real button presses.
 
 const SLIDE := BoardView.SLIDE_TICKS
-const THINK := ChessBattle.THINKING_TICKS
 const NONE: Array[int] = []
 const DRAWS := [
 	["stalemate", "7k/5Q2/6K1/8/8/8/8/8 b - - 0 1"],
@@ -93,9 +92,12 @@ func test_buttons_do_nothing_while_the_opponent_moves() -> void:
 		simulate(_battle, SLIDE if status == "YOUR TURN" else 1, 0.0, true)
 
 
-func test_a_quick_opponent_still_takes_a_moment() -> void:
-	_start("k7/8/8/8/8/8/7p/K7 b - - 0 1")
-	simulate(_battle, THINK - 1, 0.0, true)
+func test_the_opponent_takes_its_time_although_the_move_is_found() -> void:
+	var opponent := ChessOpponent.new()
+	opponent.min_thinking_msec = 2000
+	opponent.max_thinking_msec = 2000
+	_start_game(ChessGame.new(ChessBoard.from_fen("k7/8/8/8/8/8/7p/K7 b - - 0 1")), opponent)
+	simulate(_battle, 2 * Engine.physics_ticks_per_second - 1, 0.0, true)
 	assert_eq(_view.highlights, NONE)
 	_let_the_opponent_answer()
 	assert_eq(_status().left(9), "YOUR TURN")
@@ -108,7 +110,7 @@ func test_leaving_while_the_opponent_thinks_does_not_wait_for_the_move() -> void
 	_start_game(game, load("res://src/chess/opponents/master.tres"))
 	assert_eq(_status(), "THINKING")
 	remove_child(_battle)
-	assert_lt(Time.get_ticks_msec() - start, ChessEngine.MAX_THINKING_MSEC / 2)
+	assert_lt(Time.get_ticks_msec() - start, 500)
 
 
 func test_putting_a_piece_back_marks_the_last_move_again() -> void:

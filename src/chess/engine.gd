@@ -5,8 +5,6 @@ extends RefCounted
 const MATE := 100000
 const DRAW := 0
 const NO_TASK := -1
-## The search stops here, even if it did not look as far ahead as it should.
-const MAX_THINKING_MSEC := 1500
 
 ## Set the seed for the same moves each time.
 var random := RandomNumberGenerator.new()
@@ -19,10 +17,15 @@ var _found: ChessMove
 
 
 ## Runs find_move() in a thread, so the screen does not freeze. Needs a call of finish().
-func start(game: ChessGame, opponent: ChessOpponent) -> void:
+## Returns the time the opponent takes, although the move can be found earlier.
+func start(game: ChessGame, opponent: ChessOpponent) -> int:
+	var thinking_msec := opponent.min_thinking_msec
+	if game.legal_moves.size() > 1:
+		thinking_msec = opponent.pick_thinking_msec(random)
 	_task = WorkerThreadPool.add_task(
-		func() -> void: _found = find_move(game, opponent), false, "Chess engine"
+		func() -> void: _found = find_move(game, opponent, thinking_msec), false, "Chess engine"
 	)
+	return thinking_msec
 
 
 func is_thinking() -> bool:
@@ -37,12 +40,13 @@ func finish() -> ChessMove:
 	return _found
 
 
-## The game must have legal moves and must not change during the search.
-func find_move(game: ChessGame, opponent: ChessOpponent) -> ChessMove:
+## The game must have legal moves and must not change during the search. When the time is over
+## the search stops, even if it did not look as far ahead as it should.
+func find_move(game: ChessGame, opponent: ChessOpponent, thinking_msec: int) -> ChessMove:
 	var moves: Array[ChessMove] = game.legal_moves.duplicate()
-	_end_msec = Time.get_ticks_msec() + MAX_THINKING_MSEC
+	_end_msec = Time.get_ticks_msec() + thinking_msec
 	_shuffle(moves)
-	if random.randi_range(1, 100) <= opponent.mistake_chance:
+	if random.randi_range(1, 100) <= opponent.mistake_chance_in(thinking_msec):
 		return _search_root(game, moves, 0, opponent.carelessness)
 	_sort_captures_first(game.board, moves)
 	var best := moves[0]

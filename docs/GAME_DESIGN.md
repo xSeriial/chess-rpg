@@ -30,6 +30,8 @@ This is the most important requirement: it must look and feel like a GBA RPG.
 ## Chess engine
 The game uses its own engine, written in GDScript on top of the rules in `src/chess/`. It plays the opponents and gives the hints.
 - Opponents come in tiers: beginner, novice, club, expert and master. A tier is a file in `src/chess/opponents/`.
+- Each move takes a random time, up to 5 seconds for the master. Quick moves are more often mistakes, slow ones are better.
+- The tiers are fixed points. A trainer can have its own file with values in between, so the game gets harder step by step.
 - It runs on every platform without native builds.
 - It can play as weakly as a beginner, make human-like mistakes and be weak against certain openings.
 - It will not reach the strength of Stockfish. If it gets too slow or too weak, its slow parts can move to native code.

@@ -8,7 +8,6 @@ signal finished
 enum State { CHOOSING, PROMOTING, SLIDING, THINKING, ENDING, TALKING }
 
 const START_CURSOR := 52
-const THINKING_TICKS := 30
 ## Time to look at the final position before the text box covers a part of it.
 const ENDING_TICKS := 60
 ## In the order of ChessBoard.PROMOTIONS.
@@ -151,8 +150,7 @@ func _next_turn() -> void:
 		_state = State.CHOOSING
 	else:
 		_state = State.THINKING
-		_ticks = THINKING_TICKS
-		_engine.start(game, opponent)
+		_ticks = _engine.start(game, opponent) * Engine.physics_ticks_per_second / 1000
 	set_physics_process(_state != State.CHOOSING)
 	_status.text = _status_text()
 

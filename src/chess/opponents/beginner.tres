@@ -7,3 +7,5 @@ script = ExtResource("1")
 depth = 1
 mistake_chance = 60
 carelessness = 150
+min_thinking_msec = 500
+max_thinking_msec = 2000
