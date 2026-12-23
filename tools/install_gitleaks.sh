@@ -12,7 +12,8 @@ SHA256="551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
 
 temp="$(mktemp -d)"
 trap 'rm -rf "$temp"' EXIT
-curl -fsSL --retry 3 --max-time 60 -o "$temp/gitleaks.tar.gz" \
+# Must give up before the time limit of the session start hook.
+curl -fsSL --retry 2 --max-time 40 --retry-max-time 40 -o "$temp/gitleaks.tar.gz" \
 	"https://github.com/gitleaks/gitleaks/releases/download/v$VERSION/gitleaks_${VERSION}_linux_x64.tar.gz"
 echo "$SHA256  $temp/gitleaks.tar.gz" | sha256sum -c --quiet -
 tar -xzf "$temp/gitleaks.tar.gz" -C "$temp" gitleaks
