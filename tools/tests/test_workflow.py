@@ -266,6 +266,16 @@ class GitHookTest(unittest.TestCase):
         self.assertIn("secret found", result.stderr)
         self.assertNotIn(fake_token(), result.stderr)
 
+    @needs_gitleaks
+    def test_git_settings_do_not_hide_a_secret(self):
+        self.write(f"token = {fake_token()}", "a.txt")
+        self.git("add", "a.txt")
+        for setting in ("color.ui=always", "color.diff=always", "diff.noprefix=true", "diff.mnemonicPrefix=true"):
+            key, value = setting.split("=")
+            self.git("config", key, value)
+            self.assertNotEqual(self.git("commit", "-m", "feat: x (#1)"), 0, setting)
+            self.git("config", "--unset", key)
+
     def test_without_gitleaks_the_scan_is_skipped_with_a_hint(self):
         # A PATH with only what the hook needs.
         tools = tempfile.TemporaryDirectory()
