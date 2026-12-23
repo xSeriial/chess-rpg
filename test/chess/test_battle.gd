@@ -2,7 +2,6 @@ extends GutTest
 ## Games on the battle screen, played with real button presses.
 
 const SLIDE := BoardView.SLIDE_TICKS
-const THINK := ChessBattle.THINKING_TICKS
 const NONE: Array[int] = []
 const DRAWS := [
 	["stalemate", "7k/5Q2/6K1/8/8/8/8/8 b - - 0 1"],
@@ -71,7 +70,7 @@ func test_the_player_moves_and_the_opponent_answers() -> void:
 	simulate(_battle, SLIDE, 0.0, true)
 	assert_eq(_view.board.kind_at(ChessMove.square("e4")), ChessPiece.Kind.PAWN)
 	assert_eq(_status(), "THINKING")
-	simulate(_battle, THINK + SLIDE, 0.0, true)
+	_let_the_opponent_answer()
 	assert_eq(_battle.game.board.turn, ChessPiece.Side.WHITE)
 	assert_eq(_status(), "YOUR TURN")
 	assert_eq(_view.highlights.size(), 2, "the move of the opponent")
@@ -82,14 +81,36 @@ func test_buttons_do_nothing_while_the_opponent_moves() -> void:
 	_start()
 	_press_on("e2")
 	_press_on("e4")
-	for ticks: int in [0, SLIDE, THINK]:
-		simulate(_battle, ticks, 0.0, true)
+	for status: String in ["YOUR TURN", "THINKING", "THINKING"]:
+		assert_eq(_status(), status)
 		_press(&"button_a")
 		_press(&"button_start")
 		_press(&"pad_up")
 		assert_eq(_view.targets, NONE)
 		assert_false(_box.visible)
 		assert_eq(_view.cursor, ChessMove.square("e4"))
+		simulate(_battle, SLIDE if status == "YOUR TURN" else 1, 0.0, true)
+
+
+func test_the_opponent_takes_its_time_although_the_move_is_found() -> void:
+	var opponent := ChessOpponent.new()
+	opponent.min_thinking_msec = 2000
+	opponent.max_thinking_msec = 2000
+	_start_game(ChessGame.new(ChessBoard.from_fen("k7/8/8/8/8/8/7p/K7 b - - 0 1")), opponent)
+	simulate(_battle, 2 * Engine.physics_ticks_per_second - 1, 0.0, true)
+	assert_eq(_view.highlights, NONE)
+	_let_the_opponent_answer()
+	assert_eq(_status().left(9), "YOUR TURN")
+
+
+func test_leaving_while_the_opponent_thinks_does_not_wait_for_the_move() -> void:
+	var game := ChessGame.new()
+	game.play(ChessMove.from_uci("e2e4"))
+	var start := Time.get_ticks_msec()
+	_start_game(game, load("res://src/chess/opponents/master.tres"))
+	assert_eq(_status(), "THINKING")
+	remove_child(_battle)
+	assert_lt(Time.get_ticks_msec() - start, 500)
 
 
 func test_putting_a_piece_back_marks_the_last_move_again() -> void:
@@ -193,9 +214,12 @@ func _start(fen: String = ChessBoard.START_FEN) -> void:
 	_start_game(ChessGame.new(ChessBoard.from_fen(fen)))
 
 
-func _start_game(game: ChessGame) -> void:
+func _start_game(
+	game: ChessGame, opponent: ChessOpponent = load("res://src/chess/opponents/beginner.tres")
+) -> void:
 	_battle = load("res://src/chess/battle.tscn").instantiate()
 	_battle.game = game
+	_battle.opponent = opponent
 	add_child_autofree(_battle)
 	watch_signals(_battle)
 	_view = _battle.get_node("Board")
@@ -207,7 +231,15 @@ func _start_game(game: ChessGame) -> void:
 func _play(from: String, to: String) -> void:
 	_press_on(from)
 	_press_on(to)
-	simulate(_battle, SLIDE + THINK + SLIDE, 0.0, true)
+	simulate(_battle, SLIDE, 0.0, true)
+	_let_the_opponent_answer()
+
+
+## The engine thinks in a thread, so the number of ticks is not known.
+func _let_the_opponent_answer() -> void:
+	var end := Time.get_ticks_msec() + 5000
+	while _status().begins_with("THINKING") and Time.get_ticks_msec() < end:
+		simulate(_battle, 1, 0.0, true)
 
 
 func _assert_text_and_end(dialogue: Dialogue) -> void:

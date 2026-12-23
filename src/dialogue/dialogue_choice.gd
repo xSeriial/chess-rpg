@@ -6,5 +6,6 @@ extends Resource
 @export var label := ""
 ## Follows when this choice is picked. Without it the dialogue ends.
 @export var next: Dialogue
-## A game of chess starts when the dialogue is over.
-@export var starts_battle := false
+## A game of chess against this opponent starts when the dialogue is over. Without it there is
+## no game.
+@export var opponent: ChessOpponent
