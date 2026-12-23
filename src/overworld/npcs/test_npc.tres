@@ -1,12 +1,23 @@
-[gd_resource type="Resource" script_class="NpcData" load_steps=5 format=3]
+[gd_resource type="Resource" script_class="NpcData" load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://src/overworld/npc_data.gd" id="1"]
 [ext_resource type="Script" path="res://src/dialogue/dialogue.gd" id="2"]
 [ext_resource type="Texture2D" path="res://assets/characters/npc.png" id="3"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue_choice.gd" id="4"]
+
+[sub_resource type="Resource" id="Yes"]
+script = ExtResource("4")
+label = "YES"
+starts_battle = true
+
+[sub_resource type="Resource" id="No"]
+script = ExtResource("4")
+label = "NO"
 
 [sub_resource type="Resource" id="Dialogue"]
 script = ExtResource("2")
-pages = Array[String](["Hi! Have you heard of a game called chess?", "Everybody here plays it."])
+pages = Array[String](["Hi! Have you heard of a game called chess?", "Everybody here plays it. Shall we play?"])
+choices = Array[ExtResource("4")]([SubResource("Yes"), SubResource("No")])
 
 [resource]
 script = ExtResource("1")

@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://src/overworld/overworld.gd" id="1"]
 [ext_resource type="PackedScene" path="res://src/overworld/fade.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://src/ui/start_menu.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://src/overworld/battle_wipe.tscn" id="4"]
 
 [node name="Overworld" type="Node"]
 script = ExtResource("1")
@@ -11,3 +12,5 @@ first_map = "res://src/overworld/maps/test_map.tscn"
 [node name="StartMenu" parent="." instance=ExtResource("3")]
 
 [node name="Fade" parent="." instance=ExtResource("2")]
+
+[node name="BattleWipe" parent="." instance=ExtResource("4")]

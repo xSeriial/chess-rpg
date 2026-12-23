@@ -1,0 +1,106 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/chess/battle.gd" id="1"]
+[ext_resource type="Script" path="res://src/chess/board_view.gd" id="2"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue.gd" id="3"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue_choice.gd" id="4"]
+[ext_resource type="PackedScene" path="res://src/dialogue/dialogue_box.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://src/ui/choice_list.tscn" id="6"]
+[ext_resource type="Texture2D" path="res://assets/ui/battle_background.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/boards/classic.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/pieces/classic.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/ui/board_markers.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/ui/text_box.png" id="11"]
+
+[sub_resource type="Resource" id="won"]
+script = ExtResource("3")
+pages = Array[String](["Checkmate! You won the game!"])
+
+[sub_resource type="Resource" id="lost"]
+script = ExtResource("3")
+pages = Array[String](["Checkmate! You lost the game."])
+
+[sub_resource type="Resource" id="gave_up"]
+script = ExtResource("3")
+pages = Array[String](["You gave up and lost the game."])
+
+[sub_resource type="Resource" id="stalemate"]
+script = ExtResource("3")
+pages = Array[String](["Stalemate! No legal move is left, but the king is not in check.", "The game is a draw."])
+
+[sub_resource type="Resource" id="insufficient_material"]
+script = ExtResource("3")
+pages = Array[String](["Too few pieces are left to give checkmate.", "The game is a draw."])
+
+[sub_resource type="Resource" id="threefold_repetition"]
+script = ExtResource("3")
+pages = Array[String](["The same position came up three times.", "The game is a draw."])
+
+[sub_resource type="Resource" id="fifty_move_rule"]
+script = ExtResource("3")
+pages = Array[String](["Fifty moves without a capture or a pawn move.", "The game is a draw."])
+
+[sub_resource type="Resource" id="no"]
+script = ExtResource("4")
+label = "NO"
+
+[sub_resource type="Resource" id="yes"]
+script = ExtResource("4")
+label = "YES"
+
+[sub_resource type="Resource" id="give_up"]
+script = ExtResource("3")
+pages = Array[String](["Do you want to give up?"])
+choices = Array[ExtResource("4")]([SubResource("no"), SubResource("yes")])
+
+[node name="ChessBattle" type="CanvasLayer"]
+layer = 5
+script = ExtResource("1")
+won = SubResource("won")
+lost = SubResource("lost")
+gave_up = SubResource("gave_up")
+stalemate = SubResource("stalemate")
+insufficient_material = SubResource("insufficient_material")
+threefold_repetition = SubResource("threefold_repetition")
+fifty_move_rule = SubResource("fifty_move_rule")
+give_up = SubResource("give_up")
+
+[node name="Background" type="TextureRect" parent="."]
+offset_right = 240.0
+offset_bottom = 160.0
+texture = ExtResource("7")
+
+[node name="Board" type="Node2D" parent="."]
+position = Vector2(8, 16)
+script = ExtResource("2")
+squares = ExtResource("8")
+pieces = ExtResource("9")
+markers = ExtResource("10")
+
+[node name="Status" type="NinePatchRect" parent="."]
+offset_left = 144.0
+offset_top = 12.0
+offset_right = 232.0
+offset_bottom = 60.0
+texture = ExtResource("11")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+
+[node name="Text" type="Label" parent="Status"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 12.0
+offset_right = 80.0
+offset_bottom = 36.0
+theme_override_colors/font_color = Color(0.1254902, 0.1254902, 0.21960784, 1)
+theme_override_constants/line_spacing = 8
+
+[node name="Promotions" parent="." instance=ExtResource("6")]
+visible = false
+offset_left = 144.0
+offset_top = 64.0
+
+[node name="DialogueBox" parent="." instance=ExtResource("5")]
+layer = 6

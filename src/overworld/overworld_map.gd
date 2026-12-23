@@ -7,8 +7,12 @@ extends Node2D
 signal door_entered(door: Door)
 ## The player pressed Start.
 signal menu_requested
+## The player agreed to a game of chess and the dialogue is over.
+signal battle_requested
 
 const SOLID := "solid"
+
+var _battle_follows := false
 
 @onready var _player: Player = $Player
 @onready var _dialogue_box: DialogueBox = $DialogueBox
@@ -20,6 +24,7 @@ func _ready() -> void:
 	_player.interacted.connect(_on_player_interacted)
 	_player.stepped.connect(_on_player_stepped)
 	_player.menu_requested.connect(menu_requested.emit)
+	_dialogue_box.chosen.connect(_on_choice_chosen)
 	_dialogue_box.finished.connect(_on_dialogue_finished)
 	_player.enter(Vector2i(_player.position) / GridWalker.TILE_SIZE, is_blocked)
 
@@ -80,5 +85,12 @@ func _on_player_interacted(cell: Vector2i, facing: Vector2i) -> void:
 	_dialogue_box.open(interactable.interact(facing))
 
 
+func _on_choice_chosen(choice: DialogueChoice) -> void:
+	_battle_follows = _battle_follows or choice.starts_battle
+
+
 func _on_dialogue_finished() -> void:
 	_player.is_busy = false
+	if _battle_follows:
+		_battle_follows = false
+		battle_requested.emit()

@@ -115,6 +115,24 @@ def advance_arrow():
     return image
 
 
+def board_markers():
+    """Cursor, highlight, free target, capture."""
+    image = new(4 * TILE, TILE)
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((0, 0, 15, 15), outline="#d05848", width=2)
+    draw.rectangle((16, 0, 31, 15), fill="#f0d860")
+    draw.rectangle((38, 6, 41, 9), fill="#5098e0", outline=INK)
+    for x, y in ((48, 0), (60, 0), (48, 12), (60, 12)):
+        draw.rectangle((x, y, x + 3, y + 3), fill="#5098e0", outline=INK)
+    return image
+
+
+def battle_background():
+    image = new(240, 160, "#308040")
+    ImageDraw.Draw(image).rectangle((4, 12, 139, 147), fill="#805030", outline=INK)
+    return image
+
+
 def title_background():
     image = new(240, 160, "#5098e0")
     image.paste("#78c850", (0, 112, 240, 160))
@@ -139,6 +157,8 @@ PLACEHOLDERS = {
     "ui/text_box.png": text_box,
     "ui/cursor.png": cursor,
     "ui/advance_arrow.png": advance_arrow,
+    "ui/board_markers.png": board_markers,
+    "ui/battle_background.png": battle_background,
     "ui/title_background.png": title_background,
     "ui/title_logo.png": title_logo,
 }

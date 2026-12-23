@@ -1,0 +1,109 @@
+extends GutTest
+## Starting a chess battle on the map and coming back, played with real button presses.
+
+const NPC_FRONT := Vector2i(17, 15)
+const WIPE := BattleWipe.STEPS * BattleWipe.TICKS_PER_STEP
+
+var _overworld: Overworld
+var _map: OverworldMap
+var _player: Player
+var _wipe: BattleWipe
+
+
+func before_each() -> void:
+	_overworld = load("res://src/overworld/overworld.tscn").instantiate()
+	add_child_autofree(_overworld)
+	_map = _overworld.get_node("TestMap")
+	_player = _map.get_node("Player")
+	_player.enter(NPC_FRONT, _map.is_blocked, Vector2i.UP)
+	_wipe = _overworld.get_node("BattleWipe")
+
+
+func test_no_battle_when_the_player_says_no() -> void:
+	_talk_until_the_choice()
+	_press(&"pad_down")
+	_press(&"button_a")
+	simulate(_wipe, WIPE, 0.0, true)
+	assert_null(_battle())
+	assert_true(_map.can_process())
+
+
+func test_the_battle_appears_when_the_screen_is_covered() -> void:
+	_talk_until_the_choice()
+	_press(&"button_a")
+	assert_false(_map.can_process())
+	simulate(_wipe, WIPE - 1, 0.0, true)
+	assert_null(_battle())
+	simulate(_wipe, 1, 0.0, true)
+	assert_not_null(_battle())
+	assert_false(_battle().can_process(), "still covered")
+	simulate(_wipe, WIPE, 0.0, true)
+	assert_true(_battle().can_process())
+	assert_false(_map.can_process())
+
+
+func test_the_player_is_back_at_the_same_place() -> void:
+	var start := _player.position
+	_talk_until_the_choice()
+	_press(&"button_a")
+	simulate(_wipe, WIPE * 2, 0.0, true)
+	_battle().finished.emit()
+	var fade: Fade = _overworld.get_node("Fade")
+	simulate(fade, Fade.STEPS, 0.0, true)
+	assert_true(_battle().is_queued_for_deletion())
+	assert_false(_map.can_process())
+	simulate(fade, Fade.STEPS, 0.0, true)
+	assert_true(_map.can_process())
+	assert_false(_player.is_busy)
+	assert_eq(_player.position, start)
+
+
+func test_a_battle_waits_for_the_rest_of_the_dialogue() -> void:
+	var box: DialogueBox = _map.get_node("DialogueBox")
+	watch_signals(_map)
+	var yes := DialogueChoice.new()
+	yes.starts_battle = true
+	yes.next = Dialogue.new()
+	yes.next.pages = ["Good luck!"]
+	box.chosen.emit(yes)
+	assert_signal_not_emitted(_map, "battle_requested")
+	box.finished.emit()
+	box.finished.emit()
+	assert_signal_emit_count(_map, "battle_requested", 1)
+
+
+func test_wipe_covers_dark_squares_first() -> void:
+	simulate(_wipe, 1, 0.0, true)
+	assert_false(_wipe.is_covered(Vector2i(1, 0)))
+	_wipe.cover()
+	simulate(_wipe, WIPE / 2, 0.0, true)
+	assert_true(_wipe.is_covered(Vector2i(0, 9)))
+	assert_false(_wipe.is_covered(Vector2i(0, 0)))
+	simulate(_wipe, WIPE / 2, 0.0, true)
+	for x in BattleWipe.COLUMNS:
+		for y in BattleWipe.ROWS:
+			assert_true(_wipe.is_covered(Vector2i(x, y)))
+
+
+func _talk_until_the_choice() -> void:
+	var choices: Control = _map.get_node("DialogueBox/Choices")
+	_press(&"button_a")
+	while not choices.visible:
+		_press(&"button_a")
+
+
+func _battle() -> ChessBattle:
+	for child in _overworld.get_children():
+		if child is ChessBattle:
+			return child
+	return null
+
+
+## Sends a real press and release through the engine.
+func _press(action: StringName) -> void:
+	for pressed: bool in [true, false]:
+		var event := InputEventAction.new()
+		event.action = action
+		event.pressed = pressed
+		Input.parse_input_event(event)
+		Input.flush_buffered_events()
