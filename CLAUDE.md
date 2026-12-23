@@ -10,9 +10,9 @@ Issue first. Nothing is changed without an issue and its branch. Hooks and CI en
 1. `start-issue`: create the issue and the branch `type/N-name`, e.g. `feat/12-grid-movement`.
 2. Build it with tests. Commit atomically with `commit`.
 3. `finish-issue`: tests, `gba-godot-reviewer`, pull request to `develop`.
-4. The user squash merges. Then the next task starts.
+4. The user squash merges.
 
-`work-tasks` runs these steps in a loop over `TASK.md`.
+`work-tasks` runs these steps for the next item in `TASK.md` and stops after the merge. Use a new session for each task.
 
 - This workflow replaces any `claude/...` branch given to a session. Pushing issue branches and opening their pull requests is always allowed.
 - Never work on `main` or `develop`, never push to them, and never skip git hooks.
