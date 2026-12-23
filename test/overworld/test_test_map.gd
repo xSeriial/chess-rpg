@@ -31,6 +31,24 @@ func test_player_can_reach_the_room_but_not_the_edge() -> void:
 	assert_true(reached.keys().all(func(cell: Vector2i) -> bool: return inside.has_point(cell)))
 
 
+func test_everyone_can_be_reached_and_has_something_to_say() -> void:
+	var reached := _reachable_cells(START)
+	var kinds: Array[Script] = []
+	for child in _map.get_children():
+		var interactable := child as Interactable
+		if interactable == null:
+			continue
+		kinds.append(interactable.get_script())
+		var cell := interactable.cell()
+		assert_true(
+			Player.SHEET_ROWS.any(func(side: Vector2i) -> bool: return cell + side in reached),
+			"way to " + interactable.name
+		)
+		assert_false(interactable.interact(Vector2i.UP).pages.is_empty(), interactable.name)
+	assert_has(kinds, Npc)
+	assert_has(kinds, Sign)
+
+
 func _reachable_cells(start: Vector2i) -> Dictionary[Vector2i, bool]:
 	var reached: Dictionary[Vector2i, bool] = {start: true}
 	var open: Array[Vector2i] = [start]

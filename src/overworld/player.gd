@@ -1,6 +1,9 @@
 class_name Player
 extends Node2D
-## The player on a map. Walks with the D-pad and runs while B is held.
+## The player on a map. Walks with the D-pad, runs while B is held and interacts with A.
+
+## A was pressed while the player faces this cell.
+signal interacted(cell: Vector2i, facing: Vector2i)
 
 const DIRECTIONS: Dictionary[StringName, Vector2i] = {
 	&"pad_down": Vector2i.DOWN,
@@ -10,6 +13,9 @@ const DIRECTIONS: Dictionary[StringName, Vector2i] = {
 }
 ## Rows of the character sheet from top to bottom.
 const SHEET_ROWS: Array[Vector2i] = [Vector2i.DOWN, Vector2i.UP, Vector2i.LEFT, Vector2i.RIGHT]
+
+## While true, the player stands still and ignores A.
+var is_busy := false
 
 var _walker: GridWalker
 ## Held directions, the newest one first.
@@ -27,8 +33,17 @@ func enter(cell: Vector2i, is_blocked: Callable) -> void:
 func _physics_process(_delta: float) -> void:
 	if _walker == null:
 		return
-	_walker.tick(_read_direction(), Input.is_action_pressed(&"button_b"))
+	var direction := Vector2i.ZERO if is_busy else _read_direction()
+	_walker.tick(direction, Input.is_action_pressed(&"button_b"))
 	_show_walker()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if is_busy or _walker == null or not _walker.is_on_tile():
+		return
+	if Input.is_action_just_pressed_by_event(&"button_a", event):
+		get_viewport().set_input_as_handled()
+		interacted.emit(_walker.faced_cell(), _walker.facing)
 
 
 func _read_direction() -> Vector2i:

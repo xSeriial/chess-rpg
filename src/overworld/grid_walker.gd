@@ -41,6 +41,16 @@ func pixel_position() -> Vector2i:
 	return cell * TILE_SIZE - facing * _pixels_left
 
 
+## The tile in front of the walker.
+func faced_cell() -> Vector2i:
+	return cell + facing
+
+
+## False during a step.
+func is_on_tile() -> bool:
+	return _pixels_left == 0
+
+
 ## 0 stands, 1 steps left and 2 steps right. The feet alternate with every tile.
 func stride() -> int:
 	return _foot if _pixels_left > TILE_SIZE / 2 else 0
