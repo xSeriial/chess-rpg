@@ -51,10 +51,52 @@ func test_is_weakened_for_the_rest_of_the_game() -> void:
 	var game := ChessGame.new()
 	for text: String in ["d2d4", "d7d5"]:
 		game.play(ChessMove.from_uci(text))
-		assert_false(opponent.is_weakened(game))
+		assert_false(opponent.is_weakened(game, ChessPiece.Side.BLACK))
 	for text: String in ["c2c4", "e7e6", "b1c3"]:
 		game.play(ChessMove.from_uci(text))
-		assert_true(opponent.is_weakened(game))
+		assert_true(opponent.is_weakened(game, ChessPiece.Side.BLACK))
+
+
+func test_does_not_weaken_itself_with_its_own_moves() -> void:
+	var opponent := ChessOpponent.new()
+	opponent.weaknesses = [_opening("queens_gambit")]
+	assert_eq(_opening_moves(opponent), [], "does not play it for the player")
+	var game := ChessGame.new()
+	for text: String in ["d2d4", "d7d5", "c2c4"]:
+		game.play(ChessMove.from_uci(text))
+	assert_false(opponent.is_weakened(game, ChessPiece.Side.WHITE))
+
+
+func test_walks_into_a_black_opening_as_white() -> void:
+	var opponent := ChessOpponent.new()
+	opponent.openings = [_opening("london_system")]
+	opponent.weaknesses = [_opening("sicilian_defence")]
+	assert_eq(_opening_moves(opponent), ["e2e4"])
+	assert_eq(_opening_moves(opponent, "e2e4 c7c5"), ["g1f3"])
+	assert_eq(_opening_moves(opponent, "e2e4"), [], "a black opening of the player")
+
+
+func test_plays_an_opening_only_with_its_side() -> void:
+	var opponent := ChessOpponent.new()
+	opponent.openings = [_opening("italian_game"), _opening("french_defence")]
+	assert_eq(_opening_moves(opponent), ["e2e4"])
+	assert_eq(_opening_moves(opponent, "e2e4"), ["e7e6"])
+
+
+func test_tiers_with_a_weakness_have_one_for_each_colour() -> void:
+	for tier: String in TIERS:
+		var sides := {}
+		for opening in _load_tier(tier).weaknesses:
+			sides[opening.side] = true
+		assert_eq(sides.size(), 0 if tier == "master" else 2, tier)
+
+
+func test_strong_tiers_have_openings_for_both_colours() -> void:
+	for tier: String in ["club", "expert", "master"]:
+		var sides := {}
+		for opening in _load_tier(tier).openings:
+			sides[opening.side] = true
+		assert_eq(sides.size(), 2, tier)
 
 
 func test_weakened_opponents_play_worse() -> void:
@@ -72,10 +114,13 @@ func test_the_player_can_reach_every_opening_of_the_tiers() -> void:
 	for tier: String in TIERS:
 		var opponent := _load_tier(tier)
 		for opening in opponent.openings + opponent.weaknesses:
+			var opponent_side := opening.side
+			if opening in opponent.weaknesses:
+				opponent_side = ChessPiece.opponent(opening.side)
 			var board := ChessBoard.from_fen()
 			for text in opening.moves.split(" "):
 				var move := ChessMove.from_uci(text)
-				if board.turn == ChessPiece.Side.BLACK:
+				if board.turn == opponent_side:
 					assert_true(opponent.opening_moves(board).any(move.equals), opening.title)
 				board = board.after(move)
 
@@ -88,8 +133,10 @@ func _opening(file: String) -> ChessOpening:
 	return load("res://src/chess/openings/%s.tres" % file)
 
 
-func _opening_moves(opponent: ChessOpponent, first_move: String) -> Array:
-	var board := ChessBoard.from_fen().after(ChessMove.from_uci(first_move))
+func _opening_moves(opponent: ChessOpponent, moves := "") -> Array:
+	var board := ChessBoard.from_fen()
+	for text in moves.split(" ", false):
+		board = board.after(ChessMove.from_uci(text))
 	return opponent.opening_moves(board).map(func(move: ChessMove) -> String: return move.to_uci())
 
 

@@ -18,9 +18,9 @@ const WEAK_CARELESSNESS := 50
 ## How much worse than the best move a move may look and still be played, in hundredths
 ## of a pawn.
 @export_range(0, 300) var carelessness := 0
-## Played as long as the game follows them.
+## Played as long as the game follows them, each one only with its own side.
 @export var openings: Array[ChessOpening] = []
-## Walks into these openings and plays worse for the rest of the game.
+## Walks into these openings when the player uses them, and plays worse for the rest of the game.
 @export var weaknesses: Array[ChessOpening] = []
 
 
@@ -36,14 +36,19 @@ func mistake_chance_in(thinking_msec: int) -> int:
 	return mini(roundi(mistake_chance * 2 * haste), 100)
 
 
-## The moves that follow an opening. Weaknesses come first, so that the player can use them.
+## The moves of the side to move that follow an opening. Weaknesses come first, so that the
+## player can use them.
 func opening_moves(board: ChessBoard) -> Array[ChessMove]:
-	var moves := _next_moves(weaknesses, board)
-	return moves if moves else _next_moves(openings, board)
+	var moves := _next_moves(weaknesses, ChessPiece.opponent(board.turn), board)
+	return moves if moves else _next_moves(openings, board.turn, board)
 
 
-func is_weakened(game: ChessGame) -> bool:
-	return weaknesses.any(func(opening: ChessOpening) -> bool: return opening.was_played(game))
+## True if the other side used an opening this opponent is weak against.
+func is_weakened(game: ChessGame, own_side: ChessPiece.Side) -> bool:
+	return weaknesses.any(
+		func(opening: ChessOpening) -> bool:
+			return opening.side != own_side and opening.was_played(game)
+	)
 
 
 func weakened() -> ChessOpponent:
@@ -54,10 +59,12 @@ func weakened() -> ChessOpponent:
 	return weak
 
 
-static func _next_moves(from: Array[ChessOpening], board: ChessBoard) -> Array[ChessMove]:
+static func _next_moves(
+	from: Array[ChessOpening], side: ChessPiece.Side, board: ChessBoard
+) -> Array[ChessMove]:
 	var moves: Array[ChessMove] = []
 	for opening in from:
-		var move := opening.next_move(board)
+		var move := opening.next_move(board) if opening.side == side else null
 		if move:
 			moves.append(move)
 	return moves

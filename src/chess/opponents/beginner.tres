@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://src/chess/opponent.gd" id="1"]
 [ext_resource type="Script" path="res://src/chess/opening.gd" id="2"]
 [ext_resource type="Resource" path="res://src/chess/openings/italian_game.tres" id="3"]
+[ext_resource type="Resource" path="res://src/chess/openings/french_defence.tres" id="4"]
 
 [resource]
 script = ExtResource("1")
@@ -11,4 +12,4 @@ mistake_chance = 60
 carelessness = 150
 min_thinking_msec = 500
 max_thinking_msec = 2000
-weaknesses = Array[ExtResource("2")]([ExtResource("3")])
+weaknesses = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4")])
