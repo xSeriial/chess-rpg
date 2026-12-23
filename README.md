@@ -35,4 +35,4 @@ git config core.hooksPath .githooks
 
 - [Game design](docs/GAME_DESIGN.md)
 - [Workflow and conventions](CLAUDE.md)
-- [Open tasks](TASK.md)
+- [Open tasks](https://github.com/xSeriial/chess-rpg/issues)
