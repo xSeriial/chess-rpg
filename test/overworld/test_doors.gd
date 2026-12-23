@@ -75,9 +75,11 @@ func test_every_door_leads_to_a_door_with_a_free_cell_in_front() -> void:
 	for file in DirAccess.get_files_at(MAPS_DIR):
 		if file.get_extension() != "tscn":
 			continue
-		for door in _doors(_load_map(MAPS_DIR + file)):
+		var map := _load_map(MAPS_DIR + file)
+		for door in _doors(map):
 			count += 1
 			var label := "%s in %s" % [door.name, file]
+			assert_eq(door.get_parent(), map, label + " is directly under the map")
 			assert_true(ResourceLoader.exists(door.target_map), label)
 			var target_map := _load_map(door.target_map)
 			var target := target_map.get_node_or_null(NodePath(door.target_door)) as Door
@@ -97,7 +99,11 @@ func _load_map(path: String) -> OverworldMap:
 
 func _doors(map: OverworldMap) -> Array[Door]:
 	var doors: Array[Door] = []
-	doors.assign(map.get_children().filter(func(child: Node) -> bool: return child is Door))
+	doors.assign(
+		map.find_children("*", "Marker2D", true, false).filter(
+			func(n: Node) -> bool: return n is Door
+		)
+	)
 	return doors
 
 
