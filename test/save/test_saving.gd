@@ -5,9 +5,10 @@ var _main: Main
 var _screen: SubViewport
 
 
-func test_without_a_save_the_game_starts_at_once() -> void:
+func test_without_a_save_a_new_game_starts() -> void:
 	_open_game()
 	_press(&"button_start")
+	_press(&"button_a")
 	assert_not_null(_overworld())
 	assert_true(_box().visible, "the friend talks")
 
@@ -15,6 +16,7 @@ func test_without_a_save_the_game_starts_at_once() -> void:
 func test_saves_and_continues_at_the_same_place() -> void:
 	_open_game()
 	_press(&"button_start")
+	_press(&"button_a")
 	_end_intro()
 	_player().enter(Vector2i(2, 5), _map().is_blocked, Vector2i.LEFT)
 	_map().progress.complete(&"beat_pip")
@@ -87,6 +89,7 @@ func test_tells_when_the_game_could_not_be_saved() -> void:
 	_file = SaveFile.new("user://no_such_folder/save.json")
 	_open_game()
 	_press(&"button_start")
+	_press(&"button_a")
 	_end_intro()
 	_choose_save()
 	assert_string_contains(_text(), "could not")
@@ -97,6 +100,7 @@ func _open_game() -> void:
 		_main.free()
 	_main = load("res://src/main/main.tscn").instantiate()
 	_main.save_file = _file
+	_main.language = GameLanguage.new("user://no_such_folder/settings.cfg")
 	add_child_autofree(_main)
 	_screen = _main.get_node("Picture/Screen")
 

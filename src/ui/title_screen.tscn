@@ -29,12 +29,12 @@ texture = ExtResource("3")
 
 [node name="PressStart" type="Label" parent="."]
 layout_mode = 0
-offset_left = 76.0
 offset_top = 128.0
-offset_right = 164.0
+offset_right = 240.0
 offset_bottom = 136.0
 theme_override_colors/font_color = Color(0.1254902, 0.1254902, 0.21960784, 1)
 text = "PRESS START"
+horizontal_alignment = 1
 
 [node name="List" parent="." instance=ExtResource("5")]
 visible = false

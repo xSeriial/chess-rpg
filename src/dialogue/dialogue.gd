@@ -9,12 +9,15 @@ extends Resource
 @export var choices: Array[DialogueChoice] = []
 
 
-## A copy with values in place of their names in braces, e.g. {day}.
+## A translated copy with values in place of their names in braces, e.g. {day}.
 func filled(values: Dictionary) -> Dialogue:
+	var translated := {}
+	for key: String in values:
+		translated[key] = tr(str(values[key]))
 	var copy := Dialogue.new()
 	copy.choices = choices
 	for page in pages:
-		copy.pages.append(page.format(values))
+		copy.pages.append(tr(page).format(translated))
 	return copy
 
 

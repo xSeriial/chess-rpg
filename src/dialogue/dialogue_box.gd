@@ -22,9 +22,13 @@ func _ready() -> void:
 	set_physics_process(false)
 
 
+## Translates the texts, if that has not happened yet.
 func open(dialogue: Dialogue) -> void:
 	_dialogue = dialogue
-	_pages = TextPager.paginate(dialogue.pages)
+	var texts: Array[String] = []
+	for page in dialogue.pages:
+		texts.append(tr(page))
+	_pages = TextPager.paginate(texts)
 	show()
 	_show_page(0)
 

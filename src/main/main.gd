@@ -7,6 +7,8 @@ const OVERWORLD: PackedScene = preload("res://src/overworld/overworld.tscn")
 
 ## Can be replaced before the game enters the tree.
 var save_file := SaveFile.new()
+## Can be replaced before the game enters the tree.
+var language := GameLanguage.new()
 
 @onready var _picture: SubViewportContainer = $Picture
 @onready var _screen: SubViewport = $Picture/Screen
@@ -15,6 +17,8 @@ var save_file := SaveFile.new()
 
 
 func _ready() -> void:
+	language.restore()
+	_title.language = language
 	_title.has_save = save_file.exists()
 	_title.start_pressed.connect(_on_start_pressed, CONNECT_ONE_SHOT)
 	get_window().size_changed.connect(_on_size_changed)

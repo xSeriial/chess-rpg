@@ -19,9 +19,9 @@ const RARITY_WEIGHTS: Dictionary[Rarity, float] = {
 @export var picture: Texture2D
 
 
-## E.g. "RARE PIECES".
+## Translated, e.g. "RARE PIECES".
 func type_text() -> String:
-	return "%s %s" % [Rarity.find_key(rarity), Kind.find_key(kind)]
+	return tr("%s %s" % [Rarity.find_key(rarity), Kind.find_key(kind)])
 
 
 func is_wanted(inventory: Inventory) -> bool:
