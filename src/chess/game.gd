@@ -69,7 +69,8 @@ func lead(side: ChessPiece.Side) -> int:
 
 
 ## The piece the last move won, or NONE. An exchange for a piece of about the same worth does
-## not count, only what cannot be taken back or is worth much more.
+## not count, only what cannot be taken back or is worth much more. What the piece itself has
+## just taken there counts against it.
 func last_win() -> ChessPiece.Kind:
 	if _past.is_empty():
 		return ChessPiece.Kind.NONE
@@ -78,7 +79,9 @@ func last_win() -> ChessPiece.Kind:
 	var victim := before.kind_at(square)
 	var gain: int = ChessEvaluation.VALUES[victim]
 	if legal_moves.any(func(answer: ChessMove) -> bool: return answer.to == square):
-		gain -= ChessEvaluation.VALUES[board.kind_at(square)]
+		gain -= ChessEvaluation.VALUES[before.kind_at(_last_move.from)]
+	if _past.size() > 1 and _past[-2].side_at(square) == before.turn:
+		gain -= ChessEvaluation.VALUES[_past[-2].kind_at(square)]
 	return victim if gain >= CLEAR_WIN else ChessPiece.Kind.NONE
 
 

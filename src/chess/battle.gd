@@ -144,7 +144,9 @@ func _next_turn() -> void:
 		_is_weakness_told = true
 		_say(opponent.weakness_text)
 	elif _comment:
-		_say(_comment)
+		var line := _comment
+		_comment = ""
+		_say(line)
 	elif game.board.turn == _player_side:
 		_state = State.CHOOSING
 	elif _does_opponent_give_up():
@@ -269,7 +271,6 @@ func _has_player_won() -> bool:
 
 
 func _say(line: String) -> void:
-	_comment = ""
 	var dialogue := Dialogue.new()
 	dialogue.pages = [line]
 	_talk(dialogue)
