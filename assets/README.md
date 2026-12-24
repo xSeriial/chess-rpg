@@ -14,6 +14,8 @@ Use PNG with a transparent background, few colours and no smoothing.
 | `characters/friend.png` | 80x128 | Pip, the best friend. Same as the player |
 | `characters/teacher.png` | 80x128 | The teacher in school. Same as the player |
 | `characters/student.png` | 80x128 | Students in school. Same as the player |
+| `characters/champion.png` | 80x128 | Vera, the best player in school. Same as the player |
+| `characters/scout.png` | 80x128 | The talent scout. Same as the player |
 | `objects/sign.png` | 16x16 | A sign the player can read |
 | `buildings/player_house.png` | any, now 80x64 | The player's house. See [Buildings](#buildings) |
 | `buildings/friend_house.png` | any, now 80x64 | The best friend's house |

@@ -243,6 +243,8 @@ PLACEHOLDERS = {
     "characters/friend.png": lambda: character("#308040"),
     "characters/teacher.png": lambda: character("#805030"),
     "characters/student.png": lambda: character("#585870"),
+    "characters/champion.png": lambda: character("#8848a0"),
+    "characters/scout.png": lambda: character("#b08020"),
     "objects/sign.png": sign,
     "buildings/player_house.png": lambda: building(5, 4, "HOME", "#d05848"),
     "buildings/friend_house.png": lambda: building(5, 4, "FRIEND", "#308040"),
