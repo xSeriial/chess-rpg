@@ -51,6 +51,20 @@ def indoor_tiles():
     )
 
 
+def rookford_tiles():
+    return tile_sheet(
+        ("C", "#b8b0a8"), ("L", "#d8d0c8"), ("H", "#286038"), ("F", "#f0a0b8"),
+        ("I", "#404858"), ("X", "#805030"), ("G", "#98c070"), ("O", "#5098e0"),
+    )
+
+
+def arena_tiles():
+    return tile_sheet(
+        ("", "#e8d8b8"), ("", "#a87850"), ("W", "#706890"), ("B", "#c03848"),
+        ("I", "#d8d0c8"), ("C", "#a83048"), ("T", "#e8c040"), ("R", "#585870"),
+    )
+
+
 def water():
     """4 frames side by side. Each is a block of 4x5 shapes, see assets/README.md."""
     image = new(4 * 4 * TILE, 5 * TILE, "#5098e0")
@@ -276,6 +290,8 @@ def title_logo():
 PLACEHOLDERS = {
     "tiles/overworld.png": overworld_tiles,
     "tiles/indoor.png": indoor_tiles,
+    "tiles/rookford.png": rookford_tiles,
+    "tiles/arena.png": arena_tiles,
     "tiles/water.png": water,
     "tiles/wind_grass.png": wind_grass,
     "characters/player.png": lambda: character("#d05848"),
@@ -291,6 +307,8 @@ PLACEHOLDERS = {
     "characters/hiker.png": lambda: character("#6a7a28"),
     "characters/picnicker.png": lambda: character("#e07090"),
     "characters/ranger.png": lambda: character("#286858"),
+    "characters/arena_player.png": lambda: character("#4048a0"),
+    "characters/arena_leader.png": lambda: character("#201818"),
     "objects/sign.png": sign,
     "objects/puzzle_board.png": puzzle_board,
     "objects/gate.png": gate,
@@ -301,6 +319,10 @@ PLACEHOLDERS = {
     "buildings/town_house_2.png": lambda: building(5, 4, "HOUSE2", "#805030"),
     "buildings/shop.png": lambda: building(5, 4, "SHOP", "#a04070"),
     "buildings/school.png": lambda: building(9, 5, "SCHOOL", "#585870"),
+    "buildings/arena.png": lambda: building(9, 5, "ARENA", "#c03848"),
+    "buildings/rookford_house_1.png": lambda: building(4, 5, "HS 1", "#506078"),
+    "buildings/rookford_house_2.png": lambda: building(4, 5, "HS 2", "#786050"),
+    "buildings/rookford_house_3.png": lambda: building(6, 4, "HOUSE3", "#506078"),
     "pieces/classic.png": chess_pieces,
     "pieces/marble.png": lambda: chess_pieces("#e0e8f0", "#506078"),
     "pieces/forest.png": lambda: chess_pieces("#d8f0b8", "#184828"),

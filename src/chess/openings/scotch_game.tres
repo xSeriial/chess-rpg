@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="ChessOpening" format=3]
+
+[ext_resource type="Script" path="res://src/chess/opening.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Scotch Game"
+moves = "e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4"

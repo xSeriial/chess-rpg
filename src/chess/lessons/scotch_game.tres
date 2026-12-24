@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="OpeningLesson" format=3]
+
+[ext_resource type="Script" path="res://src/chess/opening_lesson.gd" id="1"]
+[ext_resource type="Resource" path="res://src/chess/openings/scotch_game.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+opening = ExtResource("2")
+comments = Array[String](["Our king's pawn takes the centre.", "Black does the same.", "Our knight attacks the pawn on e5.", "Black protects it with a knight.", "Now we open the centre at once!", "Black takes our pawn.", "We take back. Our knight is strong in the centre, and both bishops can come out."])
+tip = "Bring out your bishops and castle soon."

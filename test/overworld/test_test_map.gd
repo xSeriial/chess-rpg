@@ -1,7 +1,8 @@
 extends MapTest
-## The test map shows both tile sheets and must be walkable.
+## The test map must be walkable, and every tile sheet is in use.
 
-const SCENE := "res://src/overworld/maps/test_map.tscn"
+const MAPS_DIR := "res://src/overworld/maps/"
+const SCENE := MAPS_DIR + "test_map.tscn"
 const START := Vector2i(19, 15)
 const ROOM := Vector2i(25, 10)
 
@@ -10,13 +11,19 @@ func before_each() -> void:
 	load_map(SCENE)
 
 
-func test_uses_every_tile_sheet() -> void:
-	var ground: TileMapLayer = map.get_node("Ground")
-	var objects: TileMapLayer = map.get_node("Objects")
-	for index in ground.tile_set.get_source_count():
-		var source := ground.tile_set.get_source_id(index)
-		var cells := ground.get_used_cells_by_id(source) + objects.get_used_cells_by_id(source)
-		assert_gt(cells.size(), 0, "tiles of sheet %d" % source)
+func test_every_tile_sheet_is_used_on_a_map() -> void:
+	var tiles: TileSet = (map.get_node("Ground") as TileMapLayer).tile_set
+	var used := {}
+	for file in DirAccess.get_files_at(MAPS_DIR):
+		load_map(MAPS_DIR + file)
+		for layer_name: String in ["Ground", "Objects"]:
+			var layer: TileMapLayer = map.get_node(layer_name)
+			assert_eq(layer.tile_set, tiles, file)
+			for cell in layer.get_used_cells():
+				used[layer.get_cell_source_id(cell)] = true
+	for index in tiles.get_source_count():
+		var source := tiles.get_source_id(index)
+		assert_true(source in used, "tiles of sheet %d" % source)
 
 
 func test_player_can_reach_the_room_but_not_the_edge() -> void:

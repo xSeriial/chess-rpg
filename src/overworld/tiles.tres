@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" path="res://assets/tiles/indoor.png" id="2_4d2o2"]
 [ext_resource type="Texture2D" path="res://assets/tiles/water.png" id="3_8jp6p"]
 [ext_resource type="Texture2D" path="res://assets/tiles/wind_grass.png" id="4_1exl3"]
+[ext_resource type="Texture2D" path="res://assets/tiles/rookford.png" id="rookford"]
+[ext_resource type="Texture2D" path="res://assets/tiles/arena.png" id="arena"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8jp6p"]
 resource_name = "overworld"
@@ -330,6 +332,40 @@ texture = ExtResource("4_1exl3")
 0:0/animation_frame_3/duration = 1.0
 0:0/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="rookford"]
+resource_name = "rookford"
+texture = ExtResource("rookford")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+2:0/0/custom_data_0 = true
+3:0/0 = 0
+3:0/0/custom_data_0 = true
+4:0/0 = 0
+4:0/0/custom_data_0 = true
+5:0/0 = 0
+5:0/0/custom_data_0 = true
+6:0/0 = 0
+7:0/0 = 0
+7:0/0/custom_data_0 = true
+
+[sub_resource type="TileSetAtlasSource" id="arena"]
+resource_name = "arena"
+texture = ExtResource("arena")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+2:0/0/custom_data_0 = true
+3:0/0 = 0
+3:0/0/custom_data_0 = true
+4:0/0 = 0
+4:0/0/custom_data_0 = true
+5:0/0 = 0
+6:0/0 = 0
+6:0/0/custom_data_0 = true
+7:0/0 = 0
+7:0/0/custom_data_0 = true
+
 [resource]
 terrain_set_0/mode = 0
 terrain_set_0/terrain_0/name = "water"
@@ -340,3 +376,5 @@ sources/0 = SubResource("TileSetAtlasSource_8jp6p")
 sources/1 = SubResource("TileSetAtlasSource_1exl3")
 sources/2 = SubResource("TileSetAtlasSource_dkp7f")
 sources/3 = SubResource("TileSetAtlasSource_7nouw")
+sources/4 = SubResource("rookford")
+sources/5 = SubResource("arena")

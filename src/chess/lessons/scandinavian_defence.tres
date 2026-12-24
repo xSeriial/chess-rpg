@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="OpeningLesson" format=3]
+
+[ext_resource type="Script" path="res://src/chess/opening_lesson.gd" id="1"]
+[ext_resource type="Resource" path="res://src/chess/openings/scandinavian_defence.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+opening = ExtResource("2")
+comments = Array[String](["White's king's pawn takes the centre.", "We attack it at once!", "White takes our pawn.", "Our queen takes back.", "The knight attacks our queen.", "Our queen steps aside. It is safe on a5."])
+tip = "Bring out your knights and the bishop from c8 next."

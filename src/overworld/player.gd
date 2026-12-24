@@ -50,6 +50,11 @@ func dress(clothes: Cosmetic) -> void:
 		_clothes.copy_frame(_sprite)
 
 
+func turn(direction: Vector2i) -> void:
+	_walker.facing = direction
+	_show_walker()
+
+
 func cell() -> Vector2i:
 	return _walker.cell
 
