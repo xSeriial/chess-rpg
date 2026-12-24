@@ -3,7 +3,7 @@
 A saved game must work in every later version of the game. The player continues at the same place in the story, even when the maps and the story have grown.
 
 ## What is stored
-`user://save.json` holds the version of the format, the map, the cell, the direction, the day, the completed steps of the story, the coins and the items. See `src/save/save_game.gd`.
+`user://save.json` holds the version of the format, the map, the cell, the direction, the day, the completed steps of the story, the coins, the items and the cosmetics in use. See `src/save/save_game.gd`.
 
 ## Rules
 - **Never rename or reuse** a step of the story, such as `beat_pip`, the file of a map, or the file of an item in `src/items/`. Saves know them by name.

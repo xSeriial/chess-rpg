@@ -26,7 +26,7 @@ This is the most important requirement: it must look and feel like a GBA RPG.
 - **Coins:** won games give a random number of coins, and stronger opponents give more. Each puzzle gives coins once. Losses cost nothing.
 - **Bag:** in the start menu. It shows the coins and items. Items are files in `src/items/`.
 - **Key items:** open doors and new regions, and are earned at certain points of the story. The first one is the letter of the talent scout, earned with the win against Vera.
-- **Cosmetics:** chess pieces, board styles and clothing accessories in different rarities. They only change the look.
+- **Cosmetics:** chess pieces, board styles and clothing accessories in different rarities. They only change the look. Wins and puzzles give one at random, stronger opponents more often. The player never gets one twice and uses them in the bag, one of each kind.
 - **Hints:** give an engine recommendation during a game.
 - **Drawbacks:** can be applied after making a bad move.
 

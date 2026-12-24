@@ -47,6 +47,17 @@ func _ready() -> void:
 	set_physics_process(false)
 
 
+## Shows the board and pieces that the player uses.
+func dress(inventory: Inventory) -> void:
+	var board_look := inventory.used(Cosmetic.Kind.BOARD)
+	if board_look:
+		squares = board_look.picture
+	var pieces_look := inventory.used(Cosmetic.Kind.PIECES)
+	if pieces_look:
+		pieces = pieces_look.picture
+	queue_redraw()
+
+
 func slide(move: ChessMove) -> void:
 	_sliding = move
 	_ticks = 0

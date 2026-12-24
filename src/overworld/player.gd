@@ -28,6 +28,7 @@ var _wants_menu := false
 var _held: Array[Vector2i] = []
 
 @onready var _sprite: CharacterSprite = $Sprite
+@onready var _clothes: CharacterSprite = $Clothes
 
 
 ## Puts the player on a cell. is_blocked takes a cell and returns true if it is solid.
@@ -36,6 +37,14 @@ func enter(cell: Vector2i, is_blocked: Callable, facing := Vector2i.DOWN) -> voi
 	_walker.facing = facing
 	_sprite.walk(0)
 	_show_walker()
+
+
+## Puts clothes over the player. Null takes them off.
+func dress(clothes: Cosmetic) -> void:
+	_clothes.visible = clothes != null
+	if clothes:
+		_clothes.set_sheet(clothes.picture)
+		_clothes.copy_frame(_sprite)
 
 
 func cell() -> Vector2i:
@@ -90,3 +99,4 @@ func _read_direction() -> Vector2i:
 func _show_walker() -> void:
 	position = _walker.pixel_position()
 	_sprite.face(_walker.facing)
+	_clothes.copy_frame(_sprite)

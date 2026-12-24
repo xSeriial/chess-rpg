@@ -28,6 +28,19 @@ func test_a_sheet_without_idle_frames_stands_still() -> void:
 		assert_eq(sprite.frame_coords.x, 0)
 
 
+func test_a_smaller_sheet_stands_during_missing_frames() -> void:
+	var sprites: Array[CharacterSprite] = []
+	for columns: int in [5, 3]:
+		var sprite := CharacterSprite.new()
+		sprite.texture = _sheet(columns)
+		sprite.vframes = 4
+		add_child_autofree(sprite)
+		sprites.append(sprite)
+	sprites[0].frame_coords = Vector2i(4, 2)
+	sprites[1].copy_frame(sprites[0])
+	assert_eq(sprites[1].frame_coords, Vector2i(0, 2))
+
+
 func _sheet(columns: int) -> Texture2D:
 	return ImageTexture.create_from_image(
 		Image.create_empty(columns * 16, 128, false, Image.FORMAT_RGBA8)

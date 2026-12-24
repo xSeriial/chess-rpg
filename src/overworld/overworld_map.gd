@@ -50,6 +50,8 @@ func _ready() -> void:
 	_player.menu_requested.connect(menu_requested.emit)
 	progress.changed.connect(_show_everyone_present)
 	_show_everyone_present()
+	inventory.look_changed.connect(_dress_player)
+	_dress_player()
 	_dialogue_box.chosen.connect(_on_choice_chosen)
 	_dialogue_box.finished.connect(_on_dialogue_finished)
 	_player.enter(Vector2i(_player.position) / GridWalker.TILE_SIZE, is_blocked)
@@ -91,6 +93,10 @@ func finish_battle(choice: DialogueChoice, player_won: bool) -> void:
 ## Call this when the player is back from the lesson or puzzle that the choice led to.
 func finish_lesson(choice: DialogueChoice, is_complete: bool) -> void:
 	_react(choice, is_complete, null)
+
+
+func _dress_player() -> void:
+	_player.dress(inventory.used(Cosmetic.Kind.CLOTHES))
 
 
 func _react(choice: DialogueChoice, is_success: bool, reaction: Dialogue) -> void:

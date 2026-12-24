@@ -37,20 +37,38 @@ func test_an_empty_bag_says_so() -> void:
 
 
 func test_scrolls_through_more_items_than_fit() -> void:
+	var cosmetics := Cosmetic.all()
+	assert_gt(cosmetics.size(), Bag.VISIBLE_ROWS)
+	for cosmetic in cosmetics:
+		_map.inventory.add(cosmetic.id())
 	_open()
-	var items: Array[Item] = []
-	var labels: Array[String] = []
-	for i in 7:
-		var item := Item.new()
-		item.description = "Number %d" % i
-		items.append(item)
-		labels.append("ITEM %d" % i)
-	_bag._items = items
-	(_bag.get_node("List") as ChoiceList).open(labels, Bag.VISIBLE_ROWS)
-	for i in 7:
-		assert_eq(_text("Description/Text"), "Number %d" % i)
-		assert_string_contains(_text("List/Labels"), "ITEM %d" % i)
+	for cosmetic in cosmetics:
+		assert_string_contains(_text("Description/Text"), cosmetic.description)
+		assert_string_contains(_text("List/Labels"), cosmetic.name)
 		_press(&"pad_down")
+
+
+func test_a_uses_a_cosmetic_and_stops_using_it() -> void:
+	for id: StringName in [&"scout_letter", &"clothes_red_cap", &"clothes_scarf"]:
+		_map.inventory.add(id)
+	var clothes: Sprite2D = _map.get_node("Player/Clothes")
+	assert_false(clothes.visible)
+	_open()
+	_press(&"button_a")
+	assert_eq(_line("List/Labels", 0), "SCOUT LETTER".rpad(25) + "x1", "nothing happens")
+	_press(&"pad_down")
+	assert_eq(_line("Description/Text", 0), "COMMON CLOTHES".rpad(20) + "A: USE")
+	_press(&"button_a")
+	assert_eq(_line("List/Labels", 1), "RED CAP".rpad(25) + "ON")
+	assert_eq(_line("Description/Text", 0), "COMMON CLOTHES".rpad(19) + "A: STOP")
+	assert_true(clothes.visible)
+	assert_eq(clothes.texture, (Item.find(&"clothes_red_cap") as Cosmetic).picture)
+	_press(&"pad_down")
+	_press(&"button_a")
+	assert_eq(_line("List/Labels", 1).strip_edges(), "RED CAP", "one at a time")
+	assert_eq(_line("List/Labels", 2), "SCARF".rpad(25) + "ON")
+	_press(&"button_a")
+	assert_false(clothes.visible)
 
 
 func test_covers_the_whole_screen() -> void:
@@ -91,6 +109,10 @@ func _open() -> void:
 
 func _text(path: NodePath) -> String:
 	return (_bag.get_node(path) as Label).text
+
+
+func _line(path: NodePath, line: int) -> String:
+	return _text(path).split("\n")[line]
 
 
 ## Sends a real press and release through the engine.

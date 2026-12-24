@@ -20,6 +20,7 @@ pages = Array[String](["VERA: As expected. Practise and come back tomorrow!"])
 script = ExtResource("reward")
 min_money = 300
 max_money = 500
+cosmetic_chance = 50
 item = ExtResource("letter")
 
 [sub_resource type="Resource" id="Yes"]

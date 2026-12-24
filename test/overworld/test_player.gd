@@ -37,6 +37,26 @@ func test_walks_with_the_pad() -> void:
 		assert_eq(_player.position, Vector2((START + cases[action]) * 16), action)
 
 
+func test_clothes_follow_every_frame() -> void:
+	var sprite: CharacterSprite = _player.get_node("Sprite")
+	var clothes: CharacterSprite = _player.get_node("Clothes")
+	_player.dress(Item.find(&"clothes_crown") as Cosmetic)
+	assert_true(clothes.visible)
+	var frames := {}
+	for action: StringName in [&"pad_up", &"pad_left", &"pad_right", &"pad_down"]:
+		Input.action_press(action)
+		for i in 40:
+			simulate(_player, 1, 0.0)
+			assert_eq(clothes.frame_coords, sprite.frame_coords)
+			frames[sprite.frame_coords] = true
+		Input.action_release(action)
+		simulate(_player, 100, 0.0)
+		assert_eq(clothes.frame_coords, sprite.frame_coords)
+	assert_gt(frames.size(), 8)
+	_player.dress(null)
+	assert_false(clothes.visible)
+
+
 func test_runs_while_b_is_held() -> void:
 	Input.action_press(&"button_b")
 	Input.action_press(&"pad_down")

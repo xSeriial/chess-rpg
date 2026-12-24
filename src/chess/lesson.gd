@@ -24,6 +24,8 @@ const WAITING_TICKS := 20
 
 ## Must be set before the lesson enters the tree.
 var lesson: LessonPlan
+## Can be set before the lesson enters the tree. Its cosmetics are shown.
+var inventory := Inventory.new()
 
 var _state := State.TALKING
 var _game: ChessGame
@@ -50,6 +52,7 @@ var _interrupted: Dialogue
 func _ready() -> void:
 	set_physics_process(false)
 	_view.slid.connect(_on_slid)
+	_view.dress(inventory)
 	_box.chosen.connect(_on_chosen)
 	_box.finished.connect(_on_dialogue_finished)
 	_start_round(1 if is_puzzle else 0)

@@ -19,6 +19,7 @@ pages = Array[String](["OTTO: Just like in my book!"])
 script = ExtResource("reward")
 min_money = 90
 max_money = 160
+cosmetic_chance = 20
 
 [sub_resource type="Resource" id="Yes"]
 script = ExtResource("choice")

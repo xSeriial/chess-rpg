@@ -90,6 +90,7 @@ func _on_battle_requested(choice: DialogueChoice) -> void:
 	await _cover_map()
 	var battle: ChessBattle = BATTLE.instantiate()
 	battle.opponent = choice.opponent
+	battle.inventory = _inventory
 	battle.finished.connect(_on_battle_finished.bind(battle, choice))
 	_open_screen(battle)
 
@@ -104,6 +105,7 @@ func _on_lesson_requested(choice: DialogueChoice) -> void:
 	var scene := PUZZLE if choice.lesson is PuzzleChallenge else LESSON
 	var lesson: ChessLesson = scene.instantiate()
 	lesson.lesson = choice.lesson
+	lesson.inventory = _inventory
 	lesson.finished.connect(_on_lesson_finished.bind(lesson, choice))
 	_open_screen(lesson)
 

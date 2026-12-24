@@ -3,6 +3,8 @@ extends GutTest
 
 const NPC_FRONT := Vector2i(17, 15)
 const WIPE := BattleWipe.STEPS * BattleWipe.TICKS_PER_STEP
+const BEGINNER: ChessOpponent = preload("res://src/chess/opponents/beginner.tres")
+const PUZZLE: LessonPlan = preload("res://src/chess/puzzles/classroom.tres")
 
 var _overworld: Overworld
 var _map: OverworldMap
@@ -37,7 +39,7 @@ func test_the_battle_appears_when_the_screen_is_covered() -> void:
 	assert_null(_battle())
 	simulate(_wipe, 1, 0.0, true)
 	assert_not_null(_battle())
-	assert_eq(_battle().opponent, load("res://src/chess/opponents/beginner.tres"))
+	assert_eq(_battle().opponent, BEGINNER)
 	assert_false(_battle().can_process(), "still covered")
 	simulate(_wipe, WIPE, 0.0, true)
 	assert_true(_battle().can_process())
@@ -58,6 +60,25 @@ func test_the_player_is_back_at_the_same_place() -> void:
 	assert_true(_map.can_process())
 	assert_false(_player.is_busy)
 	assert_eq(_player.position, start)
+
+
+func test_games_and_lessons_show_the_cosmetics() -> void:
+	var ocean: Cosmetic = Item.find(&"board_ocean")
+	_map.inventory.toggle(ocean)
+	var game := DialogueChoice.new()
+	game.opponent = BEGINNER
+	var lesson := DialogueChoice.new()
+	lesson.lesson = PUZZLE
+	for choice: DialogueChoice in [game, lesson]:
+		if choice.opponent:
+			_map.battle_requested.emit(choice)
+		else:
+			_map.lesson_requested.emit(choice)
+		simulate(_wipe, WIPE * 2, 0.0, true)
+		var view: BoardView = _overworld.get_child(-1).get_node("Board")
+		assert_eq(view.squares, ocean.picture)
+		_overworld.get_child(-1).finished.emit(false)
+		simulate(_overworld.get_node("Fade"), Fade.STEPS * 2, 0.0, true)
 
 
 func test_a_lesson_covers_the_map_until_it_is_over() -> void:
@@ -81,7 +102,7 @@ func test_a_lesson_covers_the_map_until_it_is_over() -> void:
 
 func test_only_a_solved_puzzle_is_remembered() -> void:
 	var choice := DialogueChoice.new()
-	choice.lesson = load("res://src/chess/puzzles/classroom.tres")
+	choice.lesson = PUZZLE
 	choice.win_step = &"solved"
 	choice.reward = Reward.new()
 	choice.reward.min_money = 5

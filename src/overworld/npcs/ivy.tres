@@ -19,6 +19,7 @@ pages = Array[String](["IVY: Good game! Watch out for your pieces."])
 script = ExtResource("reward")
 min_money = 60
 max_money = 120
+cosmetic_chance = 15
 
 [sub_resource type="Resource" id="Yes"]
 script = ExtResource("choice")

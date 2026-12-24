@@ -23,6 +23,7 @@
 script = ExtResource("reward")
 min_money = 50
 max_money = 150
+cosmetic_chance = 25
 
 [sub_resource type="Resource" id="PuzzleYes"]
 script = ExtResource("choice")
