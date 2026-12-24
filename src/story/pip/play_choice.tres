@@ -6,11 +6,11 @@
 
 [sub_resource type="Resource" id="Won"]
 script = ExtResource("dialogue")
-pages = Array[String](["What?! You beat me?", "That was your first game! You must have real talent.", "There is a chess club at school. They have to see this!"])
+pages = Array[String](["PIP: What?! You beat me?", "After all my practice! You must have real talent.", "There is a chess club at school. They have to see this!"])
 
 [sub_resource type="Resource" id="NotWon"]
 script = ExtResource("dialogue")
-pages = Array[String](["Good game! Nobody is a master on the first day.", "Talk to me when you want to try again."])
+pages = Array[String](["PIP: Good game! Nobody is a master on the first day.", "Talk to me when you want to try again."])
 
 [resource]
 script = ExtResource("choice")
