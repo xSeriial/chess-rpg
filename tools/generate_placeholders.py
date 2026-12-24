@@ -109,6 +109,20 @@ def character(color):
     return image
 
 
+def clothes(color, *parts, hidden_from_behind=False):
+    """Lies over a character, with the same frames. Each part is a box inside of a frame."""
+    image = new(5 * TILE, 4 * 2 * TILE)
+    draw = ImageDraw.Draw(image)
+    for row in range(4):
+        if hidden_from_behind and row == 1:
+            continue
+        for frame in range(5):
+            x, y = frame * TILE, row * 2 * TILE
+            for left, top, right, bottom in parts:
+                draw.rectangle((x + left, y + top, x + right, y + bottom), fill=color, outline=INK)
+    return image
+
+
 def sign():
     image = new(TILE, TILE)
     draw = ImageDraw.Draw(image)
@@ -144,10 +158,10 @@ def building(columns, rows, label, roof):
     return image
 
 
-def chess_pieces():
+def chess_pieces(white=PAPER, black=INK):
     image = new(6 * TILE, 2 * TILE)
     draw = ImageDraw.Draw(image)
-    for row, (fill, ink) in enumerate(((PAPER, INK), (INK, PAPER))):
+    for row, (fill, ink) in enumerate(((white, black), (black, white))):
         for column, letter in enumerate("KQRBNP"):
             x, y = column * TILE, row * TILE
             draw.rectangle((x + 2, y + 2, x + 13, y + 13), fill=fill, outline=ink)
@@ -155,9 +169,9 @@ def chess_pieces():
     return image
 
 
-def chess_board():
-    image = new(2 * TILE, TILE, "#e8d8a8")
-    image.paste("#88a060", (TILE, 0, 2 * TILE, TILE))
+def chess_board(light="#e8d8a8", dark="#88a060"):
+    image = new(2 * TILE, TILE, light)
+    image.paste(dark, (TILE, 0, 2 * TILE, TILE))
     return image
 
 
@@ -264,7 +278,20 @@ PLACEHOLDERS = {
     "buildings/town_house_2.png": lambda: building(5, 4, "HOUSE2", "#805030"),
     "buildings/school.png": lambda: building(9, 5, "SCHOOL", "#585870"),
     "pieces/classic.png": chess_pieces,
+    "pieces/marble.png": lambda: chess_pieces("#e0e8f0", "#506078"),
+    "pieces/forest.png": lambda: chess_pieces("#d8f0b8", "#184828"),
+    "pieces/fire_and_ice.png": lambda: chess_pieces("#a8e8f8", "#a02818"),
+    "pieces/golden.png": lambda: chess_pieces("#f8d848", "#602878"),
     "boards/classic.png": chess_board,
+    "boards/wooden.png": lambda: chess_board("#e0b880", "#a87048"),
+    "boards/ocean.png": lambda: chess_board("#c0e0f0", "#5890c0"),
+    "boards/candy.png": lambda: chess_board("#f8e0e8", "#e080a8"),
+    "boards/royal.png": lambda: chess_board("#f0e0a0", "#9068b8"),
+    "clothes/red_cap.png": lambda: clothes("#d83030", (3, 5, 12, 9)),
+    "clothes/scarf.png": lambda: clothes("#e08030", (3, 16, 12, 19)),
+    "clothes/sunglasses.png": lambda: clothes("#404060", (3, 11, 12, 13), hidden_from_behind=True),
+    "clothes/top_hat.png": lambda: clothes("#383850", (4, 0, 11, 7), (2, 7, 13, 9)),
+    "clothes/crown.png": lambda: clothes("#f8d848", (3, 5, 12, 9), (3, 2, 5, 5), (7, 2, 9, 5), (10, 2, 12, 5)),
     "ui/text_box.png": text_box,
     "ui/cursor.png": cursor,
     "ui/advance_arrow.png": advance_arrow,

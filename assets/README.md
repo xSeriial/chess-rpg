@@ -26,7 +26,20 @@ Use PNG with a transparent background, few colours and no smoothing.
 | `buildings/town_house_2.png` | any, now 80x64 | House in the home town |
 | `buildings/school.png` | any, now 144x80 | The school |
 | `pieces/classic.png` | 96x32 | 16x16 pieces: king, queen, rook, bishop, knight, pawn. Rows: white, black |
+| `pieces/marble.png` | 96x32 | Same as the classic pieces |
+| `pieces/forest.png` | 96x32 | Same as the classic pieces |
+| `pieces/fire_and_ice.png` | 96x32 | Same as the classic pieces |
+| `pieces/golden.png` | 96x32 | Same as the classic pieces |
 | `boards/classic.png` | 32x16 | 16x16 squares: light, dark |
+| `boards/wooden.png` | 32x16 | Same as the classic board |
+| `boards/ocean.png` | 32x16 | Same as the classic board |
+| `boards/candy.png` | 32x16 | Same as the classic board |
+| `boards/royal.png` | 32x16 | Same as the classic board |
+| `clothes/red_cap.png` | 80x128 | Lies over the player, with the same frames |
+| `clothes/scarf.png` | 80x128 | Lies over the player, with the same frames |
+| `clothes/sunglasses.png` | 80x128 | Lies over the player, with the same frames |
+| `clothes/top_hat.png` | 80x128 | Lies over the player, with the same frames |
+| `clothes/crown.png` | 80x128 | Lies over the player, with the same frames |
 | `ui/text_box.png` | 24x24 | Frame in 8x8 parts. Corners stay, edges and middle stretch |
 | `ui/cursor.png` | 8x8 | Points right |
 | `ui/advance_arrow.png` | 8x8 | Points down, shown when A continues the text or a list goes on. Upside down at the top of a list |
@@ -46,6 +59,10 @@ Each theme has its own tile sheet in `tiles/`, and a map can use several of them
 2. Open `src/overworld/tiles.tres` in Godot, add the sheet as an atlas source and create its tiles.
 3. Tick the custom data `solid` for tiles that block the player.
 4. For animated tiles, put the frames side by side and set up the animation of the tile.
+
+## Add a cosmetic
+1. Add the picture to `pieces/`, `boards/` or `clothes/`, with a row in the table above and a placeholder in the generator.
+2. Copy a file of the same kind in `src/items/`, such as `pieces_marble.tres`, and change its picture, name, description and rarity. The name of the file must never change later, because saves know it.
 
 ## Water
 Every frame has the same 4x5 block of tiles. The shore is on these sides:
