@@ -190,6 +190,26 @@ func test_leaders_walk_into_these_openings() -> void:
 			assert_true(leader.is_weakened(game, own_side), opening.title)
 
 
+func test_the_friend_walks_from_every_route_to_the_next_city() -> void:
+	for way: Array in [["route_1", "CityDoor"], ["route_2", "BayDoor"], ["route_3", "CityDoor"]]:
+		load_map(MAPS + way[0] + ".tscn")
+		map.progress.complete(Companion.RESCUED_STEP)
+		var pip := _trainer("pip_" + way[0])
+		var player: Player = map.get_node("Player")
+		var side := Player.SHEET_ROWS[pip.start_facing]
+		player.enter(pip.cell() + side, map.is_blocked, -side)
+		map.finish_battle(pip.challenge(), true)
+		var box: DialogueBox = map.get_node("DialogueBox")
+		box.hide()
+		box.finished.emit()
+		assert_true(player.is_busy, way[0])
+		assert_false(map._companion.visible, "makes room")
+		simulate(pip, 200, 0.0)
+		assert_false(pip.visible, way[0])
+		assert_eq(pip.cell(), (map.get_node(way[1] as String) as Door).cell(), way[0])
+		assert_false(player.is_busy, way[0])
+
+
 ## The coins depend on the area and not on the number of the battle.
 func test_every_area_gives_more_coins_than_the_one_before() -> void:
 	var otto: NpcData = load(NPCS + "otto.tres")
