@@ -7,4 +7,4 @@
 script = ExtResource("1")
 opening = ExtResource("2")
 comments = Array[String](["White's queen's pawn takes the centre.", "We stop it with our own pawn.", "White attacks our pawn on d5.", "We protect it with another pawn. The bishop on c8 stays free.", "White's knight comes out.", "Ours does too, and it also protects d5."])
-tip = "Bring out your bishop from c8 before you play your pawn to e6."
+tip = "Take the pawn on c4 when you can, and then bring out your bishop from c8."
