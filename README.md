@@ -23,6 +23,8 @@ godot --path .
 | L / R | A / S | Shoulder buttons |
 | Start / Select | Enter / Backspace | Start / Back |
 
+The keys and gamepad buttons can be changed with BUTTONS in the start menu.
+
 Touch screens show all buttons beside the picture.
 
 ## Test

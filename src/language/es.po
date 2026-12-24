@@ -1882,3 +1882,48 @@ msgstr "RUTA 3"
 
 msgid "KNIGHTHOLM"
 msgstr "KNIGHTHOLM"
+
+msgid "BUTTONS"
+msgstr "BOTONES"
+
+msgid "RESET ALL"
+msgstr "RESTABLECER TODO"
+
+msgid "UP"
+msgstr "ARRIBA"
+
+msgid "DOWN"
+msgstr "ABAJO"
+
+msgid "LEFT"
+msgstr "IZQDA"
+
+msgid "RIGHT"
+msgstr "DCHA"
+
+msgid "START"
+msgstr "START"
+
+msgid "SELECT"
+msgstr "SELECT"
+
+msgid "Press a key or a gamepad\nbutton for {button}."
+msgstr "Pulsa una tecla o botón\ndel mando: {button}"
+
+msgid "A: CHANGE\nB: BACK"
+msgstr "A: CAMBIAR\nB: VOLVER"
+
+msgid "Use the buttons of a new\ngame again."
+msgstr "Usar otra vez los\nbotones del principio."
+
+msgid "A"
+msgstr "A"
+
+msgid "B"
+msgstr "B"
+
+msgid "L"
+msgstr "L"
+
+msgid "R"
+msgstr "R"
