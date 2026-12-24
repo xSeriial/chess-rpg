@@ -141,6 +141,23 @@ def puzzle_board():
     return image
 
 
+def gate():
+    image = new(TILE, TILE)
+    draw = ImageDraw.Draw(image)
+    for y in (2, 9):
+        draw.rectangle((0, y, 15, y + 4), fill="#805030", outline=INK)
+    draw.rectangle((5, 0, 10, 15), fill="#c8a078", outline=INK)
+    return image
+
+
+def exclamation():
+    image = new(TILE, TILE)
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((2, 1, 13, 14), fill=PAPER, outline=INK)
+    text(image, (4, 4), "!", "#d03030")
+    return image
+
+
 def building(columns, rows, label, roof):
     """The upper half is the roof with a label. The door is in the middle of the bottom row."""
     width, height = columns * TILE, rows * TILE
@@ -271,8 +288,13 @@ PLACEHOLDERS = {
     "characters/opening_teacher.png": lambda: character("#208888"),
     "characters/coach.png": lambda: character("#c06028"),
     "characters/shopkeeper.png": lambda: character("#a04070"),
+    "characters/hiker.png": lambda: character("#6a7a28"),
+    "characters/picnicker.png": lambda: character("#e07090"),
+    "characters/ranger.png": lambda: character("#286858"),
     "objects/sign.png": sign,
     "objects/puzzle_board.png": puzzle_board,
+    "objects/gate.png": gate,
+    "objects/exclamation.png": exclamation,
     "buildings/player_house.png": lambda: building(5, 4, "HOME", "#d05848"),
     "buildings/friend_house.png": lambda: building(5, 4, "FRIEND", "#308040"),
     "buildings/town_house_1.png": lambda: building(5, 4, "HOUSE1", "#5868b0"),
