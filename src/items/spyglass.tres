@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3]
+
+[ext_resource type="Script" path="res://src/items/battle_item.gd" id="item"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue.gd" id="dialogue"]
+
+[sub_resource type="Resource" id="Useless"]
+script = ExtResource("dialogue")
+pages = Array[String](["Now it does not show anything new."])
+
+[resource]
+script = ExtResource("item")
+effect = 2
+useless = SubResource("Useless")
+status = "THREAT"
+name = "SPYGLASS"
+type = "BATTLE ITEM"
+description = "See what your rival plans."
+price = 60

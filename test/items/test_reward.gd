@@ -27,6 +27,17 @@ func test_the_coins_are_random_between_the_limits() -> void:
 	assert_eq(found, [3, 4, 5, 6])
 
 
+func test_a_factor_multiplies_only_the_coins() -> void:
+	var reward := Reward.new()
+	reward.min_money = 5
+	reward.max_money = 5
+	reward.item = Item.find(&"scout_letter")
+	var pages := reward.give(_inventory, _random, 2)
+	assert_eq(_inventory.money, 10)
+	assert_eq(_inventory.count(&"scout_letter"), 1)
+	assert_eq(pages[0], "You got 10 coins!")
+
+
 func test_a_reward_can_hold_an_item() -> void:
 	var reward := Reward.new()
 	reward.item = Item.find(&"scout_letter")

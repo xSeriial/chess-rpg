@@ -46,6 +46,11 @@ func take_back() -> bool:
 	return true
 
 
+## Moves of both sides.
+func move_count() -> int:
+	return _past.size()
+
+
 ## Only useful after checkmate.
 func winner() -> ChessPiece.Side:
 	return ChessPiece.opponent(board.turn)

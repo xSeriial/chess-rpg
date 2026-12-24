@@ -118,6 +118,16 @@ func possible_moves() -> Array[ChessMove]:
 	return moves
 
 
+## The position if the side to move did nothing. It must not be in check.
+func after_passing() -> ChessBoard:
+	var next := ChessBoard.new()
+	next._cells = _cells
+	next._castling = _castling
+	next.turn = ChessPiece.opponent(turn)
+	next.quiet_moves = quiet_moves + 1
+	return next
+
+
 ## The position after a possible move.
 func after(move: ChessMove) -> ChessBoard:
 	var next := ChessBoard.new()

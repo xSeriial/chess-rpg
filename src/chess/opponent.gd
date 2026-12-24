@@ -74,6 +74,17 @@ func weakened() -> ChessOpponent:
 	return weak
 
 
+## Plays without looking at the answer and forgets every opening.
+func distracted() -> ChessOpponent:
+	var careless: ChessOpponent = duplicate()
+	careless.mistake_chance = 100
+	careless.max_thinking_msec = min_thinking_msec
+	careless.carelessness = maxi(carelessness, WEAK_CARELESSNESS)
+	careless.openings = []
+	careless.weaknesses = []
+	return careless
+
+
 static func _next_moves(
 	from: Array[ChessOpening], side: ChessPiece.Side, board: ChessBoard
 ) -> Array[ChessMove]:

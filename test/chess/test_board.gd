@@ -155,3 +155,15 @@ func _names(board: ChessBoard) -> Array[String]:
 	for move in board.legal_moves():
 		names.append(move.to_uci())
 	return names
+
+
+func test_passing_only_changes_the_turn() -> void:
+	var board := ChessBoard.from_fen("4k3/8/8/3pP3/8/8/8/4K2R w K d6 0 1")
+	var next := board.after_passing()
+	assert_eq(next.turn, ChessPiece.Side.BLACK)
+	assert_eq(next.pieces(), board.pieces())
+	var moves := next.after_passing().legal_moves().map(
+		func(move: ChessMove) -> String: return move.to_uci()
+	)
+	assert_has(moves, "e1g1", "castling is still allowed")
+	assert_does_not_have(moves, "e5d6", "too late to capture in passing")
