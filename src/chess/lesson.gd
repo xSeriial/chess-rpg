@@ -29,6 +29,9 @@ var _is_repeating := false
 var _is_over := false
 var _ticks := 0
 var _input: BoardInput
+## The text in the box, and the one that comes back when the player does not stop the lesson.
+var _dialogue: Dialogue
+var _interrupted: Dialogue
 
 @onready var _view: BoardView = $Board
 @onready var _status: Label = $Status/Text
@@ -57,7 +60,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if _is_over or _state not in [State.TALKING, State.CHOOSING]:
 		return
 	if Input.is_action_just_pressed_by_event(&"button_start", event):
-		_talk(stop)
+		_ask_to_stop()
 	elif _state == State.CHOOSING:
 		_input.handle(event)
 
@@ -83,11 +86,12 @@ func _next_turn() -> void:
 			_talk(your_turn)
 	elif _is_repeating and _game.board.turn == lesson.opening.side:
 		_state = State.CHOOSING
+		_status.text = "YOUR TURN"
 	else:
 		_state = State.WAITING
+		_status.text = "WATCH"
 		_ticks = WAITING_TICKS
 		set_physics_process(true)
-	_status.text = "YOUR TURN" if _is_repeating else "WATCH"
 
 
 func _play_next_move() -> void:
@@ -120,11 +124,19 @@ func _on_move_chosen(move: ChessMove) -> void:
 	_talk(wrong_move)
 
 
+func _ask_to_stop() -> void:
+	if _state == State.TALKING:
+		if _dialogue.choices:
+			return
+		_interrupted = _dialogue
+	_talk(stop)
+
+
 func _talk(dialogue: Dialogue, more_pages: Array[String] = []) -> void:
 	_state = State.TALKING
-	var filled := dialogue.filled({"opening": lesson.opening.title})
-	filled.pages.append_array(more_pages)
-	_box.open(filled)
+	_dialogue = dialogue.filled({"opening": lesson.opening.title})
+	_dialogue.pages.append_array(more_pages)
+	_box.open(_dialogue)
 
 
 func _on_chosen(choice: DialogueChoice) -> void:
@@ -135,5 +147,9 @@ func _on_chosen(choice: DialogueChoice) -> void:
 func _on_dialogue_finished() -> void:
 	if _is_over:
 		finished.emit()
+	elif _interrupted:
+		_dialogue = _interrupted
+		_interrupted = null
+		_box.open(_dialogue)
 	else:
 		_next_turn()

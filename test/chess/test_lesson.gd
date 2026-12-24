@@ -11,6 +11,7 @@ var _lesson: ChessLesson
 
 func test_the_teacher_shows_every_move_with_a_comment() -> void:
 	_start_lesson("french_defence")
+	assert_eq(_lesson_status(), "WATCH")
 	assert_eq(_view.bottom_side, ChessPiece.Side.BLACK)
 	assert_string_contains(" ".join(_page(0).split("\n")), "French Defence")
 	_close_text()
@@ -31,8 +32,10 @@ func test_the_player_repeats_only_their_own_moves() -> void:
 	assert_true(ChessBoard.from_fen().is_same_position(_view.board), "from the start")
 	for i in 6:
 		if i % 2 == 0:
+			assert_eq(_lesson_status(), "WATCH")
 			_let_the_teacher_move()
 		else:
+			assert_eq(_lesson_status(), "YOUR TURN")
 			assert_false(_box.visible)
 			_press_on(_uci(i).left(2))
 			_press_on(_uci(i).right(2))
@@ -64,8 +67,14 @@ func test_start_stops_the_lesson_after_a_question() -> void:
 	_read_until_the_choice()
 	_press(&"button_a")
 	assert_signal_not_emitted(_lesson, "finished")
+	assert_string_contains(_page(0), "This is the", "the text comes back")
+	_close_text()
 	_let_the_teacher_move()
-	assert_eq(_page(0), TextPager.paginate([_lesson.lesson.comments[0]])[0], "goes on")
+	_press(&"button_start")
+	_press(&"button_start")
+	_read_until_the_choice()
+	_press(&"button_a")
+	assert_eq(_page(0), TextPager.paginate([_lesson.lesson.comments[0]])[0], "the comment too")
 	_press(&"button_start")
 	_read_until_the_choice()
 	_press(&"pad_down")

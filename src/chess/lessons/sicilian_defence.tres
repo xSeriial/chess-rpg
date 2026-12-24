@@ -7,4 +7,4 @@
 script = ExtResource("1")
 opening = ExtResource("2")
 comments = Array[String](["White takes the centre.", "We fight for the square d4 from the side.", "White wants to push the queen's pawn.", "This keeps the white pawn away from e5.", "White opens the centre.", "We take. Now we have more pawns in the centre!", "The knight takes back.", "Our knight attacks the pawn on e4."])
-tip = "The c-file is open now. Put a rook on it!"
+tip = "Your pawn has left the c-file. Put a rook there!"

@@ -21,7 +21,7 @@ pages = Array[String](["Now it is your turn. Play the {opening}!"])
 
 [sub_resource type="Resource" id="wrong_move"]
 script = ExtResource("3")
-pages = Array[String](["Not that one. Look, this piece has to move."])
+pages = Array[String](["Not that one. I will show you which piece has to move."])
 
 [sub_resource type="Resource" id="done"]
 script = ExtResource("3")
@@ -78,6 +78,7 @@ offset_left = 8.0
 offset_top = 12.0
 offset_right = 80.0
 offset_bottom = 36.0
+text = "WATCH"
 theme_override_colors/font_color = Color(0.1254902, 0.1254902, 0.21960784, 1)
 theme_override_constants/line_spacing = 8
 
