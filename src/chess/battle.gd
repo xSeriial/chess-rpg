@@ -5,12 +5,16 @@ extends CanvasLayer
 ## The result was read and the battle can be closed.
 signal finished(player_won: bool)
 
-enum State { CHOOSING, PROMOTING, SLIDING, THINKING, ENDING, TALKING }
+enum State { CHOOSING, PROMOTING, SLIDING, THINKING, ANALYSING, ENDING, TALKING }
 
 ## Time to look at the final position before the text box covers a part of it.
 const ENDING_TICKS := 60
 ## In the order of ChessBoard.PROMOTIONS.
 const PROMOTION_LABELS: Array[String] = ["QUEEN", "ROOK", "BISHOP", "KNIGHT"]
+
+const THINKING_TEXT := "THINKING"
+## Finds the moves that items show.
+const ANALYST: ChessOpponent = preload("res://src/chess/opponents/analyst.tres")
 
 @export var won: Dialogue
 @export var lost: Dialogue
@@ -19,6 +23,8 @@ const PROMOTION_LABELS: Array[String] = ["QUEEN", "ROOK", "BISHOP", "KNIGHT"]
 @export var insufficient_material: Dialogue
 @export var threefold_repetition: Dialogue
 @export var fifty_move_rule: Dialogue
+## Opens with Start. The first choice opens the items, and another one leads to give_up.
+@export var menu: Dialogue
 ## The last choice gives up.
 @export var give_up: Dialogue
 
@@ -26,8 +32,10 @@ const PROMOTION_LABELS: Array[String] = ["QUEEN", "ROOK", "BISHOP", "KNIGHT"]
 var opponent: ChessOpponent
 ## Can be replaced before the battle enters the tree.
 var game := ChessGame.new()
-## Can be set before the battle enters the tree. Its cosmetics are shown.
+## Can be set before the battle enters the tree. Its cosmetics are shown, and its items used.
 var inventory := Inventory.new()
+## A win gives this many times the coins.
+var money_factor := 1
 
 var _state := State.CHOOSING
 var _player_side := ChessPiece.Side.WHITE
@@ -36,17 +44,23 @@ var _move: ChessMove
 var _ticks := 0
 var _is_over := false
 var _is_weakness_told := false
+var _is_opponent_distracted := false
+## The item whose move is shown on the board until the player moves.
+var _shown: BattleItem
 var _engine := ChessEngine.new()
 
 @onready var _view: BoardView = $Board
 @onready var _status: Label = $Status/Text
 @onready var _promotions: ChoiceList = $Promotions
 @onready var _box: DialogueBox = $DialogueBox
+@onready var _bag: BattleBag = $BattleBag
 
 
 func _ready() -> void:
 	_view.slid.connect(_on_slid)
 	_view.dress(inventory)
+	_bag.picked.connect(_use)
+	_bag.closed.connect(_next_turn)
 	_box.chosen.connect(_on_chosen)
 	_box.finished.connect(_on_dialogue_finished)
 	_player_side = ChessPiece.opponent(opponent.pick_side(_engine.random))
@@ -67,6 +81,8 @@ func _physics_process(_delta: float) -> void:
 	set_physics_process(false)
 	if _state == State.THINKING:
 		_start_move(_engine.finish())
+	elif _state == State.ANALYSING:
+		_show_move(_engine.finish())
 	else:
 		_is_over = true
 		_talk(_result_text())
@@ -83,7 +99,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_state = State.CHOOSING
 	elif _state == State.CHOOSING:
 		if Input.is_action_just_pressed_by_event(&"button_start", event):
-			_talk(give_up)
+			_talk(menu)
 		else:
 			_input.handle(event)
 
@@ -101,6 +117,7 @@ func _on_move_chosen(move: ChessMove) -> void:
 func _start_move(move: ChessMove) -> void:
 	_state = State.SLIDING
 	_move = move
+	_shown = null
 	_input.last_move = [move.from, move.to]
 	_input.pick(ChessBoard.NO_SQUARE)
 	_view.slide(move)
@@ -127,8 +144,72 @@ func _next_turn() -> void:
 		_state = State.CHOOSING
 	else:
 		_state = State.THINKING
-		_ticks = _engine.start(game, opponent) * Engine.physics_ticks_per_second / 1000
+		_think(game, opponent.distracted() if _is_opponent_distracted else opponent)
+		_is_opponent_distracted = false
 	set_physics_process(_state in [State.ENDING, State.THINKING])
+
+
+func _think(about: ChessGame, thinker: ChessOpponent) -> void:
+	_ticks = _engine.start(about, thinker) * Engine.physics_ticks_per_second / 1000
+	set_physics_process(true)
+
+
+func _use(item: BattleItem) -> void:
+	if not _can_help(item):
+		_talk(item.useless)
+		return
+	inventory.add(item.id(), -1)
+	match item.effect:
+		BattleItem.Effect.TAKE_BACK:
+			_take_back()
+		BattleItem.Effect.BEST_MOVE:
+			_analyse(item, game)
+		BattleItem.Effect.THREAT:
+			_analyse(item, ChessGame.new(game.board.after_passing()))
+		BattleItem.Effect.DISTRACTION:
+			_is_opponent_distracted = true
+		BattleItem.Effect.DOUBLE_COINS:
+			money_factor = 2
+	if item.used:
+		_talk(item.used)
+
+
+func _can_help(item: BattleItem) -> bool:
+	match item.effect:
+		BattleItem.Effect.TAKE_BACK:
+			return game.move_count() >= 2
+		BattleItem.Effect.THREAT:
+			# In check, passing would lose the king.
+			if _shown == item or game.board.is_check():
+				return false
+			return not game.board.after_passing().legal_moves().is_empty()
+		BattleItem.Effect.DISTRACTION:
+			return not _is_opponent_distracted
+		BattleItem.Effect.DOUBLE_COINS:
+			return money_factor == 1
+	return _shown != item
+
+
+func _take_back() -> void:
+	for i in 2:
+		game.take_back()
+	_shown = null
+	_view.board = game.board
+	_input.last_move = []
+	_input.pick(ChessBoard.NO_SQUARE)
+
+
+func _analyse(item: BattleItem, about: ChessGame) -> void:
+	_shown = item
+	_state = State.ANALYSING
+	_status.text = THINKING_TEXT
+	_think(about, ANALYST)
+
+
+func _show_move(move: ChessMove) -> void:
+	_input.last_move = [move.from, move.to]
+	_input.pick(ChessBoard.NO_SQUARE)
+	_next_turn()
 
 
 ## True until the opponent has said that the player hit a weakness.
@@ -144,7 +225,9 @@ func _status_text() -> String:
 		return "CHECKMATE"
 	if game.result != ChessGame.Result.ONGOING:
 		return "DRAW"
-	var text := "YOUR TURN" if game.board.turn == _player_side else "THINKING"
+	if _shown:
+		return "YOUR TURN\n" + _shown.status
+	var text := "YOUR TURN" if game.board.turn == _player_side else THINKING_TEXT
 	return text + "\nCHECK!" if game.board.is_check() else text
 
 
@@ -171,7 +254,9 @@ func _talk(dialogue: Dialogue) -> void:
 
 
 func _on_chosen(choice: DialogueChoice) -> void:
-	if choice == give_up.choices[-1]:
+	if choice == menu.choices[0]:
+		_bag.open(inventory)
+	elif choice == give_up.choices[-1]:
 		_is_over = true
 		_talk(gave_up)
 
@@ -179,5 +264,5 @@ func _on_chosen(choice: DialogueChoice) -> void:
 func _on_dialogue_finished() -> void:
 	if _is_over:
 		finished.emit(_has_player_won())
-	else:
+	elif not _bag.visible:
 		_next_turn()

@@ -67,9 +67,10 @@ func test_without_enough_coins_nothing_is_bought() -> void:
 
 func test_an_owned_cosmetic_is_sold_out() -> void:
 	_inventory.money = 9999
-	var cosmetic := STOCK.items(1)[1]
+	var cosmetic := STOCK.items(1)[STOCK.always.size()]
 	_visit()
-	_press(&"pad_down")
+	for i in STOCK.always.size():
+		_press(&"pad_down")
 	_press(&"button_a")
 	_press_until_choice()
 	_press(&"button_a")
@@ -110,6 +111,7 @@ func test_the_shop_uses_the_day_of_the_game() -> void:
 		_visit()
 		for item in STOCK.items(day):
 			assert_string_contains(_text("List/Labels"), item.name)
+			_press(&"pad_down")
 		_press(&"button_b")
 
 

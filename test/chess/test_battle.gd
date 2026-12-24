@@ -187,17 +187,25 @@ func test_repetition_has_its_text() -> void:
 	_assert_text_and_end(_battle.threefold_repetition)
 
 
-func test_start_asks_before_giving_up() -> void:
+func test_the_menu_asks_before_giving_up() -> void:
 	_start()
-	_press(&"button_start")
+	_choose_give_up()
 	assert_eq(_text(), _battle.give_up.pages[0])
 	_press(&"button_a")
 	_press(&"button_a")
 	assert_false(_box.visible, "NO comes first")
 	_press_on("e2")
 	assert_eq(_view.targets, _squares("e3 e4"), "the game goes on")
-	_press(&"button_start")
+	_choose_give_up()
 	_press(&"button_a")
 	_press(&"pad_down")
 	_press(&"button_a")
 	_assert_text_and_end(_battle.gave_up)
+
+
+func _choose_give_up() -> void:
+	_press(&"button_start")
+	_press(&"button_a")
+	_press(&"pad_down")
+	_press(&"button_a")
+	assert_true(_box.visible)

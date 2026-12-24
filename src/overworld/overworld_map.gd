@@ -81,10 +81,10 @@ func start_intro() -> void:
 
 
 ## Call this when the player is back from the battle that the choice led to.
-func finish_battle(choice: DialogueChoice, player_won: bool) -> void:
+func finish_battle(choice: DialogueChoice, player_won: bool, money_factor := 1) -> void:
 	if choice.played_step:
 		progress.complete(choice.played_step)
-	_react(choice, player_won, choice.won if player_won else choice.not_won)
+	_react(choice, player_won, choice.won if player_won else choice.not_won, money_factor)
 
 
 ## Call this when the player is back from the lesson or puzzle that the choice led to.
@@ -96,12 +96,14 @@ func _dress_player() -> void:
 	_player.dress(inventory.used(Cosmetic.Kind.CLOTHES))
 
 
-func _react(choice: DialogueChoice, is_success: bool, reaction: Dialogue) -> void:
+func _react(
+	choice: DialogueChoice, is_success: bool, reaction: Dialogue, money_factor := 1
+) -> void:
 	if is_success and choice.win_step:
 		progress.complete(choice.win_step)
 	var text := reaction if reaction else Dialogue.new()
 	if is_success and choice.reward:
-		text = text.extended(choice.reward.give(inventory, _random))
+		text = text.extended(choice.reward.give(inventory, _random, money_factor))
 	if text.pages:
 		talk(text)
 

@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://src/ui/item_screen.tscn" id="1"]
+[ext_resource type="Script" path="res://src/ui/battle_bag.gd" id="2"]
+
+[node name="BattleBag" instance=ExtResource("1")]
+script = ExtResource("2")
+use_text = "A: USE"
+money_text = "{money} COINS"
+empty_text = "You have no battle items."
+
+[node name="Title" parent="Header" index="0"]
+text = "BAG"
