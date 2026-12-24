@@ -825,7 +825,7 @@ msgid "White to move. Checkmate in 1 move!"
 msgstr "Juegan blancas. ¡Mate en 1 jugada!"
 
 msgid "BISHOPS BAY\nWhere the sea meets the board."
-msgstr "BISHOPS BAY\nDonde el mar toca tablero."
+msgstr "BISHOPS BAY\nEl mar besa el tablero."
 
 msgid "BAY ARENA\nLeader: MARISOL"
 msgstr "ARENA DE LA BAHÍA\nLíder: MARISOL"
@@ -840,7 +840,7 @@ msgid "You show the BISHOP BADGE. The gate opens!"
 msgstr "Enseñas la INSIGNIA DE ALFIL. ¡La puerta se abre!"
 
 msgid "Win against the leader to earn the BISHOP BADGE. Even the sea has a weak spot!"
-msgstr "Gana al líder para conseguir la INSIGNIA DE ALFIL. ¡Hasta el mar tiene un punto débil!"
+msgstr "Gana a MARISOL para conseguir la INSIGNIA DE ALFIL. ¡Hasta el mar tiene un punto débil!"
 
 msgid "A chess board with a puzzle on it. Do you want to try?"
 msgstr "Un tablero de ajedrez con un problema. ¿Quieres intentarlo?"
@@ -876,7 +876,7 @@ msgid "KNIGHTHOLM ARENA\nLeader: SOLVEIG"
 msgstr "ARENA DE KNIGHTHOLM\nLíder: SOLVEIG"
 
 msgid "Win against the leader to earn the KNIGHT BADGE. Even knights can be caught!"
-msgstr "Gana al líder para conseguir la INSIGNIA DE CABALLO. ¡Hasta los caballos se pueden atrapar!"
+msgstr "Gana a SOLVEIG para conseguir la INSIGNIA DE CABALLO. ¡Hasta los caballos se pueden atrapar!"
 
 msgid "Your bed. You are not tired yet."
 msgstr "Tu cama. Aún no tienes sueño."
@@ -900,7 +900,7 @@ msgid "You show the ROOK BADGE. The gate opens!"
 msgstr "Enseñas la INSIGNIA DE TORRE. ¡La puerta se abre!"
 
 msgid "Win against the leader to earn the ROOK BADGE. Every tower has a weak spot!"
-msgstr "Gana al líder para conseguir la INSIGNIA DE TORRE. ¡Toda torre tiene un punto débil!"
+msgstr "Gana a TORVA para conseguir la INSIGNIA DE TORRE. ¡Toda torre tiene un punto débil!"
 
 msgid "ROUTE 1\nTrainers play whoever crosses their view!"
 msgstr "RUTA 1\n¡Si te ven, te toca jugar!"
@@ -942,7 +942,7 @@ msgid "I lost to Marisol again. If only I had offered a pawn on the second move!
 msgstr "He vuelto a perder contra Marisol. ¡Ojalá hubiera ofrecido un peón en la segunda jugada!"
 
 msgid "Fresh from the ship! Do you want to see my goods?"
-msgstr "¡Recién llegado del barco! ¿Quieres ver mi mercancía?"
+msgstr "¡Directo del barco! ¿Quieres ver mi mercancía?"
 
 msgid "BIRK: ... That means: let's play!"
 msgstr "BIRK: ... Eso significa: ¡juguemos!"
@@ -1179,7 +1179,7 @@ msgid "Show my letter at the gate in the east of the town."
 msgstr "Enseña mi carta en la puerta del este del pueblo."
 
 msgid "Beat the trainers and arenas in every city, and one day you can become champion."
-msgstr "Gana a los entrenadores y las arenas de cada ciudad, y algún día serás leyenda del ajedrez."
+msgstr "Gana en las rutas y en las arenas de cada ciudad, y algún día serás leyenda del ajedrez."
 
 msgid "SELMA: You made it this far? Then I have to be careful!"
 msgstr "SELMA: ¿Has llegado hasta aquí? ¡Entonces debo tener cuidado!"
@@ -1302,7 +1302,7 @@ msgid "I teach openings for the queen's pawn, and a wild one for Black."
 msgstr "Enseño aperturas con el peón de dama, y una salvaje para las negras."
 
 msgid "Hold B to run. That way you are never late for school!"
-msgstr "Mantén B para correr. ¡Así nunca llegarás tarde a la escuela!"
+msgstr "Mantén pulsado B para correr. ¡Así nunca llegarás tarde a la escuela!"
 
 msgid "VERA: I lost? Nobody here has ever beaten me!"
 msgstr "VERA: ¿He perdido? ¡Aquí nadie me había ganado nunca!"
@@ -1470,7 +1470,7 @@ msgid "COPPER"
 msgstr "COBRE"
 
 msgid "What does iron turn into when it gets old and wet?"
-msgstr "¿Qué le sale al hierro cuando está viejo y mojado?"
+msgstr "¿Qué le sale al hierro viejo y mojado?"
 
 msgid "RUST"
 msgstr "ÓXIDO"
@@ -1590,7 +1590,7 @@ msgid "It is a game called chess. Two armies, black and white, take turns to mov
 msgstr "Es un juego que se llama ajedrez. Dos ejércitos, blanco y negro, mueven por turnos."
 
 msgid "You attack the king of the other side. When he cannot escape, it is checkmate and you win!"
-msgstr "Atacas al rey del otro bando. Si no puede escapar, es jaque mate ¡y ganas!"
+msgstr "Atacas al rey del otro bando. Si no puede escapar, es jaque mate, ¡y ganas!"
 
 msgid "I practised all night. I am almost a master already! Shall we play?"
 msgstr "He practicado toda la noche. ¡Ya casi soy leyenda! ¿Jugamos?"
@@ -1644,10 +1644,10 @@ msgid "It works once, if neither has moved yet and the way is free."
 msgstr "Se puede una vez, si ninguno se ha movido y el camino está libre."
 
 msgid "Press A to pick a piece, and A again to put it down. Marks show where it can go."
-msgstr "Pulsa A para coger una pieza y otra vez A para soltarla. Las marcas muestran adónde puede ir."
+msgstr "Pulsa A para elegir una pieza y otra vez A para soltarla. Las marcas muestran adónde puede ir."
 
 msgid "That is all! Ready?"
 msgstr "¡Eso es todo! ¿Empezamos?"
 
 msgid "HOW DO PIECES MOVE?"
-msgstr "¿CÓMO MUEVEN LAS PIEZAS?"
+msgstr "¿CÓMO SE MUEVEN LAS PIEZAS?"

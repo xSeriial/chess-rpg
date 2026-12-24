@@ -1179,7 +1179,7 @@ msgid "Show my letter at the gate in the east of the town."
 msgstr "Zeig meinen Brief am Tor im Osten der Stadt."
 
 msgid "Beat the trainers and arenas in every city, and one day you can become champion."
-msgstr "Besiege die Trainer und Arenen in jeder Stadt, und eines Tages holst du den Meistertitel."
+msgstr "Gewinne auf den Routen und in den Arenen jeder Stadt, und eines Tages holst du den Meistertitel."
 
 msgid "SELMA: You made it this far? Then I have to be careful!"
 msgstr "SELMA: Du hast es bis hierher geschafft? Dann muss ich vorsichtig sein!"
