@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="SchoolClass" format=3]
+
+[ext_resource type="Script" path="res://src/school/school_class.gd" id="class"]
+[ext_resource type="Script" path="res://src/school/quiz_question.gd" id="question"]
+
+[sub_resource type="Resource" id="Q1"]
+script = ExtResource("question")
+text = "How many legs does a spider have?"
+right_answer = "8"
+wrong_answers = Array[String](["6", "10"])
+
+[sub_resource type="Resource" id="Q2"]
+script = ExtResource("question")
+text = "What do bees make?"
+right_answer = "HONEY"
+wrong_answers = Array[String](["MILK", "WOOL"])
+
+[sub_resource type="Resource" id="Q3"]
+script = ExtResource("question")
+text = "Which animal is a mammal?"
+right_answer = "WHALE"
+wrong_answers = Array[String](["SHARK", "FROG"])
+
+[sub_resource type="Resource" id="Q4"]
+script = ExtResource("question")
+text = "What do plants need to grow?"
+right_answer = "LIGHT AND WATER"
+wrong_answers = Array[String](["SALT AND SAND", "ONLY WIND"])
+
+[sub_resource type="Resource" id="Q5"]
+script = ExtResource("question")
+text = "What does the heart do?"
+right_answer = "IT PUMPS BLOOD"
+wrong_answers = Array[String](["IT DIGESTS FOOD", "IT HELPS US HEAR"])
+
+[sub_resource type="Resource" id="Q6"]
+script = ExtResource("question")
+text = "What does a caterpillar turn into?"
+right_answer = "A BUTTERFLY"
+wrong_answers = Array[String](["A BEETLE", "A SNAIL"])
+
+[resource]
+script = ExtResource("class")
+subject = "BIOLOGY"
+questions = Array[ExtResource("question")]([SubResource("Q1"), SubResource("Q2"), SubResource("Q3"), SubResource("Q4"), SubResource("Q5"), SubResource("Q6")])

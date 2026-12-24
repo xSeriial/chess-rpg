@@ -20,6 +20,9 @@ var progress := StoryProgress.new()
 
 ## Set when a battle follows the dialogue.
 var _battle_choice: DialogueChoice
+## Set while a teacher asks questions.
+var _quiz: Quiz
+var _random := RandomNumberGenerator.new()
 
 @onready var _player: Player = $Player
 @onready var _dialogue_box: DialogueBox = $DialogueBox
@@ -58,12 +61,13 @@ func finish_battle(choice: DialogueChoice, player_won: bool) -> void:
 
 
 ## Blocked are cells without any tile, with a solid tile on any layer, or with a building, NPC or
-## sign. Doors are free, also on a solid tile or a building.
+## sign. Open doors are free, also on a solid tile or a building.
 func is_blocked(cell: Vector2i) -> bool:
 	if _find_interactable(cell):
 		return true
-	if _find_door(cell):
-		return false
+	var door := _find_door(cell)
+	if door:
+		return door.is_locked(progress)
 	var has_tile := false
 	for child in get_children():
 		var building := child as Building
@@ -105,6 +109,10 @@ func _on_player_interacted(cell: Vector2i, facing: Vector2i) -> void:
 	var interactable := _find_interactable(cell)
 	if interactable:
 		_talk(interactable.interact(facing, progress))
+		return
+	var door := _find_door(cell)
+	if door and door.is_locked(progress) and door.locked_dialogue:
+		_talk(door.locked_dialogue)
 
 
 func _talk(dialogue: Dialogue) -> void:
@@ -113,7 +121,15 @@ func _talk(dialogue: Dialogue) -> void:
 
 
 func _on_choice_chosen(choice: DialogueChoice) -> void:
-	if choice.opponent:
+	if _quiz:
+		_dialogue_box.open(_quiz.answer(choice))
+		if _quiz.is_passed():
+			_quiz = null
+			progress.complete(Quiz.PASSED_STEP)
+	elif choice.classes:
+		_quiz = Quiz.new(choice.classes[_random.randi() % choice.classes.size()], _random)
+		_dialogue_box.open(_quiz.start())
+	elif choice.opponent:
 		_battle_choice = choice
 
 

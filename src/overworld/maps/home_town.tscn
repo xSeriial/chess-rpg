@@ -90,10 +90,13 @@ script = ExtResource("door")
 target_map = "res://src/overworld/maps/player_room.tscn"
 target_door = &"Exit"
 
-[node name="SchoolDoor" type="Node2D" parent="."]
+[node name="SchoolDoor" type="Marker2D" parent="."]
 position = Vector2(304, 144)
-script = ExtResource("locked")
-dialogue = SubResource("SchoolLockedText")
+script = ExtResource("door")
+target_map = "res://src/overworld/maps/classroom.tscn"
+target_door = &"Exit"
+open_step = &"beat_pip"
+locked_dialogue = SubResource("SchoolLockedText")
 
 [node name="FriendHouseDoor" type="Node2D" parent="."]
 position = Vector2(432, 208)

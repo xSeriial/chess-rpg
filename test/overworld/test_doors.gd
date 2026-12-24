@@ -88,6 +88,7 @@ func test_every_door_leads_to_a_door_with_a_free_cell_in_front() -> void:
 			if target:
 				var front := target.cell() + target.exit_direction()
 				assert_false(target_map.is_blocked(front), label)
+				target_map.progress.complete(target.open_step)
 				assert_false(target_map.is_blocked(target.cell()), label)
 	assert_gt(count, 0)
 

@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="SchoolClass" format=3]
+
+[ext_resource type="Script" path="res://src/school/school_class.gd" id="class"]
+[ext_resource type="Script" path="res://src/school/quiz_question.gd" id="question"]
+
+[sub_resource type="Resource" id="Q1"]
+script = ExtResource("question")
+text = "What is 7 times 8?"
+right_answer = "56"
+wrong_answers = Array[String](["54", "63"])
+
+[sub_resource type="Resource" id="Q2"]
+script = ExtResource("question")
+text = "How many squares are on a chess board?"
+right_answer = "64"
+wrong_answers = Array[String](["32", "81"])
+
+[sub_resource type="Resource" id="Q3"]
+script = ExtResource("question")
+text = "What is half of 90?"
+right_answer = "45"
+wrong_answers = Array[String](["40", "50"])
+
+[sub_resource type="Resource" id="Q4"]
+script = ExtResource("question")
+text = "How many sides does a hexagon have?"
+right_answer = "6"
+wrong_answers = Array[String](["5", "8"])
+
+[sub_resource type="Resource" id="Q5"]
+script = ExtResource("question")
+text = "What is 12 plus 19?"
+right_answer = "31"
+wrong_answers = Array[String](["29", "33"])
+
+[sub_resource type="Resource" id="Q6"]
+script = ExtResource("question")
+text = "What is 9 times 9?"
+right_answer = "81"
+wrong_answers = Array[String](["72", "99"])
+
+[resource]
+script = ExtResource("class")
+subject = "MATHS"
+questions = Array[ExtResource("question")]([SubResource("Q1"), SubResource("Q2"), SubResource("Q3"), SubResource("Q4"), SubResource("Q5"), SubResource("Q6")])

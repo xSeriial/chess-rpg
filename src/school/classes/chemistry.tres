@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="SchoolClass" format=3]
+
+[ext_resource type="Script" path="res://src/school/school_class.gd" id="class"]
+[ext_resource type="Script" path="res://src/school/quiz_question.gd" id="question"]
+
+[sub_resource type="Resource" id="Q1"]
+script = ExtResource("question")
+text = "What is water made of?"
+right_answer = "HYDROGEN AND OXYGEN"
+wrong_answers = Array[String](["CARBON AND IRON", "GOLD AND SILVER"])
+
+[sub_resource type="Resource" id="Q2"]
+script = ExtResource("question")
+text = "Which gas do we need to breathe?"
+right_answer = "OXYGEN"
+wrong_answers = Array[String](["HELIUM", "NEON"])
+
+[sub_resource type="Resource" id="Q3"]
+script = ExtResource("question")
+text = "What is frozen water called?"
+right_answer = "ICE"
+wrong_answers = Array[String](["STEAM", "SALT"])
+
+[sub_resource type="Resource" id="Q4"]
+script = ExtResource("question")
+text = "Which metal is liquid at room temperature?"
+right_answer = "MERCURY"
+wrong_answers = Array[String](["IRON", "COPPER"])
+
+[sub_resource type="Resource" id="Q5"]
+script = ExtResource("question")
+text = "What does iron turn into when it gets old and wet?"
+right_answer = "RUST"
+wrong_answers = Array[String](["GLASS", "GOLD"])
+
+[sub_resource type="Resource" id="Q6"]
+script = ExtResource("question")
+text = "Which of these tastes sour?"
+right_answer = "LEMON JUICE"
+wrong_answers = Array[String](["SUGAR", "MILK"])
+
+[resource]
+script = ExtResource("class")
+subject = "CHEMISTRY"
+questions = Array[ExtResource("question")]([SubResource("Q1"), SubResource("Q2"), SubResource("Q3"), SubResource("Q4"), SubResource("Q5"), SubResource("Q6")])

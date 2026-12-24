@@ -12,6 +12,8 @@ Use PNG with a transparent background, few colours and no smoothing.
 | `characters/player.png` | 80x128 | 16x32 frames. Columns: stand, step left, step right, 2 idle frames. Rows: down, up, left, right |
 | `characters/npc.png` | 80x128 | Same as the player |
 | `characters/friend.png` | 80x128 | Pip, the best friend. Same as the player |
+| `characters/teacher.png` | 80x128 | The teacher in school. Same as the player |
+| `characters/student.png` | 80x128 | Students in school. Same as the player |
 | `objects/sign.png` | 16x16 | A sign the player can read |
 | `buildings/player_house.png` | any, now 80x64 | The player's house. See [Buildings](#buildings) |
 | `buildings/friend_house.png` | any, now 80x64 | The best friend's house |
@@ -61,7 +63,7 @@ Every building is one image of its own, so each house can look different. The do
 
 **Change a building:** overwrite its file. Transparent parts show the ground below.
 
-**Use another size:** the image may have any size, best in whole 16x16 tiles. The bottom left corner stays in place, and the building blocks all cells the image covers. If the door is in another place now, move its node on the map: a `Door`, or a `Sign` without an image when the door is locked. Make sure the building does not cover a path or a person.
+**Use another size:** the image may have any size, best in whole 16x16 tiles. The bottom left corner stays in place, and the building blocks all cells the image covers. If the door is in another place now, move its node on the map: a `Door`, or a `Sign` without an image when the door never opens. Make sure the building does not cover a path or a person.
 
 **Add a building:**
 1. Add `buildings/<name>.png`, a row in the table above and a placeholder in the generator.
@@ -77,6 +79,7 @@ Every building is one image of its own, so each house can look different. The do
 1. Paint the door tile, or use the door of a building. Add a `Marker2D` with the script `src/overworld/door.gd` directly under the map, on that cell.
 2. Do the same on the other map.
 3. Set the target map and the name of the target door on both, and the direction the player comes out in.
+4. A door that opens later in the story gets the step that opens it, and a dialogue for the time before.
 
 ## Font
 The font is Press Start 2P, always used at 8 pixels or a multiple. Its licence is in `fonts/OFL.txt`.

@@ -46,6 +46,25 @@ func test_the_edge_of_the_map_blocks() -> void:
 	assert_true(_map.is_blocked(Vector2i(4, 0)))
 
 
+func test_a_locked_door_blocks_until_its_step_is_complete() -> void:
+	var door := Door.new()
+	door.position = Vector2(48, 0)
+	door.open_step = &"key"
+	door.locked_dialogue = Dialogue.new()
+	door.locked_dialogue.pages = ["Locked."]
+	_map.add_child(door)
+	var player: Player = _map.get_node("Player")
+	var box: DialogueBox = _map.get_node("DialogueBox")
+	assert_true(_map.is_blocked(door.cell()))
+	player.interacted.emit(door.cell(), Vector2i.RIGHT)
+	assert_true(box.visible)
+	box.hide()
+	_map.progress.complete(&"key")
+	assert_false(_map.is_blocked(door.cell()))
+	player.interacted.emit(door.cell(), Vector2i.RIGHT)
+	assert_false(box.visible)
+
+
 func test_player_starts_at_the_placed_position_and_stops_at_solid_tiles() -> void:
 	var player: Player = _map.get_node("Player")
 	assert_eq(player.position, Vector2(16, 0))
