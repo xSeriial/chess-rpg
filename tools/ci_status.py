@@ -8,6 +8,7 @@ Prints 'passed <commit>' (exit code 0), 'failed: <checks>' (1) or 'running' (2).
 """
 
 import json
+import re
 import subprocess
 import sys
 import time
@@ -61,6 +62,11 @@ def main(argv):
     while True:
         try:
             state, message = read_state(argv[1])
+        except subprocess.CalledProcessError as error:
+            if re.search(r"HTTP 404", error.stderr or ""):
+                print(f"ci_status: there is no pull request #{argv[1]}", file=sys.stderr)
+                return 64
+            state, message = "running", f"running (could not read GitHub: {error})"
         except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
             # GitHub may answer again later. Never report this as passed.
             state, message = "running", f"running (could not read GitHub: {error})"

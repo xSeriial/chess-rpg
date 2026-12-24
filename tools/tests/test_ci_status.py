@@ -1,12 +1,17 @@
 """Tests for the CI state that decides whether loop-tasks may merge."""
 
+import contextlib
+import io
 import os
+import subprocess
 import sys
 import unittest
+from unittest import mock
 
 ROOT = os.path.realpath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 
+import ci_status  # noqa: E402
 from ci_status import REQUIRED, ci_state  # noqa: E402
 
 
@@ -61,6 +66,28 @@ class CiStatusTest(unittest.TestCase):
             workflow = file.read()
         for name in REQUIRED:
             self.assertIn(f"\n  {name}:\n", workflow)
+
+    def call(self, checks=None, error=None):
+        """Runs the tool against a fake GitHub. Returns the exit code and the output."""
+        answers = [{"head": {"sha": "abc"}}, {"check_runs": checks}]
+        output = io.StringIO()
+        with mock.patch.object(ci_status, "api", side_effect=error or answers), \
+                contextlib.redirect_stdout(output), contextlib.redirect_stderr(io.StringIO()):
+            return ci_status.main(["ci_status.py", "3"]), output.getvalue().strip()
+
+    def test_prints_the_state_and_the_tested_commit(self):
+        self.assertEqual(self.call(runs()), (0, "passed abc"))
+        self.assertEqual(self.call(runs(test="failure")), (1, "failed: test"))
+        self.assertEqual(self.call([]), (2, "running"))
+
+    def test_errors_never_count_as_passed(self):
+        failed = subprocess.CalledProcessError(1, "gh", stderr="gh: Bad Gateway (HTTP 502)")
+        for error in (failed, subprocess.TimeoutExpired("gh", 30), OSError(), ValueError()):
+            self.assertEqual(self.call(error=error)[0], 2, error)
+
+    def test_a_missing_pull_request_ends_at_once(self):
+        missing = subprocess.CalledProcessError(1, "gh", stderr="gh: Not Found (HTTP 404)")
+        self.assertEqual(self.call(error=missing), (64, ""))
 
 
 if __name__ == "__main__":
