@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Cosmetic" format=3]
+
+[ext_resource type="Script" path="res://src/items/cosmetic.gd" id="cosmetic"]
+[ext_resource type="Texture2D" path="res://assets/clothes/scarf.png" id="picture"]
+
+[resource]
+script = ExtResource("cosmetic")
+kind = 2
+rarity = 0
+picture = ExtResource("picture")
+name = "SCARF"
+description = "Warm and soft."
