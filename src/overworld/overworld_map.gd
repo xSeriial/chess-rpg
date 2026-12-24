@@ -40,6 +40,8 @@ func _ready() -> void:
 	_player.interacted.connect(_on_player_interacted)
 	_player.stepped.connect(_on_player_stepped)
 	_player.menu_requested.connect(menu_requested.emit)
+	progress.changed.connect(_show_people)
+	_show_people()
 	_dialogue_box.chosen.connect(_on_choice_chosen)
 	_dialogue_box.finished.connect(_on_dialogue_finished)
 	_player.enter(Vector2i(_player.position) / GridWalker.TILE_SIZE, is_blocked)
@@ -69,6 +71,8 @@ func finish_battle(choice: DialogueChoice, player_won: bool) -> void:
 
 
 func wake_up() -> void:
+	if morning == null:
+		return
 	var dialogue := Dialogue.new()
 	for page in morning.pages:
 		dialogue.pages.append(page.format({"day": progress.day}))
@@ -101,9 +105,17 @@ func is_blocked(cell: Vector2i) -> bool:
 func _find_interactable(cell: Vector2i) -> Interactable:
 	for child in get_children():
 		var interactable := child as Interactable
-		if interactable and interactable.cell() == cell:
+		if interactable and interactable.visible and interactable.cell() == cell:
 			return interactable
 	return null
+
+
+## Hides everyone who appears later in the story.
+func _show_people() -> void:
+	for child in get_children():
+		var npc := child as Npc
+		if npc:
+			npc.visible = npc.is_present(progress)
 
 
 func _find_door(cell: Vector2i) -> Door:

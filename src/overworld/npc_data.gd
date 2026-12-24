@@ -8,3 +8,6 @@ extends Resource
 ## Replaces the dialogue as soon as the step of the story is complete.
 @export var later_dialogue: Dialogue
 @export var later_step: StringName
+## Replaces both as soon as this step is complete.
+@export var last_dialogue: Dialogue
+@export var last_step: StringName
