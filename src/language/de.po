@@ -1927,3 +1927,18 @@ msgstr "L"
 
 msgid "R"
 msgstr "R"
+
+msgid "TOUCH BUTTONS"
+msgstr "TOUCH-TASTEN"
+
+msgid "Move the touch buttons\nor change their size."
+msgstr "Touch-Tasten schieben\noder Größe ändern."
+
+msgid "DRAG: MOVE\nTAP: SIZE"
+msgstr "ZIEHEN: ORT\nTIPPEN: GRÖSSE"
+
+msgid "RESET"
+msgstr "ZURÜCKSETZEN"
+
+msgid "DONE"
+msgstr "FERTIG"

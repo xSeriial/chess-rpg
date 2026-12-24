@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/ui/touch_editor.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/text_box.png" id="2"]
+
+[node name="TouchEditor" type="Node2D"]
+visible = false
+script = ExtResource("1")
+
+[node name="Background" type="NinePatchRect" parent="."]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 240.0
+offset_bottom = 160.0
+texture = ExtResource("2")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+
+[node name="Text" type="Label" parent="Background"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 28.0
+offset_right = 232.0
+offset_bottom = 52.0
+theme_override_colors/font_color = Color(0.1254902, 0.1254902, 0.21960784, 1)
+theme_override_constants/line_spacing = 8
+text = "DRAG: MOVE\nTAP: SIZE"
+horizontal_alignment = 1
+
+[node name="Reset" type="NinePatchRect" parent="."]
+offset_left = 56.0
+offset_top = 64.0
+offset_right = 184.0
+offset_bottom = 96.0
+texture = ExtResource("2")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+
+[node name="Text" type="Label" parent="Reset"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 12.0
+offset_right = 120.0
+offset_bottom = 20.0
+theme_override_colors/font_color = Color(0.1254902, 0.1254902, 0.21960784, 1)
+theme_override_constants/line_spacing = 8
+text = "RESET"
+horizontal_alignment = 1
+
+[node name="Done" type="NinePatchRect" parent="."]
+offset_left = 56.0
+offset_top = 104.0
+offset_right = 184.0
+offset_bottom = 136.0
+texture = ExtResource("2")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+
+[node name="Text" type="Label" parent="Done"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 12.0
+offset_right = 120.0
+offset_bottom = 20.0
+theme_override_colors/font_color = Color(0.1254902, 0.1254902, 0.21960784, 1)
+theme_override_constants/line_spacing = 8
+text = "DONE"
+horizontal_alignment = 1
+

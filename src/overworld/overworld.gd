@@ -3,6 +3,9 @@ extends Node
 ## Shows one map at a time and changes it when the player walks through a door.
 ## The map stands still while a menu is open or a chess battle or lesson covers it.
 
+## The player wants to change the touch buttons.
+signal touch_editor_requested
+
 const BATTLE: PackedScene = preload("res://src/chess/battle.tscn")
 const LESSON: PackedScene = preload("res://src/chess/lesson.tscn")
 const PUZZLE: PackedScene = preload("res://src/chess/puzzle.tscn")
@@ -43,6 +46,7 @@ func _ready() -> void:
 	_start_menu.buttons_chosen.connect(_on_buttons_chosen)
 	_bag.closed.connect(_start_menu.open)
 	_button_screen.closed.connect(_start_menu.open)
+	_button_screen.touch_chosen.connect(touch_editor_requested.emit)
 	_shop.closed.connect(_continue_map)
 	_world_map.closed.connect(_continue_map)
 	if save:

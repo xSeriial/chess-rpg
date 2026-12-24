@@ -3,9 +3,12 @@ extends CanvasLayer
 ## Full screen where the player picks a key or a gamepad button for every button of the game.
 
 signal closed
+## The player wants to change the touch buttons.
+signal touch_chosen
 
 const VISIBLE_ROWS := 4
 const RESET := "RESET ALL"
+const TOUCH := "TOUCH BUTTONS"
 const LABEL_COLUMNS := 8
 const KEY_COLUMNS := 12
 
@@ -13,6 +16,10 @@ const KEY_COLUMNS := 12
 @export var press_text := ""
 @export var change_text := ""
 @export var reset_text := ""
+@export var touch_text := ""
+
+## The last entry is only there with a touch screen.
+var has_touch := DisplayServer.is_touchscreen_available()
 
 var _settings: ButtonSettings
 ## The button that waits for a key. Empty most of the time.
@@ -66,6 +73,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _confirm() -> void:
+	if _is_touch(_list.selected):
+		touch_chosen.emit()
+		return
 	if _is_reset(_list.selected):
 		_settings.reset()
 		_list.relabel(_labels())
@@ -77,11 +87,18 @@ func _confirm() -> void:
 
 
 func _describe(index: int) -> void:
-	_description.text = tr(reset_text if _is_reset(index) else change_text)
+	if _is_touch(index):
+		_description.text = tr(touch_text)
+	else:
+		_description.text = tr(reset_text if _is_reset(index) else change_text)
 
 
 func _is_reset(index: int) -> bool:
 	return index == ButtonSettings.LABELS.size()
+
+
+func _is_touch(index: int) -> bool:
+	return index > ButtonSettings.LABELS.size()
 
 
 func _labels() -> Array[String]:
@@ -91,4 +108,6 @@ func _labels() -> Array[String]:
 		var key := _settings.key_name(button).left(KEY_COLUMNS - 1).rpad(KEY_COLUMNS)
 		labels.append(label + key + "PAD %d" % _settings.gamepad_number(button))
 	labels.append(RESET)
+	if has_touch:
+		labels.append(TOUCH)
 	return labels
