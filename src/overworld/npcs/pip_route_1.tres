@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="TrainerData" format=3]
+
+[ext_resource type="Script" path="res://src/overworld/trainer_data.gd" id="trainer"]
+[ext_resource type="Texture2D" path="res://assets/characters/friend.png" id="image"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue.gd" id="dialogue"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue_choice.gd" id="choice"]
+[ext_resource type="Resource" path="res://src/items/rewards/route_1.tres" id="reward"]
+[ext_resource type="Resource" path="res://src/chess/opponents/pip_route_1.tres" id="opponent"]
+
+[sub_resource type="Resource" id="Hello"]
+script = ExtResource("dialogue")
+pages = Array[String](["PIP: There you are! I have practised every day since you left.", "No more free queens! Let's play!"])
+
+[sub_resource type="Resource" id="Won"]
+script = ExtResource("dialogue")
+pages = Array[String](["PIP: Again?! But I was so much better this time!", "I will go ahead and learn from the players in Rookford. See you!"])
+
+[sub_resource type="Resource" id="NotWon"]
+script = ExtResource("dialogue")
+pages = Array[String](["PIP: Ha! Practice pays off! Come back when you want another try."])
+
+[sub_resource type="Resource" id="Challenge"]
+script = ExtResource("choice")
+opponent = ExtResource("opponent")
+won = SubResource("Won")
+not_won = SubResource("NotWon")
+win_step = &"beat_pip_route_1"
+reward = ExtResource("reward")
+
+[resource]
+script = ExtResource("trainer")
+image = ExtResource("image")
+dialogue = SubResource("Hello")
+later_step = &"beat_pip_route_1"
+challenge = SubResource("Challenge")

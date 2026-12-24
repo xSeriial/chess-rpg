@@ -54,6 +54,8 @@ position = Vector2(112, 32)
 position = Vector2(112, 48)
 data = ExtResource("pip")
 start_facing = 1
+leave_step = &"beat_pip"
+leave_door = &"Exit"
 
 [node name="Exit" type="Marker2D" parent="."]
 position = Vector2(64, 112)

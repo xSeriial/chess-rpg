@@ -7,6 +7,7 @@
 [ext_resource type="Resource" path="res://src/story/pip/play_choice.tres" id="play"]
 [ext_resource type="Resource" path="res://src/story/pip/rules_choice.tres" id="rules"]
 [ext_resource type="Resource" path="res://src/story/pip/later_choice.tres" id="later"]
+[ext_resource type="Resource" path="res://src/story/pip/strong_play_choice.tres" id="strong_play"]
 
 [sub_resource type="Resource" id="First"]
 script = ExtResource("dialogue")
@@ -18,9 +19,16 @@ script = ExtResource("dialogue")
 pages = Array[String](["PIP: I still cannot believe that you beat me! Shall we play again?"])
 choices = Array[ExtResource("choice")]([ExtResource("play"), ExtResource("rules"), ExtResource("later")])
 
+[sub_resource type="Resource" id="Last"]
+script = ExtResource("dialogue")
+pages = Array[String](["PIP: Come in, it is warm here! Shall we play a real game?"])
+choices = Array[ExtResource("choice")]([ExtResource("strong_play"), ExtResource("rules"), ExtResource("later")])
+
 [resource]
 script = ExtResource("npc")
 image = ExtResource("image")
 dialogue = SubResource("First")
 later_dialogue = SubResource("Later")
 later_step = &"beat_pip"
+last_dialogue = SubResource("Last")
+last_step = &"beat_pip_route_3"

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DialogueChoice" format=3]
+
+[ext_resource type="Script" path="res://src/dialogue/dialogue_choice.gd" id="choice"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue.gd" id="dialogue"]
+[ext_resource type="Resource" path="res://src/chess/opponents/pip_route_3.tres" id="opponent"]
+
+[sub_resource type="Resource" id="Won"]
+script = ExtResource("dialogue")
+pages = Array[String](["PIP: Well played! I learn something new every time."])
+
+[sub_resource type="Resource" id="NotWon"]
+script = ExtResource("dialogue")
+pages = Array[String](["PIP: You see? Nobody calls me a beginner any more!"])
+
+[resource]
+script = ExtResource("choice")
+label = "LET'S PLAY!"
+opponent = ExtResource("opponent")
+won = SubResource("Won")
+not_won = SubResource("NotWon")

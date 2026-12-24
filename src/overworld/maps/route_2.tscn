@@ -11,6 +11,7 @@
 [ext_resource type="Resource" path="res://src/overworld/npcs/fenna.tres" id="fenna"]
 [ext_resource type="Resource" path="res://src/overworld/npcs/ole.tres" id="ole"]
 [ext_resource type="Resource" path="res://src/overworld/npcs/kaja.tres" id="kaja"]
+[ext_resource type="Resource" path="res://src/overworld/npcs/pip_route_2.tres" id="pip"]
 
 [sub_resource type="Resource" id="RouteText"]
 script = ExtResource("dialogue")
@@ -65,5 +66,13 @@ start_facing = 0
 [node name="RouteSign" parent="." instance=ExtResource("sign")]
 position = Vector2(160, 112)
 dialogue = SubResource("RouteText")
+
+[node name="PipRoute2" parent="." instance=ExtResource("trainer")]
+position = Vector2(640, 320)
+data = ExtResource("pip")
+start_facing = 1
+sight = 3
+leave_step = &"beat_pip_route_2"
+leave_door = &"BayDoor"
 
 [node name="DialogueBox" parent="." instance=ExtResource("box")]

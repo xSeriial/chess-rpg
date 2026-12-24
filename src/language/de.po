@@ -1726,3 +1726,63 @@ msgstr "Er weicht dir nicht mehr von der Seite. Du hast einen neuen Freund!"
 
 msgid "WOOF! The dog wags its tail."
 msgstr "WUFF! Der Hund wedelt mit dem Schwanz."
+
+msgid "I am going home to practise. Visit me any time!"
+msgstr "Ich gehe nach Hause und übe. Besuch mich jederzeit!"
+
+msgid "This is not in my chess book!"
+msgstr "Das steht nicht in meinem Schachbuch!"
+
+msgid "PIP: There you are! I have practised every day since you left."
+msgstr "PIP: Da bist du ja! Ich habe jeden Tag geübt, seit du weg bist."
+
+msgid "No more free queens! Let's play!"
+msgstr "Bei mir gibt es keine Damen mehr geschenkt! Lass uns spielen!"
+
+msgid "PIP: Again?! But I was so much better this time!"
+msgstr "PIP: Schon wieder?! Dabei war ich diesmal so viel besser!"
+
+msgid "I will go ahead and learn from the players in Rookford. See you!"
+msgstr "Ich gehe schon vor und lerne von den Leuten in Rookford. Bis bald!"
+
+msgid "PIP: Ha! Practice pays off! Come back when you want another try."
+msgstr "PIP: Ha! Übung macht den Meister! Komm wieder, wenn du es noch mal versuchen willst."
+
+msgid "PIP: Surprise! I took the short way around the lake."
+msgstr "PIP: Überraschung! Ich habe den kurzen Weg um den See genommen."
+
+msgid "I have read a whole chess book. Let me show you!"
+msgstr "Ich habe ein ganzes Schachbuch gelesen. Ich zeig's dir!"
+
+msgid "PIP: That was not in the book..."
+msgstr "PIP: Das stand nicht in dem Buch..."
+
+msgid "The players in the bay must know more. See you there, or later!"
+msgstr "Die Leute in der Bucht wissen sicher mehr. Wir sehen uns dort, oder später!"
+
+msgid "PIP: The book was right! Read one too, and try again."
+msgstr "PIP: Das Buch hatte recht! Lies auch eins und versuch es noch mal."
+
+msgid "PIP: Brr! I have waited here for hours, just to play you."
+msgstr "PIP: Brr! Ich warte hier seit Stunden, nur um gegen dich zu spielen."
+
+msgid "I am not the friend who gave you a queen any more!"
+msgstr "Die Zeiten, in denen ich dir eine Dame geschenkt habe, sind vorbei!"
+
+msgid "PIP: What a game! You are still one step ahead of me."
+msgstr "PIP: Was für eine Partie! Du bist mir immer noch einen Schritt voraus."
+
+msgid "I am going home to warm up. Visit me when you want a real game!"
+msgstr "Ich gehe nach Hause und wärme mich auf. Besuch mich, wenn du eine echte Partie willst!"
+
+msgid "PIP: I won! I really won! Do not worry, you get another try."
+msgstr "PIP: Gewonnen! Ich habe wirklich gewonnen! Keine Sorge, du darfst es noch mal versuchen."
+
+msgid "PIP: Come in, it is warm here! Shall we play a real game?"
+msgstr "PIP: Komm rein, hier ist es warm! Spielen wir eine echte Partie?"
+
+msgid "PIP: Well played! I learn something new every time."
+msgstr "PIP: Gut gespielt! Ich lerne jedes Mal etwas Neues."
+
+msgid "PIP: You see? Nobody calls me a beginner any more!"
+msgstr "PIP: Siehst du? Von wegen blutiger Anfang! Das ist lange her!"
