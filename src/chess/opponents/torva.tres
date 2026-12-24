@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ChessOpponent" format=3]
+
+[ext_resource type="Script" path="res://src/chess/opponent.gd" id="1"]
+[ext_resource type="Script" path="res://src/chess/opening.gd" id="2"]
+[ext_resource type="Resource" path="res://src/chess/openings/scotch_game.tres" id="scotch_game"]
+[ext_resource type="Resource" path="res://src/chess/openings/scandinavian_defence.tres" id="scandinavian_defence"]
+
+[resource]
+script = ExtResource("1")
+depth = 3
+mistake_chance = 5
+carelessness = 25
+min_thinking_msec = 500
+max_thinking_msec = 3500
+weaknesses = Array[ExtResource("2")]([ExtResource("scotch_game"), ExtResource("scandinavian_defence")])
+weakness_text = "What? Who told you about my weak spot?"

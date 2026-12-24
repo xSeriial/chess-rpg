@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ChessOpening" format=3]
+
+[ext_resource type="Script" path="res://src/chess/opening.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Scandinavian Defence"
+side = 1
+moves = "e2e4 d7d5 e4d5 d8d5 b1c3 d5a5"
