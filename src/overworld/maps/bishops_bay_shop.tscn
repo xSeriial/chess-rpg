@@ -1,0 +1,37 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://src/overworld/overworld_map.gd" id="map"]
+[ext_resource type="TileSet" path="res://src/overworld/tiles.tres" id="tiles"]
+[ext_resource type="PackedScene" path="res://src/overworld/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://src/dialogue/dialogue_box.tscn" id="box"]
+[ext_resource type="Script" path="res://src/overworld/door.gd" id="door"]
+[ext_resource type="PackedScene" path="res://src/overworld/npc.tscn" id="npc"]
+[ext_resource type="Resource" path="res://src/overworld/npcs/bay_shopkeeper.tres" id="bay_shopkeeper"]
+
+[node name="BishopsBayShop" type="Node2D"]
+script = ExtResource("map")
+
+[node name="Ground" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAAAAAAABgAAAAAAAAABAAAABgAAAAAAAAACAAAABgAAAAAAAAADAAAABgAAAAAAAAAEAAAABgAAAAAAAAAFAAAABgAAAAAAAAAGAAAABgAAAAAAAAAHAAAABgAAAAAAAAAAAAEABgAAAAAAAAABAAEABgAAAAAAAAACAAEABgAAAAAAAAADAAEABgAAAAAAAAAEAAEABgAAAAAAAAAFAAEABgAAAAAAAAAGAAEABgAAAAAAAAAHAAEABgAAAAAAAAAAAAIABgAAAAAAAAABAAIABgAAAAAAAAACAAIABgAAAAAAAAADAAIABgAAAAAAAAAEAAIABgAAAAAAAAAFAAIABgAAAAAAAAAGAAIABgAAAAAAAAAHAAIABgAAAAAAAAAAAAMABgAAAAAAAAABAAMABgAAAAAAAAACAAMABgAAAAAAAAADAAMABgAAAAAAAAAEAAMABgAAAAAAAAAFAAMABgAAAAAAAAAGAAMABgAAAAAAAAAHAAMABgAAAAAAAAAAAAQABgAAAAAAAAABAAQABgAAAAAAAAACAAQABgAAAAAAAAADAAQABgAAAAAAAAAEAAQABgAAAAAAAAAFAAQABgAAAAAAAAAGAAQABgAAAAAAAAAHAAQABgAAAAAAAAAAAAUABgAAAAAAAAABAAUABgAAAAAAAAACAAUABgAAAAAAAAADAAUABgAAAAAAAAAEAAUABgAAAAAAAAAFAAUABgAAAAAAAAAGAAUABgAAAAAAAAAHAAUABgAAAAAAAAAFAAYABgAAAAAAAAA=")
+tile_set = ExtResource("tiles")
+
+[node name="Objects" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAAAAAAAAQACAAAAAAABAAAAAQADAAAAAAACAAAAAQACAAAAAAADAAAAAQACAAAAAAAEAAAAAQACAAAAAAAFAAAAAQACAAAAAAAGAAAAAQADAAAAAAAHAAAAAQACAAAAAAAAAAEABgAEAAAAAAAHAAEABgAEAAAAAAAAAAMABgAEAAAAAAABAAMABgAEAAAAAAADAAMAAQAEAAAAAAAEAAMAAQAEAAAAAAAFAAMAAQAEAAAAAAAGAAMAAQAEAAAAAAAHAAMAAQAEAAAAAAAAAAUAAQAHAAAAAAAHAAUAAQAHAAAAAAA=")
+tile_set = ExtResource("tiles")
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector2(80, 80)
+
+[node name="Exit" type="Marker2D" parent="."]
+position = Vector2(80, 96)
+script = ExtResource("door")
+target_map = "res://src/overworld/maps/bishops_bay.tscn"
+target_door = &"ShopDoor"
+exit_facing = 1
+
+[node name="Shopkeeper" parent="." instance=ExtResource("npc")]
+position = Vector2(32, 48)
+data = ExtResource("bay_shopkeeper")
+start_facing = 0
+
+[node name="DialogueBox" parent="." instance=ExtResource("box")]

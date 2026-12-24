@@ -12,7 +12,11 @@ const RELEASED_MAPS: Array[String] = [
 	"pawnfield_shop",
 	"route_1",
 	"rookford",
-	"rookford_arena"
+	"rookford_arena",
+	"route_2",
+	"bishops_bay",
+	"bishops_bay_arena",
+	"bishops_bay_shop"
 ]
 
 

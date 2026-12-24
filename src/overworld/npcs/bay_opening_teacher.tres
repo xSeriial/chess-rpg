@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="NpcData" format=3]
+
+[ext_resource type="Script" path="res://src/overworld/npc_data.gd" id="npc"]
+[ext_resource type="Texture2D" path="res://assets/characters/opening_teacher.png" id="image"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue.gd" id="dialogue"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue_choice.gd" id="choice"]
+[ext_resource type="Resource" path="res://src/chess/lessons/kings_gambit.tres" id="kings_gambit"]
+[ext_resource type="Resource" path="res://src/chess/lessons/slav_defence.tres" id="slav_defence"]
+
+[sub_resource type="Resource" id="kings_gambit_choice"]
+script = ExtResource("choice")
+label = "KING'S GAMBIT"
+lesson = ExtResource("kings_gambit")
+
+[sub_resource type="Resource" id="slav_defence_choice"]
+script = ExtResource("choice")
+label = "SLAV DEFENCE"
+lesson = ExtResource("slav_defence")
+
+[sub_resource type="Resource" id="later"]
+script = ExtResource("choice")
+label = "NOT NOW"
+
+[sub_resource type="Resource" id="Dialogue"]
+script = ExtResource("dialogue")
+pages = Array[String](["Marisol likes quiet games. So make it wild, or build a wall that no bishop can break!", "Which opening do you want to learn?"])
+choices = Array[ExtResource("choice")]([SubResource("kings_gambit_choice"), SubResource("slav_defence_choice"), SubResource("later")])
+
+[resource]
+script = ExtResource("npc")
+image = ExtResource("image")
+dialogue = SubResource("Dialogue")
