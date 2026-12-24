@@ -9,6 +9,9 @@ visible = false
 script = ExtResource("1")
 money_text = "{money} COINS"
 empty_text = "Your bag is still empty."
+used_text = "ON"
+use_text = "A: USE"
+stop_text = "A: STOP"
 
 [node name="Header" type="NinePatchRect" parent="."]
 offset_right = 240.0

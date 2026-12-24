@@ -17,6 +17,7 @@ pages = Array[String](["PIP: Good game! Nobody is a master on the first day.", "
 script = ExtResource("reward")
 min_money = 10
 max_money = 30
+cosmetic_chance = 5
 
 [resource]
 script = ExtResource("choice")

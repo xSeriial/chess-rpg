@@ -39,6 +39,12 @@ func idle() -> void:
 	_idle_ticks += 1
 
 
+## Shows the same frame as another sprite. This sheet may have fewer idle frames.
+func copy_frame(other: CharacterSprite) -> void:
+	var column := other.frame_coords.x
+	frame_coords = Vector2i(column if column < hframes else 0, other.frame_coords.y)
+
+
 ## The column after some ticks: the standing frame, then every idle frame, then again.
 static func idle_column(ticks: int, columns: int) -> int:
 	var idle_columns := maxi(0, columns - WALK_COLUMNS)

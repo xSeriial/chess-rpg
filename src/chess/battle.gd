@@ -26,6 +26,8 @@ const PROMOTION_LABELS: Array[String] = ["QUEEN", "ROOK", "BISHOP", "KNIGHT"]
 var opponent: ChessOpponent
 ## Can be replaced before the battle enters the tree.
 var game := ChessGame.new()
+## Can be set before the battle enters the tree. Its cosmetics are shown.
+var inventory := Inventory.new()
 
 var _state := State.CHOOSING
 var _player_side := ChessPiece.Side.WHITE
@@ -44,6 +46,7 @@ var _engine := ChessEngine.new()
 
 func _ready() -> void:
 	_view.slid.connect(_on_slid)
+	_view.dress(inventory)
 	_box.chosen.connect(_on_chosen)
 	_box.finished.connect(_on_dialogue_finished)
 	_player_side = ChessPiece.opponent(opponent.pick_side(_engine.random))

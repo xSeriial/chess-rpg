@@ -36,7 +36,30 @@ func test_a_reward_can_hold_an_item() -> void:
 	assert_eq(_inventory.count(&"scout_letter"), 1)
 
 
-func test_stronger_opponents_give_more_coins() -> void:
+func test_a_reward_can_hold_a_random_cosmetic() -> void:
+	var reward := Reward.new()
+	assert_eq(reward.give(_inventory, _random).size(), 0, "never without a chance")
+	reward.cosmetic_chance = 100
+	var pages := reward.give(_inventory, _random)
+	assert_eq(_inventory.items().size(), 1)
+	assert_true(_inventory.items()[0] is Cosmetic)
+	assert_eq(pages, ["You got the %s!" % _inventory.items()[0].name] as Array[String])
+	for cosmetic in Cosmetic.all():
+		if _inventory.count(cosmetic.id()) == 0:
+			_inventory.add(cosmetic.id())
+	assert_eq(reward.give(_inventory, _random).size(), 0, "nothing new is left")
+
+
+func test_the_chance_for_a_cosmetic_is_in_percent() -> void:
+	var reward := Reward.new()
+	reward.cosmetic_chance = 20
+	var count := 0
+	for i in 1000:
+		count += reward.give(Inventory.new(), _random).size()
+	assert_between(count, 150, 250)
+
+
+func test_stronger_opponents_give_more() -> void:
 	var last := (load("res://src/story/pip/play_choice.tres") as DialogueChoice).reward
 	assert_gt(last.min_money, 0)
 	for opponent in WEAK_TO_STRONG:
@@ -45,4 +68,5 @@ func test_stronger_opponents_give_more_coins() -> void:
 		assert_gt(reward.min_money, last.min_money, opponent)
 		assert_gt(reward.max_money, last.max_money, opponent)
 		assert_lt(reward.min_money, reward.max_money, opponent)
+		assert_gt(reward.cosmetic_chance, last.cosmetic_chance, opponent)
 		last = reward

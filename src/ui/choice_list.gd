@@ -37,6 +37,12 @@ func open(labels: Array[String], max_rows := labels.size()) -> void:
 	show()
 
 
+## Changes the text of the labels. Their number and the cursor stay the same.
+func relabel(labels: Array[String]) -> void:
+	_entries = labels
+	_select(selected)
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_visible_in_tree():
 		return

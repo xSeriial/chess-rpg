@@ -20,6 +20,8 @@ func test_saves_and_continues_at_the_same_place() -> void:
 	_map().progress.complete(&"beat_pip")
 	_map().inventory.money = 70
 	_map().inventory.add(&"scout_letter")
+	_map().inventory.add(&"clothes_scarf")
+	_map().inventory.toggle(Item.find(&"clothes_scarf") as Cosmetic)
 	_choose_save()
 	assert_eq(_text(), "The game was saved.")
 	_close_text()
@@ -34,6 +36,7 @@ func test_saves_and_continues_at_the_same_place() -> void:
 	assert_true(_map().progress.is_complete(&"beat_pip"))
 	assert_eq(_map().inventory.money, 70)
 	assert_eq(_map().inventory.count(&"scout_letter"), 1)
+	assert_true((_player().get_node("Clothes") as CanvasItem).visible)
 	assert_false(_box().visible)
 	_choose_save()
 	assert_eq(_text(), "The game was saved.", "no question for the own save")
