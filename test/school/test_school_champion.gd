@@ -54,7 +54,9 @@ func _assert_after_the_win() -> void:
 	assert_true(_map().is_blocked(scout.cell()))
 	assert_false(_talk_to("Scout"))
 	var vera: Npc = _map().get_node("Vera")
-	assert_eq(vera.interact(Vector2i.UP, _map().progress), vera.data.last_dialogue)
+	assert_eq(
+		vera.interact(Vector2i.UP, _map().progress, _map().inventory), vera.data.last_dialogue
+	)
 
 
 func _opponent(student: String) -> ChessOpponent:

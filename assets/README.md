@@ -19,8 +19,13 @@ Use PNG with a transparent background, few colours and no smoothing.
 | `characters/opening_teacher.png` | 80x128 | Every teacher of openings. Same as the player |
 | `characters/coach.png` | 80x128 | The coach for checkmates in the chess club. Same as the player |
 | `characters/shopkeeper.png` | 80x128 | The shopkeeper. Same as the player |
+| `characters/hiker.png` | 80x128 | A trainer. Same as the player |
+| `characters/picnicker.png` | 80x128 | A trainer. Same as the player |
+| `characters/ranger.png` | 80x128 | A trainer. Same as the player |
 | `objects/sign.png` | 16x16 | A sign the player can read |
 | `objects/puzzle_board.png` | 16x16 | A board with a chess puzzle |
+| `objects/gate.png` | 16x16 | A closed gate. It disappears when it opens |
+| `objects/exclamation.png` | 16x16 | Shown over a trainer who has seen the player |
 | `buildings/player_house.png` | any, now 80x64 | The player's house. See [Buildings](#buildings) |
 | `buildings/friend_house.png` | any, now 80x64 | The best friend's house |
 | `buildings/town_house_1.png` | any, now 80x64 | House in the home town |

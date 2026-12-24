@@ -20,7 +20,10 @@ const DIRECTIONS: Dictionary[StringName, Vector2i] = {
 const SHEET_ROWS: Array[Vector2i] = [Vector2i.DOWN, Vector2i.UP, Vector2i.LEFT, Vector2i.RIGHT]
 
 ## While true, the player stands still and ignores A and Start.
-var is_busy := false
+var is_busy := false:
+	set(value):
+		is_busy = value
+		_wants_menu = false
 
 var _walker: GridWalker
 var _wants_menu := false

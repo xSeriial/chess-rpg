@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="TrainerData" format=3]
+
+[ext_resource type="Script" path="res://src/overworld/trainer_data.gd" id="trainer"]
+[ext_resource type="Texture2D" path="res://assets/characters/hiker.png" id="image"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue.gd" id="dialogue"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue_choice.gd" id="choice"]
+[ext_resource type="Script" path="res://src/items/reward.gd" id="reward"]
+[ext_resource type="Resource" path="res://src/chess/opponents/bruno.tres" id="opponent"]
+
+[sub_resource type="Resource" id="Hello"]
+script = ExtResource("dialogue")
+pages = Array[String](["BRUNO: Every hill needs a rest, and every rest needs a game!"])
+
+[sub_resource type="Resource" id="Later"]
+script = ExtResource("dialogue")
+pages = Array[String](["BRUNO: The next trainer is up the hill. Mind your king!"])
+
+[sub_resource type="Resource" id="Won"]
+script = ExtResource("dialogue")
+pages = Array[String](["BRUNO: Phew! You climbed right over me."])
+
+[sub_resource type="Resource" id="NotWon"]
+script = ExtResource("dialogue")
+pages = Array[String](["BRUNO: You need more breath for this hill. Try again any time!"])
+
+[sub_resource type="Resource" id="Reward"]
+script = ExtResource("reward")
+min_money = 180
+max_money = 300
+cosmetic_chance = 25
+
+[sub_resource type="Resource" id="Challenge"]
+script = ExtResource("choice")
+opponent = ExtResource("opponent")
+won = SubResource("Won")
+not_won = SubResource("NotWon")
+win_step = &"beat_bruno"
+reward = SubResource("Reward")
+
+[resource]
+script = ExtResource("trainer")
+image = ExtResource("image")
+dialogue = SubResource("Hello")
+later_dialogue = SubResource("Later")
+later_step = &"beat_bruno"
+challenge = SubResource("Challenge")

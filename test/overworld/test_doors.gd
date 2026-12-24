@@ -86,6 +86,10 @@ func test_every_door_leads_to_a_door_with_a_free_cell_in_front() -> void:
 			var target := target_map.get_node_or_null(NodePath(door.target_door)) as Door
 			assert_not_null(target, label)
 			if target:
+				# Whoever comes from behind a gate has opened it.
+				for child in target_map.get_children():
+					if child is Gate:
+						target_map.progress.complete((child as Gate).open_step)
 				var front := target.cell() + target.exit_direction()
 				assert_false(target_map.is_blocked(front), label)
 				target_map.progress.complete(target.open_step)

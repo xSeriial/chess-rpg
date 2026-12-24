@@ -163,16 +163,32 @@ func _on_player_stepped(cell: Vector2i) -> void:
 	var door := _find_door(cell)
 	if door:
 		door_entered.emit(door)
+		return
+	for child in get_children():
+		var trainer := child as Trainer
+		if trainer and trainer.sees(cell, progress, is_blocked):
+			_player.is_busy = true
+			trainer.approach(cell)
+			await trainer.arrived
+			_talk_to(trainer, -Player.SHEET_ROWS[trainer.start_facing])
+			return
 
 
 func _on_player_interacted(cell: Vector2i, facing: Vector2i) -> void:
 	var interactable := _find_interactable(cell)
 	if interactable:
-		talk(interactable.interact(facing, progress))
+		_talk_to(interactable, facing)
 		return
 	var door := _find_door(cell)
 	if door and door.is_locked(progress) and door.locked_dialogue:
 		talk(door.locked_dialogue)
+
+
+func _talk_to(interactable: Interactable, player_facing: Vector2i) -> void:
+	var trainer := interactable as Trainer
+	if trainer and not trainer.is_beaten(progress):
+		_after_dialogue = battle_requested.emit.bind(trainer.challenge())
+	talk(interactable.interact(player_facing, progress, inventory))
 
 
 ## Shows a text. The player stands still until it is over.
