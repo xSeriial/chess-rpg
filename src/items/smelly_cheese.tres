@@ -9,7 +9,7 @@ pages = Array[String](["What a smell! Your opponent cannot think for one move."]
 
 [sub_resource type="Resource" id="Useless"]
 script = ExtResource("dialogue")
-pages = Array[String](["It already smells bad enough."])
+pages = Array[String](["More cheese would not change anything."])
 
 [resource]
 script = ExtResource("item")

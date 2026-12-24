@@ -14,5 +14,5 @@ useless = SubResource("Useless")
 status = "THREAT"
 name = "SPYGLASS"
 type = "BATTLE ITEM"
-description = "See what your rival plans."
+description = "Shows the biggest threat."
 price = 60

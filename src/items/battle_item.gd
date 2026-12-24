@@ -7,7 +7,7 @@ enum Effect {
 	TAKE_BACK,
 	## Shows the best move.
 	BEST_MOVE,
-	## Shows what the opponent would play if it were their turn.
+	## Shows the best move of the opponent if it were their turn.
 	THREAT,
 	## The next move of the opponent is a careless one.
 	DISTRACTION,

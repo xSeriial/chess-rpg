@@ -84,6 +84,13 @@ func test_hint_shows_the_best_move_until_the_player_moves() -> void:
 	assert_eq(_status(), "YOUR TURN")
 
 
+func test_a_hint_in_check_still_shows_the_check() -> void:
+	_start_with([&"hint"], "4k3/8/8/8/8/8/8/K3r3 w - - 0 1")
+	_use_first()
+	_let_the_opponent_answer()
+	assert_eq(_status(), "CHECK!\nBEST MOVE")
+
+
 func test_spyglass_shows_the_plan_of_the_opponent() -> void:
 	_start_with([&"spyglass"], "6k1/r4ppp/8/8/8/8/6PP/7K w - - 0 1")
 	_use_first()
@@ -113,6 +120,14 @@ func test_cheese_distracts_for_one_move() -> void:
 	_play("e2", "e4")
 	assert_false(_battle._is_opponent_distracted)
 	assert_eq(_battle.game.move_count(), 2)
+
+
+func test_cheese_is_kept_against_someone_who_never_looks_ahead() -> void:
+	_start_game(ChessGame.new(), load("res://src/chess/opponents/friend.tres"))
+	_battle.inventory.add(&"smelly_cheese")
+	_use_first()
+	assert_eq(_said(), _item(&"smelly_cheese").useless.pages[0])
+	assert_eq(_battle.inventory.count(&"smelly_cheese"), 1)
 
 
 func test_a_distracted_opponent_does_not_see_the_answer() -> void:

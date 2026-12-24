@@ -31,7 +31,7 @@ This is the most important requirement: it must look and feel like a GBA RPG.
 - **Battle items:** help in games, but not in lessons and puzzles. Start opens the menu with them. An item that cannot help is not used up.
   - **Drawback:** takes back the last move of the player and the answer to it.
   - **Hint:** the engine shows the best move.
-  - **Spyglass:** shows what the opponent wants to play next.
+  - **Spyglass:** shows the biggest threat, which is the best move of the opponent if it were their turn.
   - **Smelly cheese:** the opponent plays its next move carelessly.
   - **Lucky coin:** a win gives twice the coins.
 

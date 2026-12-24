@@ -184,7 +184,8 @@ func _can_help(item: BattleItem) -> bool:
 				return false
 			return not game.board.after_passing().legal_moves().is_empty()
 		BattleItem.Effect.DISTRACTION:
-			return not _is_opponent_distracted
+			# Some opponents never look at the answer anyway.
+			return not _is_opponent_distracted and opponent.mistake_chance < 100
 		BattleItem.Effect.DOUBLE_COINS:
 			return money_factor == 1
 	return _shown != item
@@ -226,7 +227,7 @@ func _status_text() -> String:
 	if game.result != ChessGame.Result.ONGOING:
 		return "DRAW"
 	if _shown:
-		return "YOUR TURN\n" + _shown.status
+		return ("CHECK!" if game.board.is_check() else "YOUR TURN") + "\n" + _shown.status
 	var text := "YOUR TURN" if game.board.turn == _player_side else THINKING_TEXT
 	return text + "\nCHECK!" if game.board.is_check() else text
 
