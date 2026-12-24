@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Chess RPG"
-run/main_scene="res://src/ui/title_screen.tscn"
+run/main_scene="res://src/main/main.tscn"
 config/features=PackedStringArray("4.8")
 
 [display]
@@ -22,6 +22,7 @@ window/size/window_width_override=960
 window/size/window_height_override=640
 window/stretch/mode="viewport"
 window/stretch/scale_mode="integer"
+window/handheld/orientation=4
 
 [editor_plugins]
 

@@ -16,6 +16,9 @@ Use PNG with a transparent background, few colours and no smoothing.
 | `ui/cursor.png` | 8x8 | Points right |
 | `ui/advance_arrow.png` | 8x8 | Points down, shown when A continues the text |
 | `ui/board_markers.png` | 64x16 | 16x16 markers: cursor, picked piece and last move, free target, capture |
+| `ui/touch_pad.png` | 240x48 | 48x48 D-pads for touch screens: free, up, down, left, right pressed |
+| `ui/touch_round_buttons.png` | 48x48 | 24x24 buttons. Columns: A, B. Rows: free, pressed |
+| `ui/touch_flat_buttons.png` | 192x32 | 48x16 buttons. Columns: L, R, Start, Select. Rows: free, pressed |
 | `ui/battle_background.png` | 240x160 | Full screen. The board covers 128x128 pixels from (8, 16) |
 | `ui/title_background.png` | 240x160 | Full screen |
 | `ui/title_logo.png` | 160x32 | Game name |

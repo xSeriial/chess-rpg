@@ -1,0 +1,44 @@
+class_name Main
+extends Node
+## Shows the game in the middle of the window. The touch buttons use the space around it.
+
+const PICTURE_SIZE := Vector2i(240, 160)
+const OVERWORLD: PackedScene = preload("res://src/overworld/overworld.tscn")
+
+@onready var _picture: SubViewportContainer = $Picture
+@onready var _screen: SubViewport = $Picture/Screen
+@onready var _title: TitleScreen = $Picture/Screen/TitleScreen
+@onready var _touch: TouchControls = $TouchControls
+
+
+func _ready() -> void:
+	_title.start_pressed.connect(_on_start_pressed, CONNECT_ONE_SHOT)
+	get_window().size_changed.connect(_on_size_changed)
+	_on_size_changed()
+
+
+## How many pixels of the game fit into a window when they are as large as possible. The picture
+## alone would leave the space around it out of reach for the touch buttons.
+static func pixels_in(window_size: Vector2i) -> Vector2i:
+	var fitting := window_size / PICTURE_SIZE
+	return (window_size / maxi(1, mini(fitting.x, fitting.y))).max(PICTURE_SIZE)
+
+
+## Takes the size of the window in pixels of the game.
+func arrange(window_size: Vector2i) -> void:
+	var picture := Rect2i((window_size - PICTURE_SIZE) / 2, PICTURE_SIZE)
+	_picture.position = picture.position
+	_touch.arrange(window_size, picture)
+
+
+func _on_size_changed() -> void:
+	var pixels := pixels_in(get_window().size)
+	# Setting it emits size_changed again.
+	if get_window().content_scale_size != pixels:
+		get_window().content_scale_size = pixels
+	arrange(pixels)
+
+
+func _on_start_pressed() -> void:
+	_title.queue_free()
+	_screen.add_child(OVERWORLD.instantiate())

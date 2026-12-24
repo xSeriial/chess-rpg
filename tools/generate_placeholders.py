@@ -15,6 +15,7 @@ TILE = 16
 
 INK = "#202038"
 PAPER = "#f8f8f0"
+GREY = "#585870"
 
 
 def text(image, position, letters, color, size=8):
@@ -127,6 +128,35 @@ def board_markers():
     return image
 
 
+def touch_pad():
+    """Free, then with up, down, left and right pressed."""
+    image = new(5 * 48, 48)
+    draw = ImageDraw.Draw(image)
+    arms = ((16, 0, 31, 15), (16, 32, 31, 47), (0, 16, 15, 31), (32, 16, 47, 31))
+    for frame in range(5):
+        x = frame * 48
+        draw.rectangle((x + 16, 0, x + 31, 47), fill=GREY, outline=PAPER)
+        draw.rectangle((x, 16, x + 47, 31), fill=GREY, outline=PAPER)
+        draw.rectangle((x + 16, 16, x + 31, 31), fill=GREY)
+        for arm, (left, top, right, bottom) in enumerate(arms, start=1):
+            if arm == frame:
+                draw.rectangle((x + left, top, x + right, bottom), fill=PAPER)
+            text(image, (x + left + 4, top + 4), "UDLR"[arm - 1], INK if arm == frame else PAPER)
+    return image
+
+
+def touch_buttons(width, height, labels, shape):
+    """One column per label. Rows: free, pressed."""
+    image = new(len(labels) * width, 2 * height)
+    draw = ImageDraw.Draw(image)
+    for row, (fill, ink) in enumerate(((GREY, PAPER), (PAPER, INK))):
+        for column, label in enumerate(labels):
+            x, y = column * width, row * height
+            getattr(draw, shape)((x, y, x + width - 1, y + height - 1), fill=fill, outline=PAPER)
+            text(image, (x + (width - 8 * len(label)) // 2, y + (height - 8) // 2), label, ink)
+    return image
+
+
 def battle_background():
     image = new(240, 160, "#308040")
     ImageDraw.Draw(image).rectangle((4, 12, 139, 147), fill="#805030", outline=INK)
@@ -158,6 +188,9 @@ PLACEHOLDERS = {
     "ui/cursor.png": cursor,
     "ui/advance_arrow.png": advance_arrow,
     "ui/board_markers.png": board_markers,
+    "ui/touch_pad.png": touch_pad,
+    "ui/touch_round_buttons.png": lambda: touch_buttons(24, 24, ("A", "B"), "ellipse"),
+    "ui/touch_flat_buttons.png": lambda: touch_buttons(48, 16, ("L", "R", "START", "SELECT"), "rectangle"),
     "ui/battle_background.png": battle_background,
     "ui/title_background.png": title_background,
     "ui/title_logo.png": title_logo,
