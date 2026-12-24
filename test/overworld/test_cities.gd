@@ -12,12 +12,16 @@ const WAYS := [
 	["route_2", "BayDoor", "bishops_bay", "RouteDoor"],
 	["bishops_bay", "ShopDoor", "bishops_bay_shop", "Exit"],
 	["bishops_bay", "ArenaDoor", "bishops_bay_arena", "Exit"],
+	["bishops_bay", "Route3Door", "route_3", "BayDoor"],
+	["route_3", "CityDoor", "knightholm", "RouteDoor"],
+	["knightholm", "ArenaDoor", "knightholm_arena", "Exit"],
 ]
-const CITIES: Array[String] = ["home_town", "rookford", "bishops_bay"]
+const CITIES: Array[String] = ["home_town", "rookford", "bishops_bay", "knightholm"]
 ## City, leader, badge.
 const ARENAS := [
 	["rookford", "torva", &"rook_badge"],
 	["bishops_bay", "marisol", &"bishop_badge"],
+	["knightholm", "solveig", &"knight_badge"],
 ]
 ## Everyone who plays on the journey, in the order in which the player meets them, by map.
 const TRAINERS := {
@@ -25,8 +29,10 @@ const TRAINERS := {
 	"rookford_arena": ["marten", "selma", "torva"],
 	"route_2": ["fenna", "ole", "kaja"],
 	"bishops_bay_arena": ["pelle", "runa", "marisol"],
+	"route_3": ["tomas", "linnea", "viggo"],
+	"knightholm_arena": ["astrid", "birk", "solveig"],
 }
-const LEADERS: Array[String] = ["torva", "marisol"]
+const LEADERS: Array[String] = ["torva", "marisol", "solveig"]
 
 
 func test_all_ways_are_open_in_both_directions() -> void:
@@ -36,7 +42,7 @@ func test_all_ways_are_open_in_both_directions() -> void:
 
 
 func test_the_void_is_never_in_view_outside() -> void:
-	for file: String in ["route_1", "rookford", "route_2", "bishops_bay"]:
+	for file: String in ["route_1", "rookford", "route_2", "bishops_bay", "route_3", "knightholm"]:
 		_load_open(file)
 		assert_void_is_out_of_view(reachable_cells(_start()))
 
@@ -48,14 +54,18 @@ func test_everyone_can_be_talked_to() -> void:
 
 
 func test_badges_open_the_gates() -> void:
-	load_map(MAPS + "rookford.tscn")
-	var gate: Gate = map.get_node("Gate")
-	var door: Door = map.get_node("Route2Door")
-	assert_eq(gate.interact(Vector2i.RIGHT, map.progress, map.inventory), gate.closed)
-	assert_does_not_have(reachable_cells(_start()), door.cell())
-	map.inventory.add(&"rook_badge")
-	assert_eq(gate.interact(Vector2i.RIGHT, map.progress, map.inventory), gate.opened)
-	assert_has(reachable_cells(_start()), door.cell())
+	for way: Array in [
+		["rookford", "Route2Door", Vector2i.RIGHT, &"rook_badge"],
+		["bishops_bay", "Route3Door", Vector2i.UP, &"bishop_badge"],
+	]:
+		load_map(MAPS + way[0] + ".tscn")
+		var gate: Gate = map.get_node("Gate")
+		var door: Door = map.get_node(way[1] as String)
+		assert_eq(gate.interact(way[2], map.progress, map.inventory), gate.closed)
+		assert_does_not_have(reachable_cells(_start()), door.cell())
+		map.inventory.add(way[3])
+		assert_eq(gate.interact(way[2], map.progress, map.inventory), gate.opened)
+		assert_has(reachable_cells(_start()), door.cell())
 
 
 ## Buildings and tile sheets.
@@ -129,6 +139,8 @@ func test_the_opponents_get_stronger() -> void:
 			last_file = file
 	_assert_stronger(_data("fenna"), _data("selma"), "fenna")
 	_assert_stronger(_data("marisol"), _data("torva"), "marisol")
+	_assert_stronger(_data("tomas"), _data("runa"), "tomas")
+	_assert_stronger(_data("solveig"), _data("marisol"), "solveig")
 
 
 func test_the_bay_shop_has_more_cosmetics() -> void:

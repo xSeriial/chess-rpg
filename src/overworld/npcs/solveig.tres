@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="TrainerData" format=3]
+
+[ext_resource type="Script" path="res://src/overworld/trainer_data.gd" id="trainer"]
+[ext_resource type="Texture2D" path="res://assets/characters/snow_leader.png" id="image"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue.gd" id="dialogue"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue_choice.gd" id="choice"]
+[ext_resource type="Script" path="res://src/items/reward.gd" id="reward"]
+[ext_resource type="Resource" path="res://src/chess/opponents/solveig.tres" id="opponent"]
+[ext_resource type="Resource" path="res://src/items/knight_badge.tres" id="badge"]
+
+[sub_resource type="Resource" id="Hello"]
+script = ExtResource("dialogue")
+pages = Array[String](["SOLVEIG: I am Solveig. My knights jump over every wall, and nobody has caught them this winter.", "You have come far. Now show me why!"])
+
+[sub_resource type="Resource" id="Later"]
+script = ExtResource("dialogue")
+pages = Array[String](["SOLVEIG: Three leaders have lost to you. Only the very best can say that!"])
+
+[sub_resource type="Resource" id="Won"]
+script = ExtResource("dialogue")
+pages = Array[String](["SOLVEIG: You caught my knights in the snow! I have never seen such a game.", "Take the KNIGHT BADGE. Everyone will hear about you!"])
+
+[sub_resource type="Resource" id="NotWon"]
+script = ExtResource("dialogue")
+pages = Array[String](["SOLVEIG: The winter is long here. There is time for many more games!"])
+
+[sub_resource type="Resource" id="Reward"]
+script = ExtResource("reward")
+min_money = 1500
+max_money = 2000
+item = ExtResource("badge")
+cosmetic_chance = 100
+
+[sub_resource type="Resource" id="Challenge"]
+script = ExtResource("choice")
+opponent = ExtResource("opponent")
+won = SubResource("Won")
+not_won = SubResource("NotWon")
+win_step = &"beat_solveig"
+reward = SubResource("Reward")
+
+[resource]
+script = ExtResource("trainer")
+image = ExtResource("image")
+dialogue = SubResource("Hello")
+later_dialogue = SubResource("Later")
+later_step = &"beat_solveig"
+challenge = SubResource("Challenge")
