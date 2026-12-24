@@ -1,6 +1,6 @@
 # Assets
 
-To replace a placeholder, overwrite its file. Keep the name, the size and the layout.
+To replace a placeholder, overwrite its file. Keep the name, the size and the layout. Only [buildings](#buildings) may change their size.
 Use PNG with a transparent background, few colours and no smoothing.
 
 | File | Size | Layout |
@@ -12,11 +12,11 @@ Use PNG with a transparent background, few colours and no smoothing.
 | `characters/player.png` | 80x128 | 16x32 frames. Columns: stand, step left, step right, 2 idle frames. Rows: down, up, left, right |
 | `characters/npc.png` | 80x128 | Same as the player |
 | `objects/sign.png` | 16x16 | A sign the player can read |
-| `buildings/player_house.png` | 80x64 | The player's house. See [Buildings](#buildings) |
-| `buildings/friend_house.png` | 80x64 | The best friend's house |
-| `buildings/town_house_1.png` | 80x64 | House in the home town |
-| `buildings/town_house_2.png` | 80x64 | House in the home town |
-| `buildings/school.png` | 144x80 | The school |
+| `buildings/player_house.png` | any, now 80x64 | The player's house. See [Buildings](#buildings) |
+| `buildings/friend_house.png` | any, now 80x64 | The best friend's house |
+| `buildings/town_house_1.png` | any, now 80x64 | House in the home town |
+| `buildings/town_house_2.png` | any, now 80x64 | House in the home town |
+| `buildings/school.png` | any, now 144x80 | The school |
 | `pieces/classic.png` | 96x32 | 16x16 pieces: king, queen, rook, bishop, knight, pawn. Rows: white, black |
 | `boards/classic.png` | 32x16 | 16x16 squares: light, dark |
 | `ui/text_box.png` | 24x24 | Frame in 8x8 parts. Corners stay, edges and middle stretch |
