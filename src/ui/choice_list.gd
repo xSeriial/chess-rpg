@@ -1,26 +1,38 @@
 class_name ChoiceList
 extends NinePatchRect
-## A frame with one label per row and a cursor that moves with up and down.
+## A frame with one label per row and a cursor that moves with up and down. If there are more
+## labels than rows, the list scrolls.
+
+## Also when the list opens. Without labels it is always 0.
+signal selection_changed(index: int)
 
 const LETTER_SIZE := 8
 const ROW_HEIGHT := 16
 
 var selected := 0
 
-var _count := 0
+var _entries: Array[String] = []
+var _rows := 0
+## The label in the first visible row.
+var _first := 0
 
 @onready var _labels: Label = $Labels
 @onready var _cursor: TextureRect = $Cursor
+@onready var _more_above: TextureRect = $MoreAbove
+@onready var _more_below: TextureRect = $MoreBelow
 
 
-## The frame grows with the labels. The cursor starts at the first one.
-func open(labels: Array[String]) -> void:
+## The frame grows with the labels, up to the given number of rows. The cursor starts at the first
+## one.
+func open(labels: Array[String], max_rows := labels.size()) -> void:
 	var columns := 0
 	for label in labels:
 		columns = maxi(columns, label.length())
-	_count = labels.size()
-	_labels.text = "\n".join(labels)
-	size = Vector2(columns * LETTER_SIZE + 24, _count * ROW_HEIGHT + 16)
+	_entries = labels
+	_rows = maxi(1, mini(labels.size(), max_rows))
+	_first = 0
+	size = Vector2(columns * LETTER_SIZE + 24, _rows * ROW_HEIGHT + 16)
+	_cursor.visible = not labels.is_empty()
 	_select(0)
 	show()
 
@@ -35,5 +47,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _select(index: int) -> void:
-	selected = clampi(index, 0, _count - 1)
-	_cursor.position.y = _labels.position.y + selected * ROW_HEIGHT
+	selected = clampi(index, 0, maxi(0, _entries.size() - 1))
+	_first = clampi(_first, selected - _rows + 1, selected)
+	_labels.text = "\n".join(_entries.slice(_first, _first + _rows))
+	_cursor.position.y = _labels.position.y + (selected - _first) * ROW_HEIGHT
+	_more_above.visible = _first > 0
+	_more_below.visible = _first + _rows < _entries.size()
+	selection_changed.emit(selected)

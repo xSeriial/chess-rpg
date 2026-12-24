@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/ui/choice_list.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/ui/text_box.png" id="2"]
 [ext_resource type="Texture2D" path="res://assets/ui/cursor.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/ui/advance_arrow.png" id="4"]
 
 [node name="ChoiceList" type="NinePatchRect"]
 texture = ExtResource("2")
@@ -26,3 +27,30 @@ offset_top = 12.0
 offset_right = 16.0
 offset_bottom = 20.0
 texture = ExtResource("3")
+
+[node name="MoreAbove" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -16.0
+offset_top = 2.0
+offset_right = -8.0
+offset_bottom = 10.0
+texture = ExtResource("4")
+flip_v = true
+
+[node name="MoreBelow" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = -10.0
+offset_right = -8.0
+offset_bottom = -2.0
+texture = ExtResource("4")

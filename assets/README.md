@@ -29,7 +29,7 @@ Use PNG with a transparent background, few colours and no smoothing.
 | `boards/classic.png` | 32x16 | 16x16 squares: light, dark |
 | `ui/text_box.png` | 24x24 | Frame in 8x8 parts. Corners stay, edges and middle stretch |
 | `ui/cursor.png` | 8x8 | Points right |
-| `ui/advance_arrow.png` | 8x8 | Points down, shown when A continues the text |
+| `ui/advance_arrow.png` | 8x8 | Points down, shown when A continues the text or a list goes on. Upside down at the top of a list |
 | `ui/board_markers.png` | 64x16 | 16x16 markers: cursor, picked piece and last move, free target, capture |
 | `ui/touch_pad.png` | 240x48 | 48x48 D-pads for touch screens: free, up, down, left, right pressed |
 | `ui/touch_round_buttons.png` | 48x48 | 24x24 buttons. Columns: A, B. Rows: free, pressed |
