@@ -4,7 +4,9 @@ extends SaveTest
 const OLD_DIR := "res://test/save/old/"
 const MAPS_DIR := "res://src/overworld/maps/"
 ## Players may have saved on these maps.
-const RELEASED_MAPS: Array[String] = ["home_town", "player_room", "classroom", "chess_club"]
+const RELEASED_MAPS: Array[String] = [
+	"home_town", "player_room", "classroom", "chess_club", "pawnfield_shop"
+]
 
 
 func test_there_is_a_save_for_every_version() -> void:

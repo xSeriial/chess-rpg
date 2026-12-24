@@ -4,7 +4,7 @@ extends MapTest
 const TOWN := "res://src/overworld/maps/home_town.tscn"
 const ROOM := "res://src/overworld/maps/player_room.tscn"
 const BUILDINGS: Array[String] = [
-	"FriendHouse", "PlayerHouse", "School", "TownHouse1", "TownHouse2"
+	"FriendHouse", "PlayerHouse", "School", "Shop", "TownHouse1", "TownHouse2"
 ]
 
 
@@ -45,7 +45,7 @@ func test_every_building_has_a_door_the_player_can_reach() -> void:
 		assert_true(cells.has_point(cell), door.name + " is in the building")
 		assert_eq(cell.y, cells.end.y - 1, door.name + " is at the bottom")
 		assert_has(reached, cell + Vector2i.DOWN, door.name)
-		assert_eq(door is Door, building.name in ["PlayerHouse", "School"], door.name)
+		assert_eq(door is Door, building.name in ["PlayerHouse", "School", "Shop"], door.name)
 
 
 func test_everyone_can_be_talked_to() -> void:

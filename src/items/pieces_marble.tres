@@ -10,3 +10,4 @@ rarity = 0
 picture = ExtResource("picture")
 name = "MARBLE PIECES"
 description = "Cool and heavy."
+price = 200

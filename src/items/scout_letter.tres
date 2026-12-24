@@ -5,4 +5,5 @@
 [resource]
 script = ExtResource("item")
 name = "SCOUT LETTER"
-description = "A talent scout believes in you. Never lose it!"
+type = "KEY ITEM"
+description = "A scout believes in you!"

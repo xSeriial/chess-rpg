@@ -10,3 +10,4 @@ rarity = 1
 picture = ExtResource("picture")
 name = "FOREST PIECES"
 description = "They smell of moss."
+price = 500

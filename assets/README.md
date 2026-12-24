@@ -18,12 +18,14 @@ Use PNG with a transparent background, few colours and no smoothing.
 | `characters/scout.png` | 80x128 | The talent scout. Same as the player |
 | `characters/opening_teacher.png` | 80x128 | Every teacher of openings. Same as the player |
 | `characters/coach.png` | 80x128 | The coach for checkmates in the chess club. Same as the player |
+| `characters/shopkeeper.png` | 80x128 | The shopkeeper. Same as the player |
 | `objects/sign.png` | 16x16 | A sign the player can read |
 | `objects/puzzle_board.png` | 16x16 | A board with a chess puzzle |
 | `buildings/player_house.png` | any, now 80x64 | The player's house. See [Buildings](#buildings) |
 | `buildings/friend_house.png` | any, now 80x64 | The best friend's house |
 | `buildings/town_house_1.png` | any, now 80x64 | House in the home town |
 | `buildings/town_house_2.png` | any, now 80x64 | House in the home town |
+| `buildings/shop.png` | any, now 80x64 | The shop |
 | `buildings/school.png` | any, now 144x80 | The school |
 | `pieces/classic.png` | 96x32 | 16x16 pieces: king, queen, rook, bishop, knight, pawn. Rows: white, black |
 | `pieces/marble.png` | 96x32 | Same as the classic pieces |
@@ -62,7 +64,7 @@ Each theme has its own tile sheet in `tiles/`, and a map can use several of them
 
 ## Add a cosmetic
 1. Add the picture to `pieces/`, `boards/` or `clothes/`, with a row in the table above and a placeholder in the generator.
-2. Copy a file of the same kind in `src/items/`, such as `pieces_marble.tres`, and change its picture, name, description and rarity. The name of the file must never change later, because saves know it.
+2. Copy a file of the same kind in `src/items/`, such as `pieces_marble.tres`, and change its picture, name, description, rarity and price. The name of the file must never change later, because saves know it.
 
 ## Water
 Every frame has the same 4x5 block of tiles. The shore is on these sides:

@@ -10,3 +10,4 @@ rarity = 0
 picture = ExtResource("picture")
 name = "WOODEN BOARD"
 description = "Made by hand."
+price = 200

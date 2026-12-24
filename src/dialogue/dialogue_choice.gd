@@ -23,6 +23,8 @@ extends Resource
 @export var classes: Array[SchoolClass] = []
 ## This lesson or puzzle starts when the dialogue is over.
 @export var lesson: LessonPlan
+## This shop opens when the dialogue is over.
+@export var shop: ShopStock
 ## The player sleeps until the next day.
 @export var is_sleep := false
 ## The game is saved.

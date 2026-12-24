@@ -20,11 +20,12 @@ This is the most important requirement: it must look and feel like a GBA RPG.
 - **Teachers:** people around the map who teach openings and strategies. All teachers of openings look the same, so the player knows them at once.
 - **School:** the fixed place to learn mating patterns and other basics.
 - **Puzzles:** challenges that give money or random items.
-- **Shop:** sells random chess pieces, accessories and battle items.
+- **Shop:** sells surprise packs and three random cosmetics that change every day. Higher rarities cost more. The first shop is in Pawnfield.
 
 ## Items
 - **Coins:** won games give a random number of coins, and stronger opponents give more. Each puzzle gives coins once. Losses cost nothing.
 - **Bag:** in the start menu. It shows the coins and items. Items are files in `src/items/`.
+- **Surprise packs:** give a random new cosmetic when the player opens them in the bag.
 - **Key items:** open doors and new regions, and are earned at certain points of the story. The first one is the letter of the talent scout, earned with the win against Vera.
 - **Cosmetics:** chess pieces, board styles and clothing accessories in different rarities. They only change the look. Wins and puzzles give one at random, stronger opponents more often. The player never gets one twice and uses them in the bag, one of each kind.
 - **Hints:** give an engine recommendation during a game.

@@ -1,7 +1,6 @@
 class_name Cosmetic
 extends Item
 ## An item that only changes the look. The player owns each one at most once.
-## The description fits on one line.
 
 enum Kind { PIECES, BOARD, CLOTHES }
 enum Rarity { COMMON, RARE, EPIC, LEGENDARY }
@@ -21,25 +20,36 @@ const RARITY_WEIGHTS: Dictionary[Rarity, float] = {
 
 
 ## E.g. "RARE PIECES".
-func title() -> String:
+func type_text() -> String:
 	return "%s %s" % [Rarity.find_key(rarity), Kind.find_key(kind)]
 
 
+func is_wanted(inventory: Inventory) -> bool:
+	return inventory.count(id()) == 0
+
+
+## Always in the same order.
 static func all() -> Array[Cosmetic]:
 	var cosmetics: Array[Cosmetic] = []
-	for file in ResourceLoader.list_directory(DIR):
+	var files := ResourceLoader.list_directory(DIR)
+	files.sort()
+	for file in files:
 		var cosmetic := find(file.get_basename()) as Cosmetic
 		if cosmetic:
 			cosmetics.append(cosmetic)
 	return cosmetics
 
 
+## Those the player does not own.
+static func missing(inventory: Inventory) -> Array[Cosmetic]:
+	return all().filter(func(cosmetic: Cosmetic) -> bool: return cosmetic.is_wanted(inventory))
+
+
 ## A random one that the player does not own. Null if there is none left.
 static func pick_new(inventory: Inventory, random: RandomNumberGenerator) -> Cosmetic:
 	var by_rarity: Dictionary[Rarity, Array] = {}
-	for cosmetic in all():
-		if inventory.count(cosmetic.id()) == 0:
-			by_rarity.get_or_add(cosmetic.rarity, []).append(cosmetic)
+	for cosmetic in missing(inventory):
+		by_rarity.get_or_add(cosmetic.rarity, []).append(cosmetic)
 	if by_rarity.is_empty():
 		return null
 	var rarities := by_rarity.keys()

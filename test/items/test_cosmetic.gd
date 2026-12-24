@@ -20,11 +20,10 @@ func test_every_cosmetic_is_complete() -> void:
 		var id := cosmetic.id()
 		assert_not_null(cosmetic.picture, id)
 		assert_eq(cosmetic.picture.get_size(), SIZES[cosmetic.kind], id)
-		assert_eq(TextPager.wrap_lines(cosmetic.description).size(), 1, id)
 
 
 func test_every_kind_comes_in_every_rarity() -> void:
-	var titles := Cosmetic.all().map(func(item: Cosmetic) -> String: return item.title())
+	var titles := Cosmetic.all().map(func(item: Cosmetic) -> String: return item.type_text())
 	for kind: String in ["PIECES", "BOARD", "CLOTHES"]:
 		for rarity: String in ["COMMON", "RARE", "EPIC", "LEGENDARY"]:
 			assert_has(titles, rarity + " " + kind)

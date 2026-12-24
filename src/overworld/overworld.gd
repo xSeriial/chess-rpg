@@ -29,13 +29,15 @@ var _is_own_save := false
 @onready var _wipe: BattleWipe = $BattleWipe
 @onready var _start_menu: StartMenu = $StartMenu
 @onready var _bag: Bag = $Bag
+@onready var _shop: Shop = $Shop
 
 
 func _ready() -> void:
-	_start_menu.closed.connect(_on_start_menu_closed)
+	_start_menu.closed.connect(_continue_map)
 	_start_menu.save_chosen.connect(_on_save_chosen)
 	_start_menu.bag_chosen.connect(_on_bag_chosen)
 	_bag.closed.connect(_start_menu.open)
+	_shop.closed.connect(_continue_map)
 	if save:
 		_continue_game()
 	else:
@@ -67,6 +69,7 @@ func _show_map(path: String) -> void:
 	_map.menu_requested.connect(_on_menu_requested)
 	_map.battle_requested.connect(_on_battle_requested)
 	_map.lesson_requested.connect(_on_lesson_requested)
+	_map.shop_requested.connect(_on_shop_requested)
 	_map.sleep_requested.connect(_on_sleep_requested)
 	_map.save_requested.connect(_save_game)
 	add_child(_map)
@@ -156,7 +159,12 @@ func _on_menu_requested() -> void:
 	_start_menu.open()
 
 
-func _on_start_menu_closed() -> void:
+func _on_shop_requested(stock: ShopStock) -> void:
+	_map.process_mode = Node.PROCESS_MODE_DISABLED
+	_shop.open(stock.items(_progress.day), _inventory)
+
+
+func _continue_map() -> void:
 	_map.process_mode = Node.PROCESS_MODE_INHERIT
 
 

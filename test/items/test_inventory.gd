@@ -30,6 +30,8 @@ func test_money_and_items_have_limits() -> void:
 	assert_eq(_inventory.money, Inventory.MAX_MONEY)
 	_inventory.add(LETTER, Inventory.MAX_COUNT + 1)
 	assert_eq(_inventory.count(LETTER), Inventory.MAX_COUNT)
+	_inventory.add(LETTER, -Inventory.MAX_COUNT)
+	assert_eq(_inventory.items().size(), 0)
 
 
 func test_survives_json() -> void:
