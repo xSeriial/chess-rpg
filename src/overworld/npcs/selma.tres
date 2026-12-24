@@ -9,7 +9,7 @@
 
 [sub_resource type="Resource" id="Hello"]
 script = ExtResource("dialogue")
-pages = Array[String](["SELMA: You got past Marten? Then I have to be careful!"])
+pages = Array[String](["SELMA: You made it this far? Then I have to be careful!"])
 
 [sub_resource type="Resource" id="Later"]
 script = ExtResource("dialogue")

@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="TrainerData" format=3]
+
+[ext_resource type="Script" path="res://src/overworld/trainer_data.gd" id="trainer"]
+[ext_resource type="Texture2D" path="res://assets/characters/sailor.png" id="image"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue.gd" id="dialogue"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue_choice.gd" id="choice"]
+[ext_resource type="Script" path="res://src/items/reward.gd" id="reward"]
+[ext_resource type="Resource" path="res://src/chess/opponents/ole.tres" id="opponent"]
+
+[sub_resource type="Resource" id="Hello"]
+script = ExtResource("dialogue")
+pages = Array[String](["OLE: Ahoy! Nobody passes the lake without a game!"])
+
+[sub_resource type="Resource" id="Later"]
+script = ExtResource("dialogue")
+pages = Array[String](["OLE: Follow the path to the sea. The bay is not far!"])
+
+[sub_resource type="Resource" id="Won"]
+script = ExtResource("dialogue")
+pages = Array[String](["OLE: Man overboard! You are good!"])
+
+[sub_resource type="Resource" id="NotWon"]
+script = ExtResource("dialogue")
+pages = Array[String](["OLE: Steady as a ship! Try again when the wind is better."])
+
+[sub_resource type="Resource" id="Reward"]
+script = ExtResource("reward")
+min_money = 350
+max_money = 520
+cosmetic_chance = 25
+
+[sub_resource type="Resource" id="Challenge"]
+script = ExtResource("choice")
+opponent = ExtResource("opponent")
+won = SubResource("Won")
+not_won = SubResource("NotWon")
+win_step = &"beat_ole"
+reward = SubResource("Reward")
+
+[resource]
+script = ExtResource("trainer")
+image = ExtResource("image")
+dialogue = SubResource("Hello")
+later_dialogue = SubResource("Later")
+later_step = &"beat_ole"
+challenge = SubResource("Challenge")

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="OpeningLesson" format=3]
+
+[ext_resource type="Script" path="res://src/chess/opening_lesson.gd" id="1"]
+[ext_resource type="Resource" path="res://src/chess/openings/slav_defence.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+opening = ExtResource("2")
+comments = Array[String](["White's queen's pawn takes the centre.", "We stop it with our own pawn.", "White attacks our pawn on d5.", "We protect it with another pawn. The bishop on c8 stays free.", "White's knight comes out.", "Ours does too, and it also protects d5."])
+tip = "Take the pawn on c4 when you can, and then bring out your bishop from c8."

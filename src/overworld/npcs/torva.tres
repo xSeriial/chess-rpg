@@ -14,7 +14,7 @@ pages = Array[String](["TORVA: I am Torva, the leader of this arena.", "Few play
 
 [sub_resource type="Resource" id="Later"]
 script = ExtResource("dialogue")
-pages = Array[String](["TORVA: The world has more arenas, and each leader is stronger than the last."])
+pages = Array[String](["TORVA: Show the badge at the gate in the east. The world has more arenas, and each leader is stronger than the last."])
 
 [sub_resource type="Resource" id="Won"]
 script = ExtResource("dialogue")

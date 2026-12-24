@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="TrainerData" format=3]
+
+[ext_resource type="Script" path="res://src/overworld/trainer_data.gd" id="trainer"]
+[ext_resource type="Texture2D" path="res://assets/characters/bay_leader.png" id="image"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue.gd" id="dialogue"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue_choice.gd" id="choice"]
+[ext_resource type="Script" path="res://src/items/reward.gd" id="reward"]
+[ext_resource type="Resource" path="res://src/chess/opponents/marisol.tres" id="opponent"]
+[ext_resource type="Resource" path="res://src/items/bishop_badge.tres" id="badge"]
+
+[sub_resource type="Resource" id="Hello"]
+script = ExtResource("dialogue")
+pages = Array[String](["MARISOL: Welcome to my bay! I am Marisol, and my bishops see across the whole sea.", "You beat Torva? Towers cannot swim. Let's play!"])
+
+[sub_resource type="Resource" id="Later"]
+script = ExtResource("dialogue")
+pages = Array[String](["MARISOL: May the wind always be behind your pieces!"])
+
+[sub_resource type="Resource" id="Won"]
+script = ExtResource("dialogue")
+pages = Array[String](["MARISOL: The storm is over, and you still stand!", "Take the BISHOP BADGE. You have earned it."])
+
+[sub_resource type="Resource" id="NotWon"]
+script = ExtResource("dialogue")
+pages = Array[String](["MARISOL: The sea is patient, and so am I. Come back when you are ready!"])
+
+[sub_resource type="Resource" id="Reward"]
+script = ExtResource("reward")
+min_money = 1000
+max_money = 1400
+item = ExtResource("badge")
+cosmetic_chance = 100
+
+[sub_resource type="Resource" id="Challenge"]
+script = ExtResource("choice")
+opponent = ExtResource("opponent")
+won = SubResource("Won")
+not_won = SubResource("NotWon")
+win_step = &"beat_marisol"
+reward = SubResource("Reward")
+
+[resource]
+script = ExtResource("trainer")
+image = ExtResource("image")
+dialogue = SubResource("Hello")
+later_dialogue = SubResource("Later")
+later_step = &"beat_marisol"
+challenge = SubResource("Challenge")

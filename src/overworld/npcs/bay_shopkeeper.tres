@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="NpcData" format=3]
+
+[ext_resource type="Script" path="res://src/overworld/npc_data.gd" id="npc"]
+[ext_resource type="Texture2D" path="res://assets/characters/shopkeeper.png" id="image"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue.gd" id="dialogue"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue_choice.gd" id="choice"]
+[ext_resource type="Resource" path="res://src/shop/bishops_bay.tres" id="stock"]
+
+[sub_resource type="Resource" id="Yes"]
+script = ExtResource("choice")
+label = "YES"
+shop = ExtResource("stock")
+
+[sub_resource type="Resource" id="No"]
+script = ExtResource("choice")
+label = "NO"
+
+[sub_resource type="Resource" id="Text"]
+script = ExtResource("dialogue")
+pages = Array[String](["Fresh from the ship! Do you want to see my goods?"])
+choices = Array[ExtResource("choice")]([SubResource("Yes"), SubResource("No")])
+
+[resource]
+script = ExtResource("npc")
+image = ExtResource("image")
+dialogue = SubResource("Text")
