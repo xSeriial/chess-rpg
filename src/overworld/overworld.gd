@@ -18,6 +18,8 @@ const MAPS_DIR := "res://src/overworld/maps/"
 ## These two can be set before the overworld enters the tree. Without a save a new game starts.
 var save_file := SaveFile.new()
 var save: SaveGame
+## Can be replaced before the player opens the menu.
+var buttons := ButtonSettings.new()
 
 var _map: OverworldMap
 var _progress := StoryProgress.new()
@@ -31,13 +33,16 @@ var _is_own_save := false
 @onready var _bag: Bag = $Bag
 @onready var _shop: Shop = $Shop
 @onready var _world_map: WorldMap = $WorldMap
+@onready var _button_screen: ButtonScreen = $ButtonScreen
 
 
 func _ready() -> void:
 	_start_menu.closed.connect(_continue_map)
 	_start_menu.save_chosen.connect(_on_save_chosen)
 	_start_menu.bag_chosen.connect(_on_bag_chosen)
+	_start_menu.buttons_chosen.connect(_on_buttons_chosen)
 	_bag.closed.connect(_start_menu.open)
+	_button_screen.closed.connect(_start_menu.open)
 	_shop.closed.connect(_continue_map)
 	_world_map.closed.connect(_continue_map)
 	if save:
@@ -186,6 +191,10 @@ func _continue_map() -> void:
 
 func _on_bag_chosen() -> void:
 	_bag.open(_inventory)
+
+
+func _on_buttons_chosen() -> void:
+	_button_screen.open(buttons)
 
 
 func _on_save_chosen() -> void:

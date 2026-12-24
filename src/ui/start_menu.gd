@@ -5,8 +5,9 @@ extends CanvasLayer
 signal closed
 signal bag_chosen
 signal save_chosen
+signal buttons_chosen
 
-const ENTRIES: Array[String] = ["BAG", "SAVE", "EXIT"]
+const ENTRIES: Array[String] = ["BAG", "SAVE", "BUTTONS", "EXIT"]
 const SCREEN_WIDTH := 240
 
 @onready var _list: ChoiceList = $List
@@ -31,6 +32,8 @@ func _unhandled_input(event: InputEvent) -> void:
 					bag_chosen.emit()
 				"SAVE":
 					save_chosen.emit()
+				"BUTTONS":
+					buttons_chosen.emit()
 				_:
 					closed.emit()
 			return

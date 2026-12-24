@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://src/ui/item_screen.tscn" id="1"]
+[ext_resource type="Script" path="res://src/ui/button_screen.gd" id="2"]
+
+[node name="ButtonScreen" instance=ExtResource("1")]
+script = ExtResource("2")
+press_text = "New button for {button}?\nESCAPE: CANCEL"
+change_text = "A: CHANGE\nB: BACK"
+reset_text = "Use the buttons of a new\ngame again."
+
+[node name="Title" parent="Header" index="0"]
+text = "BUTTONS"

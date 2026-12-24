@@ -60,4 +60,6 @@ The game uses its own engine, written in GDScript on top of the rules in `src/ch
 5. **Championship.** The final competition against the best chess player.
 
 ## Saving
+The player picks keys and gamepad buttons in the start menu. They are a setting of the device, like the language, and not part of the saved game.
+
 The player saves in the start menu, and there is one saved game. Saves of old versions must keep working while the story and the world grow. The rules for this are in [SAVES.md](SAVES.md).
