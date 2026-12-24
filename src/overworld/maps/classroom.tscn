@@ -9,6 +9,11 @@
 [ext_resource type="Resource" path="res://src/overworld/npcs/teacher.tres" id="teacher"]
 [ext_resource type="Resource" path="res://src/overworld/npcs/student_front.tres" id="student_front"]
 [ext_resource type="Resource" path="res://src/overworld/npcs/student_back.tres" id="student_back"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue.gd" id="dialogue"]
+
+[sub_resource type="Resource" id="ClubLocked"]
+script = ExtResource("dialogue")
+pages = Array[String](["The door to the chess club. It opens after today's class."])
 
 [node name="Classroom" type="Node2D"]
 script = ExtResource("map")
@@ -18,7 +23,7 @@ tile_map_data = PackedByteArray("AAAAAAAAAQAAAAAAAAABAAAAAQAAAAAAAAACAAAAAQAAAAA
 tile_set = ExtResource("tiles")
 
 [node name="Objects" type="TileMapLayer" parent="."]
-tile_map_data = PackedByteArray("AAAAAAAAAQACAAAAAAABAAAAAQACAAAAAAACAAAAAQADAAAAAAADAAAAAQACAAAAAAAEAAAAAQACAAAAAAAFAAAAAQACAAAAAAAGAAAAAQACAAAAAAAHAAAAAQACAAAAAAAIAAAAAQADAAAAAAAJAAAAAQACAAAAAAAKAAAAAQACAAAAAAAAAAEAAQAFAAAAAAABAAEAAQAFAAAAAAAJAAEAAQAFAAAAAAAKAAEAAQAFAAAAAAABAAQAAQAEAAAAAAACAAQAAQAEAAAAAAAIAAQAAQAEAAAAAAAJAAQAAQAEAAAAAAABAAYAAQAEAAAAAAACAAYAAQAEAAAAAAAIAAYAAQAEAAAAAAAJAAYAAQAEAAAAAAAAAAgAAQAHAAAAAAAKAAgAAQAHAAAAAAA=")
+tile_map_data = PackedByteArray("AAAAAAAAAQACAAAAAAABAAAAAQACAAAAAAACAAAAAQADAAAAAAADAAAAAQACAAAAAAAEAAAAAQACAAAAAAAFAAAAAQACAAAAAAAGAAAAAQACAAAAAAAHAAAAAAAGAAAAAAAIAAAAAQADAAAAAAAJAAAAAQACAAAAAAAKAAAAAQACAAAAAAAAAAEAAQAFAAAAAAABAAEAAQAFAAAAAAAJAAEAAQAFAAAAAAAKAAEAAQAFAAAAAAABAAQAAQAEAAAAAAACAAQAAQAEAAAAAAAIAAQAAQAEAAAAAAAJAAQAAQAEAAAAAAABAAYAAQAEAAAAAAACAAYAAQAEAAAAAAAIAAYAAQAEAAAAAAAJAAYAAQAEAAAAAAAAAAgAAQAHAAAAAAAKAAgAAQAHAAAAAAA=")
 tile_set = ExtResource("tiles")
 
 [node name="Player" parent="." instance=ExtResource("player")]
@@ -44,5 +49,13 @@ script = ExtResource("door")
 target_map = "res://src/overworld/maps/home_town.tscn"
 target_door = &"SchoolDoor"
 exit_facing = 1
+
+[node name="ClubDoor" type="Marker2D" parent="."]
+position = Vector2(112, 0)
+script = ExtResource("door")
+target_map = "res://src/overworld/maps/chess_club.tscn"
+target_door = &"Exit"
+open_step = &"class_passed"
+locked_dialogue = SubResource("ClubLocked")
 
 [node name="DialogueBox" parent="." instance=ExtResource("box")]

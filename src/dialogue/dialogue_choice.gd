@@ -15,5 +15,9 @@ extends Resource
 @export var not_won: Dialogue
 ## The step of the story that a win completes.
 @export var win_step: StringName
+## The step of the story that any end of the game completes.
+@export var played_step: StringName
 ## A teacher asks questions from one of these classes, picked at random.
 @export var classes: Array[SchoolClass] = []
+## The player sleeps until the next day.
+@export var is_sleep := false

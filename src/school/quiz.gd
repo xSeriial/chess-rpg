@@ -3,8 +3,6 @@ extends RefCounted
 ## A few questions from a class, one after the other. A wrong answer repeats the question.
 
 const LENGTH := 3
-## The step of the story that a passed quiz completes.
-const PASSED_STEP := &"class_passed"
 
 var _subject := ""
 var _questions: Array[QuizQuestion] = []

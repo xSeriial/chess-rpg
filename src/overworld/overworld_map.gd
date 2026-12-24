@@ -9,17 +9,23 @@ signal door_entered(door: Door)
 signal menu_requested
 ## The player agreed to a game of chess and the dialogue is over.
 signal battle_requested(choice: DialogueChoice)
+## The player went to bed and the dialogue is over.
+signal sleep_requested
 
 const SOLID := "solid"
 
 ## Opens by itself when a new game starts on this map.
 @export var intro: Dialogue
+## Opens when the player wakes up on this map. {day} stands for the number of the day.
+@export var morning: Dialogue
 
 ## Must be set before the map enters the tree if it should outlive the map.
 var progress := StoryProgress.new()
 
 ## Set when a battle follows the dialogue.
 var _battle_choice: DialogueChoice
+## Set when the player goes to bed after the dialogue.
+var _is_sleepy := false
 ## Set while a teacher asks questions.
 var _quiz: Quiz
 var _random := RandomNumberGenerator.new()
@@ -53,11 +59,20 @@ func start_intro() -> void:
 
 ## Call this when the player is back from the battle that the choice led to.
 func finish_battle(choice: DialogueChoice, player_won: bool) -> void:
+	if choice.played_step:
+		progress.complete(choice.played_step)
 	if player_won and choice.win_step:
 		progress.complete(choice.win_step)
 	var reaction := choice.won if player_won else choice.not_won
 	if reaction:
 		_talk(reaction)
+
+
+func wake_up() -> void:
+	var dialogue := Dialogue.new()
+	for page in morning.pages:
+		dialogue.pages.append(page.format({"day": progress.day}))
+	_talk(dialogue)
 
 
 ## Blocked are cells without any tile, with a solid tile on any layer, or with a building, NPC or
@@ -125,12 +140,14 @@ func _on_choice_chosen(choice: DialogueChoice) -> void:
 		_dialogue_box.open(_quiz.answer(choice))
 		if _quiz.is_passed():
 			_quiz = null
-			progress.complete(Quiz.PASSED_STEP)
+			progress.complete(StoryProgress.CLASS_STEP)
 	elif choice.classes:
 		_quiz = Quiz.new(choice.classes[_random.randi() % choice.classes.size()], _random)
 		_dialogue_box.open(_quiz.start())
 	elif choice.opponent:
 		_battle_choice = choice
+	elif choice.is_sleep:
+		_is_sleepy = true
 
 
 func _on_dialogue_finished() -> void:
@@ -139,3 +156,6 @@ func _on_dialogue_finished() -> void:
 		var choice := _battle_choice
 		_battle_choice = null
 		battle_requested.emit(choice)
+	elif _is_sleepy:
+		_is_sleepy = false
+		sleep_requested.emit()

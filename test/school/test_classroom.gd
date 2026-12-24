@@ -36,10 +36,10 @@ func test_a_class_ends_after_three_right_answers() -> void:
 	_talk_until_the_choice()
 	_press(&"button_a")
 	for i in Quiz.LENGTH:
-		assert_false(map.progress.is_complete(Quiz.PASSED_STEP))
+		assert_false(map.progress.is_complete(StoryProgress.CLASS_STEP))
 		_talk_until_the_choice()
 		_pick(true)
-	assert_true(map.progress.is_complete(Quiz.PASSED_STEP))
+	assert_true(map.progress.is_complete(StoryProgress.CLASS_STEP))
 	assert_true(_box.visible, "the teacher says that the class is passed")
 	assert_true(_player.is_busy)
 	for i in 20:
@@ -79,7 +79,7 @@ func test_the_player_can_come_back_later() -> void:
 	_press(&"button_a")
 	assert_false(_box.visible)
 	assert_false(_player.is_busy)
-	assert_false(map.progress.is_complete(Quiz.PASSED_STEP))
+	assert_false(map.progress.is_complete(StoryProgress.CLASS_STEP))
 
 
 ## Picks the right or a wrong answer to the question on the screen.
