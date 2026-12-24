@@ -3,8 +3,9 @@ extends CanvasLayer
 ## Menu in the top right corner of the overworld.
 
 signal closed
+signal save_chosen
 
-const ENTRIES: Array[String] = ["EXIT"]
+const ENTRIES: Array[String] = ["SAVE", "EXIT"]
 const SCREEN_WIDTH := 240
 
 @onready var _list: ChoiceList = $List
@@ -23,5 +24,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		if Input.is_action_just_pressed_by_event(action, event):
 			get_viewport().set_input_as_handled()
 			hide()
-			closed.emit()
+			if action == &"button_a" and ENTRIES[_list.selected] == "SAVE":
+				save_chosen.emit()
+			else:
+				closed.emit()
 			return

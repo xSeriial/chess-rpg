@@ -5,6 +5,9 @@ extends Node
 const PICTURE_SIZE := Vector2i(240, 160)
 const OVERWORLD: PackedScene = preload("res://src/overworld/overworld.tscn")
 
+## Can be replaced before the game enters the tree.
+var save_file := SaveFile.new()
+
 @onready var _picture: SubViewportContainer = $Picture
 @onready var _screen: SubViewport = $Picture/Screen
 @onready var _title: TitleScreen = $Picture/Screen/TitleScreen
@@ -12,6 +15,7 @@ const OVERWORLD: PackedScene = preload("res://src/overworld/overworld.tscn")
 
 
 func _ready() -> void:
+	_title.has_save = save_file.exists()
 	_title.start_pressed.connect(_on_start_pressed, CONNECT_ONE_SHOT)
 	get_window().size_changed.connect(_on_size_changed)
 	_on_size_changed()
@@ -39,6 +43,10 @@ func _on_size_changed() -> void:
 	arrange(pixels)
 
 
-func _on_start_pressed() -> void:
+func _on_start_pressed(is_continued: bool) -> void:
 	_title.queue_free()
-	_screen.add_child(OVERWORLD.instantiate())
+	var overworld: Overworld = OVERWORLD.instantiate()
+	overworld.save_file = save_file
+	if is_continued:
+		overworld.save = save_file.read()
+	_screen.add_child(overworld)

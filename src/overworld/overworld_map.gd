@@ -13,6 +13,8 @@ signal battle_requested(choice: DialogueChoice)
 signal lesson_requested(choice: DialogueChoice)
 ## The player went to bed and the dialogue is over.
 signal sleep_requested
+## The player agreed to save and the dialogue is over.
+signal save_requested
 
 const SOLID := "solid"
 
@@ -30,6 +32,7 @@ var _battle_choice: DialogueChoice
 var _lesson_choice: DialogueChoice
 ## Set when the player goes to bed after the dialogue.
 var _is_sleepy := false
+var _is_saving := false
 ## Set while a teacher asks questions.
 var _quiz: Quiz
 var _random := RandomNumberGenerator.new()
@@ -58,9 +61,23 @@ func leave_door(door_name: StringName) -> void:
 	_player.enter(door.cell() + direction, is_blocked, direction)
 
 
+## Puts the player back to a saved place. Maps change, so a place that is blocked now is ignored.
+func return_player(cell: Vector2i, facing: Vector2i) -> void:
+	if not is_blocked(cell) and _find_door(cell) == null:
+		_player.enter(cell, is_blocked, facing)
+
+
+func player_cell() -> Vector2i:
+	return _player.cell()
+
+
+func player_facing() -> Vector2i:
+	return _player.facing()
+
+
 func start_intro() -> void:
 	if intro:
-		_talk(intro)
+		talk(intro)
 
 
 ## Call this when the player is back from the battle that the choice led to.
@@ -71,11 +88,11 @@ func finish_battle(choice: DialogueChoice, player_won: bool) -> void:
 		progress.complete(choice.win_step)
 	var reaction := choice.won if player_won else choice.not_won
 	if reaction:
-		_talk(reaction)
+		talk(reaction)
 
 
 func wake_up() -> void:
-	_talk(morning.filled({"day": progress.day}))
+	talk(morning.filled({"day": progress.day}))
 
 
 ## Blocked are cells without any tile, with a solid tile on any layer, or with a building, NPC or
@@ -134,14 +151,15 @@ func _on_player_stepped(cell: Vector2i) -> void:
 func _on_player_interacted(cell: Vector2i, facing: Vector2i) -> void:
 	var interactable := _find_interactable(cell)
 	if interactable:
-		_talk(interactable.interact(facing, progress))
+		talk(interactable.interact(facing, progress))
 		return
 	var door := _find_door(cell)
 	if door and door.is_locked(progress) and door.locked_dialogue:
-		_talk(door.locked_dialogue)
+		talk(door.locked_dialogue)
 
 
-func _talk(dialogue: Dialogue) -> void:
+## Shows a text. The player stands still until it is over.
+func talk(dialogue: Dialogue) -> void:
 	_player.is_busy = true
 	_dialogue_box.open(dialogue)
 
@@ -161,6 +179,8 @@ func _on_choice_chosen(choice: DialogueChoice) -> void:
 		_lesson_choice = choice
 	elif choice.is_sleep:
 		_is_sleepy = true
+	elif choice.is_save:
+		_is_saving = true
 
 
 func _on_dialogue_finished() -> void:
@@ -176,3 +196,6 @@ func _on_dialogue_finished() -> void:
 	elif _is_sleepy:
 		_is_sleepy = false
 		sleep_requested.emit()
+	elif _is_saving:
+		_is_saving = false
+		save_requested.emit()

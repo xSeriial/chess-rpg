@@ -46,5 +46,8 @@ The game uses its own engine, written in GDScript on top of the rules in `src/ch
 4. **Journey.** Trainers, cities and arenas.
 5. **Championship.** The final competition against the best chess player.
 
+## Saving
+The player saves in the start menu, and there is one saved game. Saves of old versions must keep working while the story and the world grow. The rules for this are in [SAVES.md](SAVES.md).
+
 ## Open questions
 - What exactly does a drawback do: take back the move, or give the opponent a handicap?

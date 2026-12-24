@@ -7,10 +7,22 @@ const BATTLE: PackedScene = preload("res://src/chess/battle.tscn")
 const LESSON: PackedScene = preload("res://src/chess/lesson.tscn")
 const PUZZLE: PackedScene = preload("res://src/chess/puzzle.tscn")
 
+const MAPS_DIR := "res://src/overworld/maps/"
+
 @export_file("*.tscn") var first_map: String
+@export var saved: Dialogue
+@export var not_saved: Dialogue
+## Asks before another saved game is replaced.
+@export var replace_save: Dialogue
+
+## These two can be set before the overworld enters the tree. Without a save a new game starts.
+var save_file := SaveFile.new()
+var save: SaveGame
 
 var _map: OverworldMap
 var _progress := StoryProgress.new()
+## True if the save file belongs to this game.
+var _is_own_save := false
 
 @onready var _fade: Fade = $Fade
 @onready var _wipe: BattleWipe = $BattleWipe
@@ -19,8 +31,23 @@ var _progress := StoryProgress.new()
 
 func _ready() -> void:
 	_start_menu.closed.connect(_on_start_menu_closed)
-	_show_map(first_map)
-	_map.start_intro()
+	_start_menu.save_chosen.connect(_on_save_chosen)
+	if save:
+		_continue_game()
+	else:
+		_show_map(first_map)
+		_map.start_intro()
+
+
+func _continue_game() -> void:
+	_is_own_save = true
+	_progress = save.progress
+	var path := MAPS_DIR + save.map + ".tscn"
+	if save.map.is_valid_filename() and ResourceLoader.exists(path):
+		_show_map(path)
+		_map.return_player(save.cell, save.facing)
+	else:
+		_show_map(first_map)
 
 
 func _show_map(path: String) -> void:
@@ -35,6 +62,7 @@ func _show_map(path: String) -> void:
 	_map.battle_requested.connect(_on_battle_requested)
 	_map.lesson_requested.connect(_on_lesson_requested)
 	_map.sleep_requested.connect(_on_sleep_requested)
+	_map.save_requested.connect(_save_game)
 	add_child(_map)
 
 
@@ -123,3 +151,22 @@ func _on_menu_requested() -> void:
 
 func _on_start_menu_closed() -> void:
 	_map.process_mode = Node.PROCESS_MODE_INHERIT
+
+
+func _on_save_chosen() -> void:
+	_map.process_mode = Node.PROCESS_MODE_INHERIT
+	if _is_own_save or not save_file.exists():
+		_save_game()
+	else:
+		_map.talk(replace_save)
+
+
+func _save_game() -> void:
+	var new_save := SaveGame.new()
+	new_save.map = _map.scene_file_path.get_file().get_basename()
+	new_save.cell = _map.player_cell()
+	new_save.facing = _map.player_facing()
+	new_save.progress = _progress
+	var is_saved := save_file.write(new_save)
+	_is_own_save = _is_own_save or is_saved
+	_map.talk(saved if is_saved else not_saved)
