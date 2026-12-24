@@ -68,6 +68,44 @@ func test_works_again_after_a_restart_and_in_another_window() -> void:
 	assert_eq(_rect(A), rect)
 
 
+func test_a_moved_button_keeps_its_place_in_other_windows() -> void:
+	const L := &"button_l"
+	_main.arrange(Vector2i(480, 190))
+	_drag(_rect(L).get_center(), Vector2(60, 30))
+	var place := Vector2(_rect(L).get_center()) / Vector2(480, 190)
+	for window: Vector2i in [Vector2i(355, 160), Vector2i(400, 180), Vector2i(256, 192)]:
+		_main.arrange(window)
+		_assert_all_apart(window)
+		var center := Vector2(_rect(L).get_center())
+		assert_lt(center.distance_to(place * Vector2(window)), 2.0, str(window))
+
+
+func test_a_button_without_space_does_not_move_the_others() -> void:
+	var settings := _main.touch_settings
+	settings.centers = {&"button_l": Vector2(0.5, 0.5), A: Vector2(0.1, 0.65)}
+	settings.factors = {&"button_l": 2, A: 1}
+	var first := TouchLayout.new(WINDOW, Rect2i(80, 10, 240, 160)).rects
+	_main.arrange(WINDOW)
+	assert_eq(_rect(&"button_l"), Rect2i(152, 74, 96, 32))
+	assert_eq(_rect(A), first[A], "the pad is there")
+
+
+func test_a_refused_change_is_not_stored() -> void:
+	_tap(_rect(A).get_center())
+	assert_false(FileAccess.file_exists(PATH), "B is too near")
+	_drag(_rect(A).get_center(), Vector2(-40, -60))
+	assert_eq(_main.touch_settings.centers.keys(), [A])
+
+
+func test_a_key_during_a_drag_keeps_the_change() -> void:
+	_touch(_rect(A).get_center(), true)
+	var event := InputEventScreenDrag.new()
+	event.position = _rect(A).get_center() + Vector2i(-40, -60)
+	_send(event)
+	_editor.close()
+	assert_eq(_main.touch_settings.centers.keys(), [A])
+
+
 func test_reset_brings_back_the_first_layout() -> void:
 	var first := _controls.layout().rects.duplicate()
 	_drag(_rect(A).get_center(), Vector2(-40, -60))
