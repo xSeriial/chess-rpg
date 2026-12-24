@@ -11,6 +11,7 @@ func before_each() -> void:
 	_main = load(SCENE).instantiate()
 	# The real saved game must not matter.
 	_main.save_file = SaveFile.new("user://no_save.json")
+	_main.language = GameLanguage.new("user://no_such_folder/settings.cfg")
 	add_child_autofree(_main)
 	_main.arrange(WINDOW)
 	_screen = _main.get_node("Picture/Screen")
@@ -55,6 +56,7 @@ func test_pressing_start_twice_begins_one_game() -> void:
 func test_touch_starts_the_game_and_opens_the_menu() -> void:
 	(_main.get_node("TouchControls") as TouchControls).show()
 	_tap(&"button_start")
+	_tap(&"button_a")
 	var overworld := _screen.get_child(-1) as Overworld
 	assert_not_null(overworld)
 	await wait_process_frames(2)
