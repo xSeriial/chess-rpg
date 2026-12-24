@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://src/chess/lesson.tscn" id="1"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue.gd" id="2"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue_choice.gd" id="3"]
+
+[sub_resource type="Resource" id="intro"]
+script = ExtResource("2")
+pages = Array[String](["{topic}"])
+
+[sub_resource type="Resource" id="wrong_move"]
+script = ExtResource("2")
+pages = Array[String](["That does not work. Try something else!"])
+
+[sub_resource type="Resource" id="done"]
+script = ExtResource("2")
+pages = Array[String](["Solved! That was the right idea."])
+
+[sub_resource type="Resource" id="no"]
+script = ExtResource("3")
+label = "NO"
+
+[sub_resource type="Resource" id="yes"]
+script = ExtResource("3")
+label = "YES"
+
+[sub_resource type="Resource" id="stop"]
+script = ExtResource("2")
+pages = Array[String](["Do you want to leave the puzzle?"])
+choices = Array[ExtResource("3")]([SubResource("no"), SubResource("yes")])
+
+[node name="ChessPuzzle" instance=ExtResource("1")]
+is_puzzle = true
+intro = SubResource("intro")
+wrong_move = SubResource("wrong_move")
+done = SubResource("done")
+stop = SubResource("stop")
+
+[node name="Text" parent="Status" index="0"]
+text = "PUZZLE"

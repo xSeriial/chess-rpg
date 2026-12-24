@@ -9,8 +9,8 @@ signal door_entered(door: Door)
 signal menu_requested
 ## The player agreed to a game of chess and the dialogue is over.
 signal battle_requested(choice: DialogueChoice)
-## The player asked for a lesson and the dialogue is over.
-signal lesson_requested(lesson: LessonPlan)
+## The player asked for a lesson or puzzle and the dialogue is over.
+signal lesson_requested(choice: DialogueChoice)
 ## The player went to bed and the dialogue is over.
 signal sleep_requested
 
@@ -26,8 +26,8 @@ var progress := StoryProgress.new()
 
 ## Set when a battle follows the dialogue.
 var _battle_choice: DialogueChoice
-## Set when a lesson follows the dialogue.
-var _lesson: LessonPlan
+## Set when a lesson or puzzle follows the dialogue.
+var _lesson_choice: DialogueChoice
 ## Set when the player goes to bed after the dialogue.
 var _is_sleepy := false
 ## Set while a teacher asks questions.
@@ -44,8 +44,8 @@ func _ready() -> void:
 	_player.interacted.connect(_on_player_interacted)
 	_player.stepped.connect(_on_player_stepped)
 	_player.menu_requested.connect(menu_requested.emit)
-	progress.changed.connect(_show_people)
-	_show_people()
+	progress.changed.connect(_show_everyone_present)
+	_show_everyone_present()
 	_dialogue_box.chosen.connect(_on_choice_chosen)
 	_dialogue_box.finished.connect(_on_dialogue_finished)
 	_player.enter(Vector2i(_player.position) / GridWalker.TILE_SIZE, is_blocked)
@@ -109,12 +109,12 @@ func _find_interactable(cell: Vector2i) -> Interactable:
 	return null
 
 
-## Hides everyone who appears later in the story.
-func _show_people() -> void:
+## Hides everyone and everything that appears later in the story.
+func _show_everyone_present() -> void:
 	for child in get_children():
-		var npc := child as Npc
-		if npc:
-			npc.visible = npc.is_present(progress)
+		var interactable := child as Interactable
+		if interactable:
+			interactable.visible = interactable.is_present(progress)
 
 
 func _find_door(cell: Vector2i) -> Door:
@@ -158,7 +158,7 @@ func _on_choice_chosen(choice: DialogueChoice) -> void:
 	elif choice.opponent:
 		_battle_choice = choice
 	elif choice.lesson:
-		_lesson = choice.lesson
+		_lesson_choice = choice
 	elif choice.is_sleep:
 		_is_sleepy = true
 
@@ -169,10 +169,10 @@ func _on_dialogue_finished() -> void:
 		var choice := _battle_choice
 		_battle_choice = null
 		battle_requested.emit(choice)
-	elif _lesson:
-		var lesson := _lesson
-		_lesson = null
-		lesson_requested.emit(lesson)
+	elif _lesson_choice:
+		var choice := _lesson_choice
+		_lesson_choice = null
+		lesson_requested.emit(choice)
 	elif _is_sleepy:
 		_is_sleepy = false
 		sleep_requested.emit()

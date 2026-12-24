@@ -5,6 +5,7 @@ extends Node
 
 const BATTLE: PackedScene = preload("res://src/chess/battle.tscn")
 const LESSON: PackedScene = preload("res://src/chess/lesson.tscn")
+const PUZZLE: PackedScene = preload("res://src/chess/puzzle.tscn")
 
 @export_file("*.tscn") var first_map: String
 
@@ -64,12 +65,19 @@ func _on_battle_finished(player_won: bool, battle: ChessBattle, choice: Dialogue
 	_map.finish_battle(choice, player_won)
 
 
-func _on_lesson_requested(plan: LessonPlan) -> void:
+func _on_lesson_requested(choice: DialogueChoice) -> void:
 	await _cover_map()
-	var lesson: ChessLesson = LESSON.instantiate()
-	lesson.lesson = plan
-	lesson.finished.connect(_close_screen.bind(lesson))
+	var scene := PUZZLE if choice.lesson is PuzzleChallenge else LESSON
+	var lesson: ChessLesson = scene.instantiate()
+	lesson.lesson = choice.lesson
+	lesson.finished.connect(_on_lesson_finished.bind(lesson, choice))
 	_open_screen(lesson)
+
+
+func _on_lesson_finished(is_complete: bool, lesson: ChessLesson, choice: DialogueChoice) -> void:
+	await _close_screen(lesson)
+	if is_complete and choice.win_step:
+		_progress.complete(choice.win_step)
 
 
 func _cover_map() -> void:

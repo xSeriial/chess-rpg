@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="PuzzleChallenge" format=3]
+
+[ext_resource type="Script" path="res://src/chess/puzzle_challenge.gd" id="1"]
+[ext_resource type="Script" path="res://src/chess/puzzle.gd" id="2"]
+
+[sub_resource type="Resource" id="Puzzle"]
+script = ExtResource("2")
+fen = "2kr4/pp1n4/2p5/8/5B2/5Q2/4BPPP/6K1 w - - 0 1"
+moves = "f3c6 b7c6 e2a6"
+
+[resource]
+script = ExtResource("1")
+task = "White to move. Checkmate in 2 moves!"
+puzzle = SubResource("Puzzle")

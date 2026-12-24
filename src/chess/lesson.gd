@@ -1,16 +1,17 @@
 class_name ChessLesson
 extends CanvasLayer
 ## A teacher plays an example move by move. Then the player repeats the moves of their side, and
-## solves the exercises.
+## solves the exercises. A puzzle has no example, and nobody helps after a wrong move.
 
 ## The lesson is over or was stopped.
-signal finished
+signal finished(is_complete: bool)
 
 enum State { TALKING, WAITING, SLIDING, CHOOSING }
 
 ## A short break before the teacher moves a piece.
 const WAITING_TICKS := 20
 
+@export var is_puzzle := false
 ## {topic} stands for the name of the opening or pattern in all texts.
 @export var intro: Dialogue
 @export var your_turn: Dialogue
@@ -34,6 +35,7 @@ var _move: ChessMove
 var _index := 0
 var _is_praised := false
 var _is_over := false
+var _is_complete := false
 var _ticks := 0
 var _input: BoardInput
 ## The text in the box, and the one that comes back when the player does not stop the lesson.
@@ -50,7 +52,7 @@ func _ready() -> void:
 	_view.slid.connect(_on_slid)
 	_box.chosen.connect(_on_chosen)
 	_box.finished.connect(_on_dialogue_finished)
-	_start_round(0)
+	_start_round(1 if is_puzzle else 0)
 	_talk(intro)
 
 
@@ -101,7 +103,11 @@ func _next_turn() -> void:
 func _end_round() -> void:
 	if _round == lesson.exercises.size() + 1:
 		_is_over = true
-		_talk(done, [lesson.tip])
+		_is_complete = true
+		var tips: Array[String] = []
+		if lesson.tip:
+			tips.append(lesson.tip)
+		_talk(done, tips)
 	elif _round > 0 and not _is_praised:
 		_is_praised = true
 		_talk(solved)
@@ -134,9 +140,12 @@ func _on_move_chosen(move: ChessMove) -> void:
 	if _puzzle.is_right(_game, _index, move):
 		_play(move)
 		return
-	var right_piece := _puzzle.solution()[_index].from
-	_view.cursor = right_piece
-	_input.pick(right_piece)
+	if is_puzzle:
+		_input.pick(ChessBoard.NO_SQUARE)
+	else:
+		var right_piece := _puzzle.solution()[_index].from
+		_view.cursor = right_piece
+		_input.pick(right_piece)
 	_talk(wrong_move)
 
 
@@ -162,7 +171,7 @@ func _on_chosen(choice: DialogueChoice) -> void:
 
 func _on_dialogue_finished() -> void:
 	if _is_over:
-		finished.emit()
+		finished.emit(_is_complete)
 	elif _interrupted:
 		_dialogue = _interrupted
 		_interrupted = null

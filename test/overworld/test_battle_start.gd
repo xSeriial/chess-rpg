@@ -72,11 +72,25 @@ func test_a_lesson_covers_the_map_until_it_is_over() -> void:
 	assert_not_null(lesson)
 	assert_eq(lesson.lesson, choice.lesson)
 	assert_true(lesson.can_process())
-	lesson.finished.emit()
+	lesson.finished.emit(false)
 	simulate(_overworld.get_node("Fade"), Fade.STEPS * 2, 0.0, true)
 	assert_true(lesson.is_queued_for_deletion())
 	assert_true(_map.can_process())
 	assert_false(_player.is_busy)
+
+
+func test_only_a_solved_puzzle_is_remembered() -> void:
+	var choice := DialogueChoice.new()
+	choice.lesson = load("res://src/chess/puzzles/classroom.tres")
+	choice.win_step = &"solved"
+	for is_complete: bool in [false, true]:
+		_map.lesson_requested.emit(choice)
+		simulate(_wipe, WIPE * 2, 0.0, true)
+		var puzzle := _overworld.get_child(-1) as ChessLesson
+		assert_true(puzzle.is_puzzle)
+		puzzle.finished.emit(is_complete)
+		simulate(_overworld.get_node("Fade"), Fade.STEPS * 2, 0.0, true)
+		assert_eq(_map.progress.is_complete(&"solved"), is_complete)
 
 
 func test_a_battle_waits_for_the_rest_of_the_dialogue() -> void:
