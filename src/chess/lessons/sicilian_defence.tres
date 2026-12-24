@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="OpeningLesson" format=3]
+
+[ext_resource type="Script" path="res://src/chess/opening_lesson.gd" id="1"]
+[ext_resource type="Resource" path="res://src/chess/openings/sicilian_defence.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+opening = ExtResource("2")
+comments = Array[String](["White takes the centre.", "We fight for the square d4 from the side.", "White wants to push the queen's pawn.", "This keeps the white pawn away from e5.", "White opens the centre.", "We take. Now we have more pawns in the centre!", "The knight takes back.", "Our knight attacks the pawn on e4."])
+tip = "Your pawn has left the c-file. Put a rook there!"

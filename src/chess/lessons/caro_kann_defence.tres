@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="OpeningLesson" format=3]
+
+[ext_resource type="Script" path="res://src/chess/opening_lesson.gd" id="1"]
+[ext_resource type="Resource" path="res://src/chess/openings/caro_kann_defence.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+opening = ExtResource("2")
+comments = Array[String](["White takes the centre.", "A quiet step that prepares the next one.", "White takes even more space.", "We attack e4, and the pawn on c6 protects us.", "White protects the pawn with a knight.", "We trade the pawns.", "The knight takes back.", "Our bishop comes out and attacks the knight!"])
+tip = "Your bishop is already outside of the pawns. That makes your position easy to play."

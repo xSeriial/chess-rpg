@@ -19,5 +19,7 @@ extends Resource
 @export var played_step: StringName
 ## A teacher asks questions from one of these classes, picked at random.
 @export var classes: Array[SchoolClass] = []
+## A teacher shows this opening when the dialogue is over.
+@export var lesson: OpeningLesson
 ## The player sleeps until the next day.
 @export var is_sleep := false

@@ -1,9 +1,10 @@
 class_name Overworld
 extends Node
 ## Shows one map at a time and changes it when the player walks through a door.
-## The map stands still while the start menu is open or a chess battle covers it.
+## The map stands still while the start menu is open or a chess battle or lesson covers it.
 
 const BATTLE: PackedScene = preload("res://src/chess/battle.tscn")
+const LESSON: PackedScene = preload("res://src/chess/lesson.tscn")
 
 @export_file("*.tscn") var first_map: String
 
@@ -31,6 +32,7 @@ func _show_map(path: String) -> void:
 	_map.door_entered.connect(_on_door_entered)
 	_map.menu_requested.connect(_on_menu_requested)
 	_map.battle_requested.connect(_on_battle_requested)
+	_map.lesson_requested.connect(_on_lesson_requested)
 	_map.sleep_requested.connect(_on_sleep_requested)
 	add_child(_map)
 
@@ -50,28 +52,49 @@ func _on_door_entered(door: Door) -> void:
 
 
 func _on_battle_requested(choice: DialogueChoice) -> void:
-	_map.process_mode = Node.PROCESS_MODE_DISABLED
-	_wipe.cover()
-	await _wipe.finished
+	await _cover_map()
 	var battle: ChessBattle = BATTLE.instantiate()
 	battle.opponent = choice.opponent
 	battle.finished.connect(_on_battle_finished.bind(battle, choice))
-	battle.process_mode = Node.PROCESS_MODE_DISABLED
-	add_child(battle)
-	_wipe.uncover()
-	await _wipe.finished
-	battle.process_mode = Node.PROCESS_MODE_INHERIT
+	_open_screen(battle)
 
 
 func _on_battle_finished(player_won: bool, battle: ChessBattle, choice: DialogueChoice) -> void:
-	battle.process_mode = Node.PROCESS_MODE_DISABLED
+	await _close_screen(battle)
+	_map.finish_battle(choice, player_won)
+
+
+func _on_lesson_requested(opening_lesson: OpeningLesson) -> void:
+	await _cover_map()
+	var lesson: ChessLesson = LESSON.instantiate()
+	lesson.lesson = opening_lesson
+	lesson.finished.connect(_close_screen.bind(lesson))
+	_open_screen(lesson)
+
+
+func _cover_map() -> void:
+	_map.process_mode = Node.PROCESS_MODE_DISABLED
+	_wipe.cover()
+	await _wipe.finished
+
+
+## Shows a screen with a chess board in front of the covered map.
+func _open_screen(screen: Node) -> void:
+	screen.process_mode = Node.PROCESS_MODE_DISABLED
+	add_child(screen)
+	_wipe.uncover()
+	await _wipe.finished
+	screen.process_mode = Node.PROCESS_MODE_INHERIT
+
+
+func _close_screen(screen: Node) -> void:
+	screen.process_mode = Node.PROCESS_MODE_DISABLED
 	_fade.fade_out()
 	await _fade.finished
-	battle.queue_free()
+	screen.queue_free()
 	_fade.fade_in()
 	await _fade.finished
 	_map.process_mode = Node.PROCESS_MODE_INHERIT
-	_map.finish_battle(choice, player_won)
 
 
 func _on_sleep_requested() -> void:

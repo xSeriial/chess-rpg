@@ -17,6 +17,7 @@
 [ext_resource type="Script" path="res://src/dialogue/dialogue.gd" id="dialogue"]
 [ext_resource type="Resource" path="res://src/overworld/npcs/town_gardener.tres" id="gardener"]
 [ext_resource type="Resource" path="res://src/overworld/npcs/town_runner.tres" id="runner"]
+[ext_resource type="Resource" path="res://src/overworld/npcs/town_opening_teacher.tres" id="opening_teacher"]
 
 [sub_resource type="Resource" id="TownText"]
 script = ExtResource("dialogue")
@@ -130,5 +131,10 @@ start_facing = 2
 position = Vector2(240, 336)
 data = ExtResource("runner")
 start_facing = 1
+
+[node name="OpeningTeacher" parent="." instance=ExtResource("npc")]
+position = Vector2(336, 208)
+data = ExtResource("opening_teacher")
+appear_step = &"beat_pip"
 
 [node name="DialogueBox" parent="." instance=ExtResource("box")]
