@@ -40,7 +40,7 @@ func test_a_new_game_asks_before_it_replaces_a_save() -> void:
 	_open_game()
 	_press(&"button_start")
 	_press(&"pad_down")
-	_press(&"button_a")
+	_press(&"button_start")
 	_end_intro()
 	_choose_save()
 	_read_until_the_choice()

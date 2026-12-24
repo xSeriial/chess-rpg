@@ -4,6 +4,9 @@ extends RefCounted
 
 const DEFAULT_PATH := "user://save.json"
 
+## False in a browser that forgets everything when the page closes, e.g. in a private window.
+var is_persistent := OS.is_userfs_persistent()
+
 var _path: String
 
 
@@ -26,6 +29,8 @@ func read() -> SaveGame:
 
 ## Returns false if the game could not be saved. The old save is still there then.
 func write(save: SaveGame) -> bool:
+	if not is_persistent or _is_from_newer_version():
+		return false
 	var new_path := _path + ".new"
 	var file := FileAccess.open(new_path, FileAccess.WRITE)
 	if file == null:
@@ -38,6 +43,12 @@ func write(save: SaveGame) -> bool:
 	if _read_data(_path) and DirAccess.rename_absolute(_path, _backup_path()) != OK:
 		return false
 	return DirAccess.rename_absolute(new_path, _path) == OK
+
+
+## This version would drop what it does not know from the save.
+func _is_from_newer_version() -> bool:
+	var version: Variant = _read_data(_path).get("version")
+	return version is float and version > SaveGame.VERSION
 
 
 func _backup_path() -> String:

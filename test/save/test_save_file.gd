@@ -48,6 +48,21 @@ func test_says_when_saving_fails() -> void:
 	assert_false(SaveFile.new("user://no_such_folder/save.json").write(_save("home_town")))
 
 
+func test_fails_when_the_browser_does_not_keep_files() -> void:
+	assert_true(_file.is_persistent)
+	_file.is_persistent = false
+	assert_false(_file.write(_save("home_town")))
+	assert_false(_file.exists())
+
+
+func test_does_not_replace_a_save_of_a_newer_version() -> void:
+	var text := '{"version": %d, "map": "home_town", "new": 1}' % (SaveGame.VERSION + 1)
+	_store(PATH, text)
+	assert_eq(_file.read().map, "home_town")
+	assert_false(_file.write(_save("classroom")))
+	assert_eq(FileAccess.get_file_as_string(PATH), text)
+
+
 func test_missing_or_wrong_values_get_defaults() -> void:
 	for data: Dictionary in [
 		{"version": 1},

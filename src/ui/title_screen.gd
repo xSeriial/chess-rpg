@@ -15,7 +15,10 @@ var has_save := false
 
 func _unhandled_input(event: InputEvent) -> void:
 	if _list.visible:
-		if Input.is_action_just_pressed_by_event(&"button_a", event):
+		if (
+			Input.is_action_just_pressed_by_event(&"button_a", event)
+			or Input.is_action_just_pressed_by_event(&"button_start", event)
+		):
 			start_pressed.emit(_list.selected == 0)
 		elif Input.is_action_just_pressed_by_event(&"button_b", event):
 			_list.hide()
