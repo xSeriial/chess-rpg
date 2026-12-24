@@ -28,6 +28,12 @@ func test_never_covers_more_than_the_edge(window: Vector2i = use_parameters(WIND
 		assert_false(layout.rects[button].intersects(free), button)
 
 
+func test_tablets_have_the_flat_buttons_above_and_below_the_picture() -> void:
+	var rects := _layout(Vector2i(256, 192)).rects
+	for button in TouchControls.FLAT_BUTTONS:
+		assert_false(rects[button].intersects(Rect2i(8, 16, 240, 160)), button)
+
+
 func test_finds_the_nearest_button_in_reach() -> void:
 	var layout := _layout(Vector2i(400, 180))
 	for button in layout.rects:

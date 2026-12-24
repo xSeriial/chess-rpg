@@ -23,10 +23,12 @@ func _init(window: Vector2i, picture: Rect2i) -> void:
 	# Both sides are as wide as the D-pad and in the middle of the free space.
 	var left := maxi(0, (picture.position.x - PAD_SIZE) / 2)
 	var right := window.x - PAD_SIZE - left
-	var bottom := window.y - MARGIN - FLAT_SIZE.y
+	# Without enough space at the sides, the space above and below the picture counts.
+	var top := MARGIN if picture.position.x >= PAD_SIZE else 0
+	var bottom := window.y - top - FLAT_SIZE.y
 	var middle := bottom - 2 * REACH - PAD_SIZE
-	rects[&"button_l"] = Rect2i(Vector2i(left, MARGIN), FLAT_SIZE)
-	rects[&"button_r"] = Rect2i(Vector2i(right, MARGIN), FLAT_SIZE)
+	rects[&"button_l"] = Rect2i(Vector2i(left, top), FLAT_SIZE)
+	rects[&"button_r"] = Rect2i(Vector2i(right, top), FLAT_SIZE)
 	rects[PAD] = Rect2i(left, middle, PAD_SIZE, PAD_SIZE)
 	rects[&"button_a"] = Rect2i(right + ROUND_SIZE, middle + 4, ROUND_SIZE, ROUND_SIZE)
 	rects[&"button_b"] = Rect2i(right, middle + 20, ROUND_SIZE, ROUND_SIZE)
