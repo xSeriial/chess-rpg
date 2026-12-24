@@ -21,6 +21,8 @@ godot --path .
 | L / R | A / S | Shoulder buttons |
 | Start / Select | Enter / Backspace | Start / Back |
 
+Touch screens show all buttons beside the picture.
+
 ## Test
 ```bash
 ./run_tests.sh

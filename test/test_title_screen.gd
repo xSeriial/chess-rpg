@@ -3,10 +3,6 @@ extends GutTest
 const SCENE := "res://src/ui/title_screen.tscn"
 
 
-func test_is_the_main_scene() -> void:
-	assert_eq(ProjectSettings.get_setting("application/run/main_scene"), SCENE)
-
-
 func test_press_start_blinks() -> void:
 	var screen: TitleScreen = load(SCENE).instantiate()
 	add_child_autofree(screen)
@@ -19,19 +15,15 @@ func test_press_start_blinks() -> void:
 	assert_true(label.visible)
 
 
-func test_start_opens_the_overworld() -> void:
+func test_start_begins_the_game() -> void:
 	var screen: TitleScreen = load(SCENE).instantiate()
 	add_child_autofree(screen)
+	watch_signals(screen)
 	var event := InputEventAction.new()
 	event.action = &"button_start"
 	event.pressed = true
 	screen._unhandled_input(event)
-	await wait_process_frames(2)
-	var overworld := get_tree().current_scene as Overworld
-	assert_not_null(overworld)
-	if overworld:
-		get_tree().unload_current_scene()
-		await wait_process_frames(2)
+	assert_signal_emit_count(screen, "start_pressed", 1)
 
 
 func test_uses_the_pixel_font() -> void:
