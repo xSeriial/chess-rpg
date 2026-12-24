@@ -8,6 +8,7 @@ const BATTLE: PackedScene = preload("res://src/chess/battle.tscn")
 @export_file("*.tscn") var first_map: String
 
 var _map: OverworldMap
+var _progress := StoryProgress.new()
 
 @onready var _fade: Fade = $Fade
 @onready var _wipe: BattleWipe = $BattleWipe
@@ -17,6 +18,7 @@ var _map: OverworldMap
 func _ready() -> void:
 	_start_menu.closed.connect(_on_start_menu_closed)
 	_show_map(first_map)
+	_map.start_intro()
 
 
 func _show_map(path: String) -> void:
@@ -25,6 +27,7 @@ func _show_map(path: String) -> void:
 		remove_child(_map)
 		_map.queue_free()
 	_map = (load(path) as PackedScene).instantiate()
+	_map.progress = _progress
 	_map.door_entered.connect(_on_door_entered)
 	_map.menu_requested.connect(_on_menu_requested)
 	_map.battle_requested.connect(_on_battle_requested)
@@ -45,13 +48,13 @@ func _on_door_entered(door: Door) -> void:
 	_map.process_mode = Node.PROCESS_MODE_INHERIT
 
 
-func _on_battle_requested(opponent: ChessOpponent) -> void:
+func _on_battle_requested(choice: DialogueChoice) -> void:
 	_map.process_mode = Node.PROCESS_MODE_DISABLED
 	_wipe.cover()
 	await _wipe.finished
 	var battle: ChessBattle = BATTLE.instantiate()
-	battle.opponent = opponent
-	battle.finished.connect(_on_battle_finished.bind(battle))
+	battle.opponent = choice.opponent
+	battle.finished.connect(_on_battle_finished.bind(battle, choice))
 	battle.process_mode = Node.PROCESS_MODE_DISABLED
 	add_child(battle)
 	_wipe.uncover()
@@ -59,7 +62,7 @@ func _on_battle_requested(opponent: ChessOpponent) -> void:
 	battle.process_mode = Node.PROCESS_MODE_INHERIT
 
 
-func _on_battle_finished(battle: ChessBattle) -> void:
+func _on_battle_finished(player_won: bool, battle: ChessBattle, choice: DialogueChoice) -> void:
 	battle.process_mode = Node.PROCESS_MODE_DISABLED
 	_fade.fade_out()
 	await _fade.finished
@@ -67,6 +70,7 @@ func _on_battle_finished(battle: ChessBattle) -> void:
 	_fade.fade_in()
 	await _fade.finished
 	_map.process_mode = Node.PROCESS_MODE_INHERIT
+	_map.finish_battle(choice, player_won)
 
 
 func _on_menu_requested() -> void:

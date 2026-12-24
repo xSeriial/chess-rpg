@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Dialogue" format=3]
+
+[ext_resource type="Script" path="res://src/dialogue/dialogue.gd" id="dialogue"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue_choice.gd" id="choice"]
+[ext_resource type="Resource" path="res://src/story/pip/play_choice.tres" id="play"]
+[ext_resource type="Resource" path="res://src/story/pip/rules_choice.tres" id="rules"]
+[ext_resource type="Resource" path="res://src/story/pip/later_choice.tres" id="later"]
+
+[resource]
+script = ExtResource("dialogue")
+pages = Array[String](["PIP: Good morning, sleepyhead! Look what I found in our attic!", "It is a game called chess. Two armies, black and white, take turns to move.", "You attack the king of the other side. When he cannot escape, it is checkmate and you win!", "I practised all night. I am almost a master already! Shall we play?"])
+choices = Array[ExtResource("choice")]([ExtResource("play"), ExtResource("rules"), ExtResource("later")])

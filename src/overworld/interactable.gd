@@ -8,4 +8,4 @@ func cell() -> Vector2i:
 
 
 ## player_facing is the direction the player looks in.
-@abstract func interact(player_facing: Vector2i) -> Dialogue
+@abstract func interact(player_facing: Vector2i, progress: StoryProgress) -> Dialogue

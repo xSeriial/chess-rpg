@@ -20,8 +20,8 @@ const WEAK_CARELESSNESS := 50
 @export_range(500, 5000) var min_thinking_msec := 1500
 @export_range(500, 5000) var max_thinking_msec := 1500
 ## How much worse than the best move a move may look and still be played, in hundredths
-## of a pawn.
-@export_range(0, 300) var carelessness := 0
+## of a pawn. From about 900 on, nearly every move will do.
+@export_range(0, 1000) var carelessness := 0
 ## Played as long as the game follows them, each one only with its own side.
 @export var openings: Array[ChessOpening] = []
 ## Walks into these openings when the player uses them, and plays worse for the rest of the game.

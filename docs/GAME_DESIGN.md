@@ -31,7 +31,7 @@ This is the most important requirement: it must look and feel like a GBA RPG.
 The game uses its own engine, written in GDScript on top of the rules in `src/chess/`. It plays the opponents and gives the hints.
 - Opponents come in tiers: beginner, novice, club, expert and master. A tier is a file in `src/chess/opponents/`.
 - Each move takes a random time, up to 5 seconds for the master. Quick moves are more often mistakes, slow ones are better.
-- The tiers are fixed points. A trainer can have its own file with values in between, so the game gets harder step by step.
+- The tiers are fixed points. A trainer can have its own file with values in between, so the game gets harder step by step. The best friend is far below the beginner.
 - Openings are files in `src/chess/openings/`. Each belongs to white or black. An opponent plays its own ones, and walks into those it is weak against when the player uses them. After such an opening it says a line and plays worse for the rest of the game.
 - The player gets white or black at random, unless the opponent has a fixed colour. As black, the player sees the board turned around.
 - It runs on every platform without native builds.
@@ -40,7 +40,7 @@ The game uses its own engine, written in GDScript on top of the rules in `src/ch
 - Stockfish is not used. Its GPL licence affects distribution and app stores.
 
 ## Story
-1. **Small town.** The player's best friend tells them about a game called chess and plays against them. The friend is really bad, which motivates the player to get into it.
+1. **Small town.** The player's best friend tells them about a game called chess and plays against them. The friend is really bad, which motivates the player to get into it. The friend is called Pip. The story goes on after the first win against Pip.
 2. **School days.** Each day has one class, such as maths or chemistry. Answering 3 simple questions passes it. Then comes the chess club, where the player freely learns openings or plays other students. After a match the player can go to bed, which starts the next day.
 3. **Discovery.** This repeats until the player beats the best player in school. A talent scout notices, and the world opens up.
 4. **Journey.** Trainers, cities and arenas.

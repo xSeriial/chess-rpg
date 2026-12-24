@@ -57,8 +57,20 @@ func test_touch_starts_the_game_and_opens_the_menu() -> void:
 	assert_not_null(overworld)
 	await wait_process_frames(2)
 	assert_eq(_screen.get_child_count(), 1, "the title screen is gone")
-	var player: Player = overworld.get_child(-1).get_node("Player")
+	var map: OverworldMap = overworld.get_child(-1)
+	var player: Player = map.get_node("Player")
 	var menu: StartMenu = overworld.get_node("StartMenu")
+	# The friend talks first. The last choice is to play later.
+	var choices: ChoiceList = map.get_node("DialogueBox/Choices")
+	assert_true((map.get_node("DialogueBox") as DialogueBox).visible)
+	for i in 30:
+		if not choices.visible:
+			_tap(&"button_a")
+	for i in 2:
+		_touch(_pad(Vector2.DOWN), true)
+		_touch(_pad(Vector2.DOWN), false)
+	_tap(&"button_a")
+	assert_false(player.is_busy)
 
 	_tap(&"button_start")
 	simulate(player, 1, 0.0, true)

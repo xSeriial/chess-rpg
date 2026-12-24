@@ -44,5 +44,7 @@ func assert_everyone_can_be_talked_to(start: Vector2i) -> Array[Script]:
 			Player.SHEET_ROWS.any(func(side: Vector2i) -> bool: return cell + side in reached),
 			"way to " + interactable.name
 		)
-		assert_false(interactable.interact(Vector2i.UP).pages.is_empty(), interactable.name)
+		assert_false(
+			interactable.interact(Vector2i.UP, map.progress).pages.is_empty(), interactable.name
+		)
 	return kinds

@@ -11,6 +11,7 @@ Use PNG with a transparent background, few colours and no smoothing.
 | `tiles/wind_grass.png` | 64x16 | 4 frames of one grass tile that sways in the wind |
 | `characters/player.png` | 80x128 | 16x32 frames. Columns: stand, step left, step right, 2 idle frames. Rows: down, up, left, right |
 | `characters/npc.png` | 80x128 | Same as the player |
+| `characters/friend.png` | 80x128 | Pip, the best friend. Same as the player |
 | `objects/sign.png` | 16x16 | A sign the player can read |
 | `buildings/player_house.png` | any, now 80x64 | The player's house. See [Buildings](#buildings) |
 | `buildings/friend_house.png` | any, now 80x64 | The best friend's house |

@@ -9,3 +9,9 @@ extends Resource
 ## A game of chess against this opponent starts when the dialogue is over. Without it there is
 ## no game.
 @export var opponent: ChessOpponent
+## Said back on the map when the player won the game.
+@export var won: Dialogue
+## Said back on the map after a loss, a draw or giving up.
+@export var not_won: Dialogue
+## The step of the story that a win completes.
+@export var win_step: StringName

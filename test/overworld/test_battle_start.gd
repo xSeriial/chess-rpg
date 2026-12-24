@@ -49,7 +49,7 @@ func test_the_player_is_back_at_the_same_place() -> void:
 	_talk_until_the_choice()
 	_press(&"button_a")
 	simulate(_wipe, WIPE * 2, 0.0, true)
-	_battle().finished.emit()
+	_battle().finished.emit(false)
 	var fade: Fade = _overworld.get_node("Fade")
 	simulate(fade, Fade.STEPS, 0.0, true)
 	assert_true(_battle().is_queued_for_deletion())
@@ -72,7 +72,7 @@ func test_a_battle_waits_for_the_rest_of_the_dialogue() -> void:
 	box.finished.emit()
 	box.finished.emit()
 	assert_signal_emit_count(_map, "battle_requested", 1)
-	assert_signal_emitted_with_parameters(_map, "battle_requested", [yes.opponent])
+	assert_signal_emitted_with_parameters(_map, "battle_requested", [yes])
 
 
 func test_wipe_covers_dark_squares_first() -> void:

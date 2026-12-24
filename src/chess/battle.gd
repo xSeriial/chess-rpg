@@ -3,7 +3,7 @@ extends CanvasLayer
 ## A game of chess on the battle screen, seen from the side of the player.
 
 ## The result was read and the battle can be closed.
-signal finished
+signal finished(player_won: bool)
 
 enum State { CHOOSING, PROMOTING, SLIDING, THINKING, ENDING, TALKING }
 
@@ -191,7 +191,11 @@ func _result_text() -> Dialogue:
 			return threefold_repetition
 		ChessGame.Result.FIFTY_MOVE_RULE:
 			return fifty_move_rule
-	return won if game.winner() == _player_side else lost
+	return won if _has_player_won() else lost
+
+
+func _has_player_won() -> bool:
+	return game.result == ChessGame.Result.CHECKMATE and game.winner() == _player_side
 
 
 func _talk(dialogue: Dialogue) -> void:
@@ -207,6 +211,6 @@ func _on_chosen(choice: DialogueChoice) -> void:
 
 func _on_dialogue_finished() -> void:
 	if _is_over:
-		finished.emit()
+		finished.emit(_has_player_won())
 	else:
 		_next_turn()
