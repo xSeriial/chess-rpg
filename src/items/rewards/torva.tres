@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Reward" format=3]
+
+[ext_resource type="Script" path="res://src/items/reward.gd" id="1"]
+[ext_resource type="Resource" path="res://src/items/rook_badge.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+min_money = 200
+max_money = 300
+item = ExtResource("2")
+cosmetic_chance = 100

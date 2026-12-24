@@ -94,8 +94,12 @@ func test_every_puzzle_is_on_a_map_and_can_be_reached() -> void:
 			var is_free := func(side: Vector2i) -> bool:
 				return not map.is_blocked(board.cell() + side)
 			assert_true(Player.SHEET_ROWS.any(is_free), board.name)
-	assert_gt(rewards[1].min_money, 0)
-	assert_gt(rewards[2].min_money, rewards[1].max_money, "harder puzzles give more")
+	var lengths := rewards.keys()
+	lengths.sort()
+	var last_money := 0
+	for moves: int in lengths:
+		assert_gt(rewards[moves].min_money, last_money, "harder puzzles give more")
+		last_money = rewards[moves].max_money
 	for file in DirAccess.get_files_at(PUZZLES_DIR):
 		assert_eq(placed.count(load(PUZZLES_DIR + file)), 1, file)
 

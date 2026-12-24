@@ -81,3 +81,21 @@ func test_stronger_opponents_give_more() -> void:
 		assert_lt(reward.min_money, reward.max_money, opponent)
 		assert_gt(reward.cosmetic_chance, last.cosmetic_chance, opponent)
 		last = reward
+
+
+func test_all_amounts_are_in_one_folder() -> void:
+	var folder := "res://src/items/rewards/"
+	for file in DirAccess.get_files_at(folder):
+		assert_true(load(folder + file) is Reward, file)
+	for path in _files("res://src"):
+		if path.get_extension() in ["tres", "tscn"] and not path.begins_with(folder):
+			assert_false("max_money = " in FileAccess.get_file_as_string(path), path)
+
+
+func _files(dir: String) -> Array[String]:
+	var files: Array[String] = []
+	for file in DirAccess.get_files_at(dir):
+		files.append(dir.path_join(file))
+	for child in DirAccess.get_directories_at(dir):
+		files.append_array(_files(dir.path_join(child)))
+	return files
