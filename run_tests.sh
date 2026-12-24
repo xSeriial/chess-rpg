@@ -44,7 +44,7 @@ else
 	args=(-gdir=res://test -ginclude_subdirs)
 fi
 
-"${limit[@]}" godot --headless -s addons/gut/gut_cmdln.gd "${args[@]}" -gexit -gdisable_colors 2>&1 | tee "$log"
+"${limit[@]}" godot --headless --language en -s addons/gut/gut_cmdln.gd "${args[@]}" -gexit -gdisable_colors 2>&1 | tee "$log"
 status=${PIPESTATUS[0]}
 [ "$status" -eq 124 ] && echo "run_tests: time limit reached" >&2
 

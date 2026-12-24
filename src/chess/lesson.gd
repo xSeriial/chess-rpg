@@ -94,10 +94,10 @@ func _next_turn() -> void:
 		_end_round()
 	elif _round > 0 and _game.board.turn == _side:
 		_state = State.CHOOSING
-		_status.text = "YOUR TURN"
+		_status.text = tr("YOUR TURN")
 	else:
 		_state = State.WAITING
-		_status.text = "WATCH"
+		_status.text = tr("WATCH")
 		_ticks = WAITING_TICKS
 		set_physics_process(true)
 

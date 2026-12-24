@@ -1,0 +1,405 @@
+# German texts of the game. See docs/LANGUAGES.md.
+msgid ""
+msgstr ""
+"Language: de\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "CONTINUE"
+msgstr "WEITER"
+
+msgid "NEW GAME"
+msgstr "NEUES SPIEL"
+
+msgid "LANGUAGE"
+msgstr "SPRACHE"
+
+msgid "PRESS START"
+msgstr "START DRÜCKEN"
+
+msgid "BAG"
+msgstr "TASCHE"
+
+msgid "SAVE"
+msgstr "SPEICHERN"
+
+msgid "EXIT"
+msgstr "ZURÜCK"
+
+msgid "The game was saved."
+msgstr "Das Spiel wurde gespeichert."
+
+msgid "The game could not be saved!"
+msgstr "Das Spiel konnte nicht gespeichert werden!"
+
+msgid "There is another saved game. Do you want to replace it?"
+msgstr "Es gibt schon einen anderen Spielstand. Willst du ihn ersetzen?"
+
+msgid "YES"
+msgstr "JA"
+
+msgid "NO"
+msgstr "NEIN"
+
+msgid "QUEEN"
+msgstr "DAME"
+
+msgid "ROOK"
+msgstr "TURM"
+
+msgid "BISHOP"
+msgstr "LÄUFER"
+
+msgid "KNIGHT"
+msgstr "SPRINGER"
+
+msgid "THINKING"
+msgstr "ÜBERLEGT"
+
+msgid "YOUR TURN"
+msgstr "DEIN ZUG"
+
+msgid "CHECK!"
+msgstr "SCHACH!"
+
+msgid "CHECKMATE"
+msgstr "MATT"
+
+msgid "DRAW"
+msgstr "REMIS"
+
+msgid "Checkmate! You won the game!"
+msgstr "Schachmatt! Du hast gewonnen!"
+
+msgid "Checkmate! You lost the game."
+msgstr "Schachmatt! Du hast verloren."
+
+msgid "You gave up and lost the game."
+msgstr "Du hast aufgegeben und die Partie verloren."
+
+msgid "Stalemate! No legal move is left, but the king is not in check."
+msgstr "Patt! Es gibt keinen erlaubten Zug mehr, aber der König steht nicht im Schach."
+
+msgid "The game is a draw."
+msgstr "Die Partie endet remis."
+
+msgid "Too few pieces are left to give checkmate."
+msgstr "Es sind zu wenige Figuren übrig, um matt zu setzen."
+
+msgid "The same position came up three times."
+msgstr "Dieselbe Stellung kam dreimal vor."
+
+msgid "Fifty moves without a capture or a pawn move."
+msgstr "Fünfzig Züge ohne Schlagen und ohne Bauernzug."
+
+msgid "Do you want to give up?"
+msgstr "Willst du aufgeben?"
+
+msgid "ITEMS"
+msgstr "ITEMS"
+
+msgid "GIVE UP"
+msgstr "AUFGEBEN"
+
+msgid "BACK"
+msgstr "ZURÜCK"
+
+msgid "What do you want to do?"
+msgstr "Was willst du tun?"
+
+msgid "This is the {topic}. Watch closely!"
+msgstr "Unser Thema: {topic}. Sieh genau zu!"
+
+msgid "Now it is your turn. Play the {topic}!"
+msgstr "Jetzt bist du dran. Dein Thema: {topic}!"
+
+msgid "Not that one. I will show you the right piece."
+msgstr "Das war nicht richtig. Ich zeige dir die richtige Figur."
+
+msgid "Very good!"
+msgstr "Sehr gut!"
+
+msgid "Here is another position. Can you find the {topic}?"
+msgstr "Hier ist eine andere Stellung. Findest du auch hier die Lösung? Thema: {topic}."
+
+msgid "Perfect! Now you know the {topic}."
+msgstr "Perfekt! Das kannst du jetzt: {topic}."
+
+msgid "Do you want to stop the lesson?"
+msgstr "Willst du die Lektion beenden?"
+
+msgid "WATCH"
+msgstr "SIEH ZU"
+
+msgid "That does not work. Try something else!"
+msgstr "Das klappt nicht. Versuch etwas anderes!"
+
+msgid "Solved! That was the right idea."
+msgstr "Gelöst! Das war die richtige Idee."
+
+msgid "Do you want to leave the puzzle?"
+msgstr "Willst du das Rätsel verlassen?"
+
+msgid "PUZZLE"
+msgstr "RÄTSEL"
+
+msgid "COMMON PIECES"
+msgstr "NORMALE FIGUREN"
+
+msgid "RARE PIECES"
+msgstr "SELTENE FIGUREN"
+
+msgid "EPIC PIECES"
+msgstr "EPISCHE FIGUREN"
+
+msgid "LEGENDARY PIECES"
+msgstr "LEGENDÄRE FIGUREN"
+
+msgid "COMMON BOARD"
+msgstr "NORMALES BRETT"
+
+msgid "RARE BOARD"
+msgstr "SELTENES BRETT"
+
+msgid "EPIC BOARD"
+msgstr "EPISCHES BRETT"
+
+msgid "LEGENDARY BOARD"
+msgstr "LEGENDÄRES BRETT"
+
+msgid "COMMON CLOTHES"
+msgstr "NORMALE MODE"
+
+msgid "RARE CLOTHES"
+msgstr "SELTENE MODE"
+
+msgid "EPIC CLOTHES"
+msgstr "EPISCHE MODE"
+
+msgid "LEGENDARY CLOTHES"
+msgstr "LEGENDÄRE MODE"
+
+msgid "KEY ITEM"
+msgstr "WICHTIGES ITEM"
+
+msgid "BATTLE ITEM"
+msgstr "KAMPF-ITEM"
+
+msgid "MYSTERY ITEM"
+msgstr "RÄTSELHAFTES ITEM"
+
+msgid "ROOK BADGE"
+msgstr "TURM-ABZEICHEN"
+
+msgid "Won in the Rookford arena."
+msgstr "Gewonnen in Rookford."
+
+msgid "BISHOP BADGE"
+msgstr "LÄUFER-ABZEICHEN"
+
+msgid "Won in Bishops Bay."
+msgstr "Gewonnen in Bishops Bay."
+
+msgid "KNIGHT BADGE"
+msgstr "SPRINGER-ABZEICHEN"
+
+msgid "Won in snowy Knightholm."
+msgstr "Gewonnen in Knightholm."
+
+msgid "CANDY BOARD"
+msgstr "SÜSSES BRETT"
+
+msgid "Please do not lick it."
+msgstr "Bitte nicht daran lecken."
+
+msgid "OCEAN BOARD"
+msgstr "MEERESBRETT"
+
+msgid "Waves on every square."
+msgstr "Wellen auf jedem Feld."
+
+msgid "ROYAL BOARD"
+msgstr "KÖNIGLICHES BRETT"
+
+msgid "Kings have played on it."
+msgstr "Hier spielten Könige."
+
+msgid "WOODEN BOARD"
+msgstr "HOLZBRETT"
+
+msgid "Made by hand."
+msgstr "Von Hand gemacht."
+
+msgid "CROWN"
+msgstr "KRONE"
+
+msgid "For the king of the board."
+msgstr "Für den König am Brett."
+
+msgid "RED CAP"
+msgstr "ROTE KAPPE"
+
+msgid "Keeps the sun away."
+msgstr "Hält die Sonne fern."
+
+msgid "SCARF"
+msgstr "SCHAL"
+
+msgid "Warm and soft."
+msgstr "Warm und weich."
+
+msgid "SUNGLASSES"
+msgstr "SONNENBRILLE"
+
+msgid "Nobody sees your plan."
+msgstr "Niemand sieht deinen Plan."
+
+msgid "TOP HAT"
+msgstr "ZYLINDER"
+
+msgid "Very elegant."
+msgstr "Sehr elegant."
+
+msgid "FIRE AND ICE PIECES"
+msgstr "FEUER UND EIS"
+
+msgid "Never let them touch!"
+msgstr "Halte sie gut getrennt!"
+
+msgid "FOREST PIECES"
+msgstr "WALDFIGUREN"
+
+msgid "They smell of moss."
+msgstr "Sie riechen nach Moos."
+
+msgid "GOLDEN PIECES"
+msgstr "GOLDFIGUREN"
+
+msgid "Fit for a champion."
+msgstr "Eines Champions würdig."
+
+msgid "MARBLE PIECES"
+msgstr "MARMORFIGUREN"
+
+msgid "Cool and heavy."
+msgstr "Kühl und schwer."
+
+msgid "DRAWBACK"
+msgstr "ZEITSPRUNG"
+
+msgid "Takes back your last move."
+msgstr "Nimmt deinen Zug zurück."
+
+msgid "You take back your last move."
+msgstr "Du nimmst deinen letzten Zug zurück."
+
+msgid "There is no move to take back."
+msgstr "Es gibt keinen Zug, den du zurücknehmen kannst."
+
+msgid "HINT"
+msgstr "TIPP"
+
+msgid "Shows the best move."
+msgstr "Zeigt den besten Zug."
+
+msgid "You already see the best move."
+msgstr "Du siehst den besten Zug schon."
+
+msgid "BEST MOVE"
+msgstr "TOP-ZUG"
+
+msgid "LUCKY COIN"
+msgstr "GLÜCKSMÜNZE"
+
+msgid "A win gives double coins."
+msgstr "Ein Sieg gibt mehr Münzen."
+
+msgid "If you win this game, you get twice the coins!"
+msgstr "Wenn du diese Partie gewinnst, bekommst du doppelt so viele Münzen!"
+
+msgid "One lucky coin is enough for this game."
+msgstr "Eine Glücksmünze reicht für diese Partie."
+
+msgid "SCOUT LETTER"
+msgstr "TALENT-BRIEF"
+
+msgid "A scout believes in you!"
+msgstr "Jemand glaubt an dich!"
+
+msgid "SMELLY CHEESE"
+msgstr "STINKEKÄSE"
+
+msgid "Makes your rival careless."
+msgstr "Lenkt dein Gegenüber ab."
+
+msgid "What a smell! Your opponent cannot think for one move."
+msgstr "Was für ein Gestank! Dein Gegenüber kann einen Zug lang nicht denken."
+
+msgid "More cheese would not change anything."
+msgstr "Noch mehr Käse würde nichts ändern."
+
+msgid "SPYGLASS"
+msgstr "FERNROHR"
+
+msgid "Shows the biggest threat."
+msgstr "Zeigt die größte Drohung."
+
+msgid "Now it does not show anything new."
+msgstr "Es zeigt gerade nichts Neues."
+
+msgid "THREAT"
+msgstr "DROHUNG"
+
+msgid "SURPRISE PACK"
+msgstr "WUNDERTÜTE"
+
+msgid "A new cosmetic is inside."
+msgstr "Mit einem neuen Look."
+
+msgid "You got the {item}!"
+msgstr "Du bekommst: {item}!"
+
+msgid "You got {money} coins!"
+msgstr "Du bekommst {money} Münzen!"
+
+msgid "Buy the {item} for {price} coins?"
+msgstr "{item} für {price} Münzen kaufen?"
+
+msgid "You do not have enough coins."
+msgstr "Du hast nicht genug Münzen."
+
+msgid "This is sold out."
+msgstr "Das ist ausverkauft."
+
+msgid "A: BUY"
+msgstr "A: KAUF"
+
+msgid "SOLD"
+msgstr "VERKAUFT"
+
+msgid "{money} COINS"
+msgstr "{money} MÜNZEN"
+
+msgid "SHOP"
+msgstr "LADEN"
+
+msgid "You already have every cosmetic. Better keep the pack!"
+msgstr "Du hast schon jeden Look. Heb die Tüte lieber auf!"
+
+msgid "ON"
+msgstr "AN"
+
+msgid "A: USE"
+msgstr "A: START"
+
+msgid "A: STOP"
+msgstr "A: STOPP"
+
+msgid "A: OPEN"
+msgstr "A: AUF"
+
+msgid "Your bag is still empty."
+msgstr "Deine Tasche ist noch leer."
+
+msgid "You have no battle items."
+msgstr "Du hast keine Kampf-Items."

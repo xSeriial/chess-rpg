@@ -22,13 +22,13 @@ var _first := 0
 @onready var _more_below: TextureRect = $MoreBelow
 
 
-## The frame grows with the labels, up to the given number of rows. The cursor starts at the first
-## one.
+## Translates the labels. The frame grows with them, up to the given number of rows. The cursor
+## starts at the first one.
 func open(labels: Array[String], max_rows := labels.size()) -> void:
+	_entries = _translated(labels)
 	var columns := 0
-	for label in labels:
+	for label in _entries:
 		columns = maxi(columns, label.length())
-	_entries = labels
 	_rows = maxi(1, mini(labels.size(), max_rows))
 	_first = 0
 	size = Vector2(columns * LETTER_SIZE + 24, _rows * ROW_HEIGHT + 16)
@@ -39,7 +39,7 @@ func open(labels: Array[String], max_rows := labels.size()) -> void:
 
 ## Changes the text of the labels. Their number and the cursor stay the same.
 func relabel(labels: Array[String]) -> void:
-	_entries = labels
+	_entries = _translated(labels)
 	select(selected)
 
 
@@ -52,6 +52,13 @@ func select(index: int) -> void:
 	_more_above.visible = _first > 0
 	_more_below.visible = _first + _rows < _entries.size()
 	selection_changed.emit(selected)
+
+
+func _translated(labels: Array[String]) -> Array[String]:
+	var translated: Array[String] = []
+	for label in labels:
+		translated.append(tr(label))
+	return translated
 
 
 func _unhandled_input(event: InputEvent) -> void:

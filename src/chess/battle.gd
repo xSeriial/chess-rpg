@@ -203,7 +203,7 @@ func _take_back() -> void:
 func _analyse(item: BattleItem, about: ChessGame) -> void:
 	_shown = item
 	_state = State.ANALYSING
-	_status.text = THINKING_TEXT
+	_status.text = tr(THINKING_TEXT)
 	_think(about, ANALYST)
 
 
@@ -223,13 +223,13 @@ func _is_weakness_new() -> bool:
 ## At most 9 characters per line.
 func _status_text() -> String:
 	if game.result == ChessGame.Result.CHECKMATE:
-		return "CHECKMATE"
+		return tr("CHECKMATE")
 	if game.result != ChessGame.Result.ONGOING:
-		return "DRAW"
+		return tr("DRAW")
 	if _shown:
-		return ("CHECK!" if game.board.is_check() else "YOUR TURN") + "\n" + _shown.status
-	var text := "YOUR TURN" if game.board.turn == _player_side else THINKING_TEXT
-	return text + "\nCHECK!" if game.board.is_check() else text
+		return tr("CHECK!" if game.board.is_check() else "YOUR TURN") + "\n" + tr(_shown.status)
+	var text := tr("YOUR TURN" if game.board.turn == _player_side else THINKING_TEXT)
+	return text + "\n" + tr("CHECK!") if game.board.is_check() else text
 
 
 func _result_text() -> Dialogue:

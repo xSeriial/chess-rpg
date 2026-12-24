@@ -19,8 +19,9 @@ func id() -> StringName:
 	return resource_path.get_file().get_basename()
 
 
+## Translated.
 func type_text() -> String:
-	return type
+	return tr(type)
 
 
 ## False if the player cannot carry or use another one.

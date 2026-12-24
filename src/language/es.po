@@ -1,0 +1,405 @@
+# Spanish texts of the game. See docs/LANGUAGES.md.
+msgid ""
+msgstr ""
+"Language: es\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "CONTINUE"
+msgstr "CONTINUAR"
+
+msgid "NEW GAME"
+msgstr "NUEVA PARTIDA"
+
+msgid "LANGUAGE"
+msgstr "IDIOMA"
+
+msgid "PRESS START"
+msgstr "PULSA START"
+
+msgid "BAG"
+msgstr "BOLSA"
+
+msgid "SAVE"
+msgstr "GUARDAR"
+
+msgid "EXIT"
+msgstr "SALIR"
+
+msgid "The game was saved."
+msgstr "La partida se ha guardado."
+
+msgid "The game could not be saved!"
+msgstr "¡No se ha podido guardar la partida!"
+
+msgid "There is another saved game. Do you want to replace it?"
+msgstr "Ya hay otra partida guardada. ¿Quieres reemplazarla?"
+
+msgid "YES"
+msgstr "SÍ"
+
+msgid "NO"
+msgstr "NO"
+
+msgid "QUEEN"
+msgstr "DAMA"
+
+msgid "ROOK"
+msgstr "TORRE"
+
+msgid "BISHOP"
+msgstr "ALFIL"
+
+msgid "KNIGHT"
+msgstr "CABALLO"
+
+msgid "THINKING"
+msgstr "PIENSA"
+
+msgid "YOUR TURN"
+msgstr "TU TURNO"
+
+msgid "CHECK!"
+msgstr "¡JAQUE!"
+
+msgid "CHECKMATE"
+msgstr "MATE"
+
+msgid "DRAW"
+msgstr "TABLAS"
+
+msgid "Checkmate! You won the game!"
+msgstr "¡Jaque mate! ¡Has ganado la partida!"
+
+msgid "Checkmate! You lost the game."
+msgstr "¡Jaque mate! Has perdido la partida."
+
+msgid "You gave up and lost the game."
+msgstr "Te has rendido y has perdido la partida."
+
+msgid "Stalemate! No legal move is left, but the king is not in check."
+msgstr "¡Ahogado! No queda ninguna jugada legal, pero el rey no está en jaque."
+
+msgid "The game is a draw."
+msgstr "La partida termina en tablas."
+
+msgid "Too few pieces are left to give checkmate."
+msgstr "Quedan muy pocas piezas para dar jaque mate."
+
+msgid "The same position came up three times."
+msgstr "La misma posición se ha repetido tres veces."
+
+msgid "Fifty moves without a capture or a pawn move."
+msgstr "Cincuenta jugadas sin capturas ni movimientos de peón."
+
+msgid "Do you want to give up?"
+msgstr "¿Quieres rendirte?"
+
+msgid "ITEMS"
+msgstr "OBJETOS"
+
+msgid "GIVE UP"
+msgstr "RENDIRSE"
+
+msgid "BACK"
+msgstr "VOLVER"
+
+msgid "What do you want to do?"
+msgstr "¿Qué quieres hacer?"
+
+msgid "This is the {topic}. Watch closely!"
+msgstr "Nuestro tema: {topic}. ¡Fíjate bien!"
+
+msgid "Now it is your turn. Play the {topic}!"
+msgstr "Ahora te toca a ti. Tu tema: {topic}."
+
+msgid "Not that one. I will show you the right piece."
+msgstr "Esa no es. Te enseño la pieza correcta."
+
+msgid "Very good!"
+msgstr "¡Muy bien!"
+
+msgid "Here is another position. Can you find the {topic}?"
+msgstr "Aquí tienes otra posición. ¿Encuentras la solución? Tema: {topic}."
+
+msgid "Perfect! Now you know the {topic}."
+msgstr "¡Perfecto! Esto ya lo dominas: {topic}."
+
+msgid "Do you want to stop the lesson?"
+msgstr "¿Quieres dejar la lección?"
+
+msgid "WATCH"
+msgstr "MIRA"
+
+msgid "That does not work. Try something else!"
+msgstr "Eso no funciona. ¡Prueba otra cosa!"
+
+msgid "Solved! That was the right idea."
+msgstr "¡Resuelto! Esa era la idea correcta."
+
+msgid "Do you want to leave the puzzle?"
+msgstr "¿Quieres dejar el problema?"
+
+msgid "PUZZLE"
+msgstr "PROBLEMA"
+
+msgid "COMMON PIECES"
+msgstr "PIEZAS COMUNES"
+
+msgid "RARE PIECES"
+msgstr "PIEZAS RARAS"
+
+msgid "EPIC PIECES"
+msgstr "PIEZAS ÉPICAS"
+
+msgid "LEGENDARY PIECES"
+msgstr "PIEZAS MÍTICAS"
+
+msgid "COMMON BOARD"
+msgstr "TABLERO COMÚN"
+
+msgid "RARE BOARD"
+msgstr "TABLERO RARO"
+
+msgid "EPIC BOARD"
+msgstr "TABLERO ÉPICO"
+
+msgid "LEGENDARY BOARD"
+msgstr "TABLERO MÍTICO"
+
+msgid "COMMON CLOTHES"
+msgstr "ROPA COMÚN"
+
+msgid "RARE CLOTHES"
+msgstr "ROPA RARA"
+
+msgid "EPIC CLOTHES"
+msgstr "ROPA ÉPICA"
+
+msgid "LEGENDARY CLOTHES"
+msgstr "ROPA MÍTICA"
+
+msgid "KEY ITEM"
+msgstr "OBJETO CLAVE"
+
+msgid "BATTLE ITEM"
+msgstr "OBJETO DE DUELO"
+
+msgid "MYSTERY ITEM"
+msgstr "OBJETO SORPRESA"
+
+msgid "ROOK BADGE"
+msgstr "INSIGNIA DE TORRE"
+
+msgid "Won in the Rookford arena."
+msgstr "Ganada en Rookford."
+
+msgid "BISHOP BADGE"
+msgstr "INSIGNIA DE ALFIL"
+
+msgid "Won in Bishops Bay."
+msgstr "Ganada en Bishops Bay."
+
+msgid "KNIGHT BADGE"
+msgstr "INSIGNIA DE CABALLO"
+
+msgid "Won in snowy Knightholm."
+msgstr "Ganada en Knightholm."
+
+msgid "CANDY BOARD"
+msgstr "TABLERO DE DULCES"
+
+msgid "Please do not lick it."
+msgstr "No lo chupes, por favor."
+
+msgid "OCEAN BOARD"
+msgstr "TABLERO DEL MAR"
+
+msgid "Waves on every square."
+msgstr "Olas en cada casilla."
+
+msgid "ROYAL BOARD"
+msgstr "TABLERO REAL"
+
+msgid "Kings have played on it."
+msgstr "Aquí jugaron reyes."
+
+msgid "WOODEN BOARD"
+msgstr "TABLERO DE MADERA"
+
+msgid "Made by hand."
+msgstr "Hecho a mano."
+
+msgid "CROWN"
+msgstr "CORONA"
+
+msgid "For the king of the board."
+msgstr "Para el rey del tablero."
+
+msgid "RED CAP"
+msgstr "GORRA ROJA"
+
+msgid "Keeps the sun away."
+msgstr "Protege del sol."
+
+msgid "SCARF"
+msgstr "BUFANDA"
+
+msgid "Warm and soft."
+msgstr "Cálida y suave."
+
+msgid "SUNGLASSES"
+msgstr "GAFAS DE SOL"
+
+msgid "Nobody sees your plan."
+msgstr "Nadie verá tu plan."
+
+msgid "TOP HAT"
+msgstr "SOMBRERO DE COPA"
+
+msgid "Very elegant."
+msgstr "Muy elegante."
+
+msgid "FIRE AND ICE PIECES"
+msgstr "FUEGO Y HIELO"
+
+msgid "Never let them touch!"
+msgstr "¡Que nunca se toquen!"
+
+msgid "FOREST PIECES"
+msgstr "PIEZAS DEL BOSQUE"
+
+msgid "They smell of moss."
+msgstr "Huelen a musgo."
+
+msgid "GOLDEN PIECES"
+msgstr "PIEZAS DORADAS"
+
+msgid "Fit for a champion."
+msgstr "Dignas de un campeón."
+
+msgid "MARBLE PIECES"
+msgstr "PIEZAS DE MÁRMOL"
+
+msgid "Cool and heavy."
+msgstr "Frías y pesadas."
+
+msgid "DRAWBACK"
+msgstr "MARCHA ATRÁS"
+
+msgid "Takes back your last move."
+msgstr "Deshace tu última jugada."
+
+msgid "You take back your last move."
+msgstr "Deshaces tu última jugada."
+
+msgid "There is no move to take back."
+msgstr "No hay ninguna jugada que deshacer."
+
+msgid "HINT"
+msgstr "PISTA"
+
+msgid "Shows the best move."
+msgstr "Muestra la mejor jugada."
+
+msgid "You already see the best move."
+msgstr "Ya ves la mejor jugada."
+
+msgid "BEST MOVE"
+msgstr "LA MEJOR"
+
+msgid "LUCKY COIN"
+msgstr "MONEDA DE LA SUERTE"
+
+msgid "A win gives double coins."
+msgstr "Ganar da doble premio."
+
+msgid "If you win this game, you get twice the coins!"
+msgstr "Si ganas esta partida, ¡recibes el doble de monedas!"
+
+msgid "One lucky coin is enough for this game."
+msgstr "Con una moneda de la suerte basta para esta partida."
+
+msgid "SCOUT LETTER"
+msgstr "CARTA DEL OJEADOR"
+
+msgid "A scout believes in you!"
+msgstr "¡Alguien cree en ti!"
+
+msgid "SMELLY CHEESE"
+msgstr "QUESO APESTOSO"
+
+msgid "Makes your rival careless."
+msgstr "Distrae a tu rival."
+
+msgid "What a smell! Your opponent cannot think for one move."
+msgstr "¡Qué peste! Tu rival no puede pensar durante una jugada."
+
+msgid "More cheese would not change anything."
+msgstr "Más queso no cambiaría nada."
+
+msgid "SPYGLASS"
+msgstr "CATALEJO"
+
+msgid "Shows the biggest threat."
+msgstr "Muestra la mayor amenaza."
+
+msgid "Now it does not show anything new."
+msgstr "Ahora no muestra nada nuevo."
+
+msgid "THREAT"
+msgstr "AMENAZA"
+
+msgid "SURPRISE PACK"
+msgstr "SOBRE SORPRESA"
+
+msgid "A new cosmetic is inside."
+msgstr "Trae un nuevo estilo."
+
+msgid "You got the {item}!"
+msgstr "¡Has conseguido: {item}!"
+
+msgid "You got {money} coins!"
+msgstr "¡Has conseguido {money} monedas!"
+
+msgid "Buy the {item} for {price} coins?"
+msgstr "¿Comprar {item} por {price} monedas?"
+
+msgid "You do not have enough coins."
+msgstr "No tienes suficientes monedas."
+
+msgid "This is sold out."
+msgstr "Esto está agotado."
+
+msgid "A: BUY"
+msgstr "A: COMPRAR"
+
+msgid "SOLD"
+msgstr "AGOTADO"
+
+msgid "{money} COINS"
+msgstr "{money} MONEDAS"
+
+msgid "SHOP"
+msgstr "TIENDA"
+
+msgid "You already have every cosmetic. Better keep the pack!"
+msgstr "Ya tienes todos los estilos. ¡Mejor guarda el sobre!"
+
+msgid "ON"
+msgstr "SÍ"
+
+msgid "A: USE"
+msgstr "A: USAR"
+
+msgid "A: STOP"
+msgstr "A: STOP"
+
+msgid "A: OPEN"
+msgstr "A: ABRIR"
+
+msgid "Your bag is still empty."
+msgstr "Tu bolsa aún está vacía."
+
+msgid "You have no battle items."
+msgstr "No tienes objetos de duelo."

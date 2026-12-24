@@ -75,21 +75,21 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _describe(index: int) -> void:
 	if _items.is_empty():
-		_description.text = empty_text
+		_description.text = tr(empty_text)
 		return
 	var item := _items[index]
-	var first_line := _spread(item.type_text(), _action(item), TextPager.COLUMNS)
-	_description.text = first_line + "\n" + item.description
+	var first_line := _spread(item.type_text(), tr(_action(item)), TextPager.COLUMNS)
+	_description.text = first_line + "\n" + tr(item.description)
 
 
 func _show_money() -> void:
-	_money.text = money_text.format({"money": _inventory.money})
+	_money.text = tr(money_text).format({"money": _inventory.money})
 
 
 func _labels() -> Array[String]:
 	var labels: Array[String] = []
 	for item in _items:
-		labels.append(_spread(item.name, _note(item), COLUMNS))
+		labels.append(_spread(tr(item.name), tr(_note(item)), COLUMNS))
 	return labels
 
 
