@@ -12,6 +12,7 @@ func before_each() -> void:
 	# The real saved game must not matter.
 	_main.save_file = SaveFile.new("user://no_save.json")
 	_main.language = GameLanguage.new("user://no_such_folder/settings.cfg")
+	_main.buttons = ButtonSettings.new("user://no_such_folder/settings.cfg")
 	add_child_autofree(_main)
 	_main.arrange(WINDOW)
 	_screen = _main.get_node("Picture/Screen")
@@ -28,11 +29,28 @@ func test_uses_the_stored_language_on_the_title_screen() -> void:
 	var main: Main = load(SCENE).instantiate()
 	main.save_file = SaveFile.new("user://no_save.json")
 	main.language = GameLanguage.new(PATH)
+	main.buttons = ButtonSettings.new(PATH)
 	add_child_autofree(main)
 	assert_eq(TranslationServer.get_locale(), "de")
 	var title: TitleScreen = main.get_node("Picture/Screen/TitleScreen")
 	assert_eq(title.language, main.language)
 	TranslationServer.set_locale("en")
+	DirAccess.remove_absolute(PATH)
+
+
+func test_uses_the_stored_buttons() -> void:
+	const PATH := "user://test_main_settings.cfg"
+	var key := InputEventKey.new()
+	key.physical_keycode = KEY_K
+	ButtonSettings.new(PATH).assign(&"button_a", key)
+	InputMap.load_from_project_settings()
+	var main: Main = load(SCENE).instantiate()
+	main.save_file = SaveFile.new("user://no_save.json")
+	main.language = GameLanguage.new(PATH)
+	main.buttons = ButtonSettings.new(PATH)
+	add_child_autofree(main)
+	assert_eq(main.buttons.key_name(&"button_a"), "K")
+	InputMap.load_from_project_settings()
 	DirAccess.remove_absolute(PATH)
 
 

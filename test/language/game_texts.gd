@@ -8,6 +8,7 @@ const DATA: Array[String] = ["fen", "moves", "first_map", "target_map", "maps"]
 const LISTS: Array = [
 	[TitleScreen.CONTINUE, TitleScreen.NEW_GAME, TitleScreen.LANGUAGE],
 	StartMenu.ENTRIES,
+	[ButtonScreen.RESET],
 	ChessBattle.PROMOTION_LABELS,
 	[ChessBattle.THINKING_TEXT, "PUZZLE"],
 ]
@@ -37,6 +38,8 @@ func add_lists() -> void:
 	for list: Array in LISTS:
 		for text: String in list:
 			_add(text, "label" if list != LISTS[-1] else "status")
+	for label: String in ButtonSettings.LABELS.values():
+		_add(label, "label")
 	for rarity: String in Cosmetic.Rarity.keys():
 		for kind: String in Cosmetic.Kind.keys():
 			_add("%s %s" % [rarity, kind], "type")
