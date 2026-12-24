@@ -46,6 +46,11 @@ func test_npc_looks_like_its_data_and_faces_the_start_direction() -> void:
 	assert_eq(_npc_sprite().frame_coords, Vector2i(0, 3))
 
 
+func test_npc_plays_its_idle_frames() -> void:
+	simulate(_npc, CharacterSprite.IDLE_FRAME_TICKS + 1, 0.0)
+	assert_eq(_npc_sprite().frame_coords, Vector2i(3, 3))
+
+
 func test_npcs_and_signs_block_the_way() -> void:
 	assert_true(_map.is_blocked(_npc.cell()))
 	assert_true(_map.is_blocked(_sign.cell()))

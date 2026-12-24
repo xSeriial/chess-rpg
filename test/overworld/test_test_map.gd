@@ -15,9 +15,11 @@ func before_each() -> void:
 
 func test_uses_every_tile_sheet() -> void:
 	var ground: TileMapLayer = _map.get_node("Ground")
+	var objects: TileMapLayer = _map.get_node("Objects")
 	for index in ground.tile_set.get_source_count():
 		var source := ground.tile_set.get_source_id(index)
-		assert_gt(ground.get_used_cells_by_id(source).size(), 0, "tiles of sheet %d" % source)
+		var cells := ground.get_used_cells_by_id(source) + objects.get_used_cells_by_id(source)
+		assert_gt(cells.size(), 0, "tiles of sheet %d" % source)
 
 
 func test_player_can_reach_the_room_but_not_the_edge() -> void:

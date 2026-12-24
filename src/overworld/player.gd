@@ -27,13 +27,14 @@ var _wants_menu := false
 ## Held directions, the newest one first.
 var _held: Array[Vector2i] = []
 
-@onready var _sprite: Sprite2D = $Sprite
+@onready var _sprite: CharacterSprite = $Sprite
 
 
 ## Puts the player on a cell. is_blocked takes a cell and returns true if it is solid.
 func enter(cell: Vector2i, is_blocked: Callable, facing := Vector2i.DOWN) -> void:
 	_walker = GridWalker.new(cell, is_blocked)
 	_walker.facing = facing
+	_sprite.walk(0)
 	_show_walker()
 
 
@@ -47,6 +48,10 @@ func _physics_process(_delta: float) -> void:
 		return
 	var direction := Vector2i.ZERO if is_busy else _read_direction()
 	_walker.tick(direction, Input.is_action_pressed(&"button_b"))
+	if was_on_tile and _walker.is_on_tile():
+		_sprite.idle()
+	else:
+		_sprite.walk(_walker.stride())
 	_show_walker()
 	if _walker.is_on_tile() and not was_on_tile:
 		stepped.emit(_walker.cell)
@@ -76,4 +81,4 @@ func _read_direction() -> Vector2i:
 
 func _show_walker() -> void:
 	position = _walker.pixel_position()
-	_sprite.frame_coords = Vector2i(_walker.stride(), SHEET_ROWS.find(_walker.facing))
+	_sprite.face(_walker.facing)

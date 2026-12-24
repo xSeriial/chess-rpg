@@ -89,6 +89,21 @@ func test_shows_the_frame_for_step_and_direction() -> void:
 		simulate(_player, 16, 0.0)
 
 
+func test_plays_idle_frames_only_while_standing() -> void:
+	var sprite: Sprite2D = _player.get_node("Sprite")
+	simulate(_player, CharacterSprite.IDLE_FRAME_TICKS + 1, 0.0)
+	assert_eq(sprite.frame_coords, Vector2i(3, 0), "first idle frame")
+	Input.action_press(&"pad_down")
+	for tick in 64:
+		simulate(_player, 1, 0.0)
+		assert_lt(sprite.frame_coords.x, 3, "walk frame in tick %d" % tick)
+	Input.action_release(&"pad_down")
+	simulate(_player, CharacterSprite.IDLE_FRAME_TICKS, 0.0)
+	assert_eq(sprite.frame_coords.x, 0, "stands before the hair moves again")
+	simulate(_player, 1, 0.0)
+	assert_eq(sprite.frame_coords.x, 3)
+
+
 func test_camera_keeps_the_player_in_the_centre() -> void:
 	var camera: Camera2D = _player.get_node("Camera")
 	assert_true(camera.is_current())

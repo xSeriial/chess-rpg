@@ -51,17 +51,57 @@ def indoor_tiles():
     )
 
 
+def water():
+    """4 frames side by side. Each is a block of 4x5 shapes, see assets/README.md."""
+    image = new(4 * 4 * TILE, 5 * TILE, "#5098e0")
+    draw = ImageDraw.Draw(image)
+    sand = "#e0c890"
+    for frame in range(4):
+        for row in range(5):
+            for column in range(4):
+                x, y = (frame * 4 + column) * TILE, row * TILE
+                draw.rectangle((x + 4 + 2 * frame, y + 7, x + 6 + 2 * frame, y + 8), fill=PAPER)
+                if row == 4:  # A piece of land in one corner.
+                    left, top = x + 13 * (column % 2), y + 13 * (column // 2)
+                    draw.rectangle((left, top, left + 2, top + 2), fill=sand)
+                    continue
+                for shore, has_shore in (
+                    ((x, y, x + 2, y + 15), column in (0, 3)),
+                    ((x + 13, y, x + 15, y + 15), column in (2, 3)),
+                    ((x, y, x + 15, y + 2), row in (0, 3)),
+                    ((x, y + 13, x + 15, y + 15), row in (2, 3)),
+                ):
+                    if has_shore:
+                        draw.rectangle(shore, fill=sand)
+    return image
+
+
+def wind_grass():
+    """4 frames. The blades bend to the right and back."""
+    image = new(4 * TILE, TILE, "#78c850")
+    draw = ImageDraw.Draw(image)
+    for frame, bend in enumerate((0, 1, 2, 1)):
+        for x, y in ((3, 4), (11, 4), (7, 10)):
+            left = frame * TILE + x
+            draw.rectangle((left, y + 2, left, y + 3), fill="#308040")
+            draw.rectangle((left + bend, y, left + bend, y + 1), fill="#308040")
+    return image
+
+
 def character(color):
-    """3 walk frames per row. Rows face down, up, left, right."""
-    image = new(3 * TILE, 4 * 2 * TILE)
+    """3 walk frames and 2 idle frames per row. Rows face down, up, left, right."""
+    image = new(5 * TILE, 4 * 2 * TILE)
     draw = ImageDraw.Draw(image)
     for row, letter in enumerate("DULR"):
-        for frame in range(3):
+        for frame in range(5):
             x, y = frame * TILE, row * 2 * TILE
             draw.rectangle((x + 4, y + 9, x + 11, y + 16), fill="#f0c8a0", outline=INK)
             draw.rectangle((x + 2, y + 17, x + 13, y + 28), fill=color, outline=INK)
             text(image, (x + 4, y + 19), letter, PAPER)
-            # The feet show the step: both, left, right.
+            # The idle frames show hair that moves to one side and back.
+            hair = x + (4, 4, 4, 5, 6)[frame]
+            draw.rectangle((hair, y + 7, hair + 5, y + 9), fill=INK)
+            # The feet show the step: both, left, right. Both are down in the idle frames.
             if frame != 2:
                 draw.rectangle((x + 4, y + 29, x + 6, y + 31), fill=INK)
             if frame != 1:
@@ -179,6 +219,8 @@ def title_logo():
 PLACEHOLDERS = {
     "tiles/overworld.png": overworld_tiles,
     "tiles/indoor.png": indoor_tiles,
+    "tiles/water.png": water,
+    "tiles/wind_grass.png": wind_grass,
     "characters/player.png": lambda: character("#d05848"),
     "characters/npc.png": lambda: character("#5868b0"),
     "objects/sign.png": sign,
