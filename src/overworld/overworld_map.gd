@@ -8,12 +8,18 @@ signal door_entered(door: Door)
 ## The player pressed Start.
 signal menu_requested
 ## The player agreed to a game of chess and the dialogue is over.
-signal battle_requested(opponent: ChessOpponent)
+signal battle_requested(choice: DialogueChoice)
 
 const SOLID := "solid"
 
+## Opens by itself when a new game starts on this map.
+@export var intro: Dialogue
+
+## Must be set before the map enters the tree if it should outlive the map.
+var progress := StoryProgress.new()
+
 ## Set when a battle follows the dialogue.
-var _opponent: ChessOpponent
+var _battle_choice: DialogueChoice
 
 @onready var _player: Player = $Player
 @onready var _dialogue_box: DialogueBox = $DialogueBox
@@ -35,6 +41,20 @@ func leave_door(door_name: StringName) -> void:
 	var door: Door = get_node(NodePath(door_name))
 	var direction := door.exit_direction()
 	_player.enter(door.cell() + direction, is_blocked, direction)
+
+
+func start_intro() -> void:
+	if intro:
+		_talk(intro)
+
+
+## Call this when the player is back from the battle that the choice led to.
+func finish_battle(choice: DialogueChoice, player_won: bool) -> void:
+	if player_won and choice.win_step:
+		progress.complete(choice.win_step)
+	var reaction := choice.won if player_won else choice.not_won
+	if reaction:
+		_talk(reaction)
 
 
 ## Blocked are cells without any tile, with a solid tile on any layer, or with a building, NPC or
@@ -83,20 +103,23 @@ func _on_player_stepped(cell: Vector2i) -> void:
 
 func _on_player_interacted(cell: Vector2i, facing: Vector2i) -> void:
 	var interactable := _find_interactable(cell)
-	if interactable == null:
-		return
+	if interactable:
+		_talk(interactable.interact(facing, progress))
+
+
+func _talk(dialogue: Dialogue) -> void:
 	_player.is_busy = true
-	_dialogue_box.open(interactable.interact(facing))
+	_dialogue_box.open(dialogue)
 
 
 func _on_choice_chosen(choice: DialogueChoice) -> void:
 	if choice.opponent:
-		_opponent = choice.opponent
+		_battle_choice = choice
 
 
 func _on_dialogue_finished() -> void:
 	_player.is_busy = false
-	if _opponent:
-		var opponent := _opponent
-		_opponent = null
-		battle_requested.emit(opponent)
+	if _battle_choice:
+		var choice := _battle_choice
+		_battle_choice = null
+		battle_requested.emit(choice)

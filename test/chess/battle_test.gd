@@ -69,6 +69,7 @@ func _assert_text_and_end(dialogue: Dialogue) -> void:
 		_press(&"button_a")
 		_press(&"button_a")
 	assert_signal_emit_count(_battle, "finished", 1)
+	assert_signal_emitted_with_parameters(_battle, "finished", [dialogue == _battle.won])
 
 
 ## Moves the cursor to a square with the pad and presses A.

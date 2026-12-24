@@ -18,6 +18,8 @@ func _physics_process(_delta: float) -> void:
 	_sprite.idle()
 
 
-func interact(player_facing: Vector2i) -> Dialogue:
+func interact(player_facing: Vector2i, progress: StoryProgress) -> Dialogue:
 	_sprite.face(-player_facing)
+	if data.later_dialogue and progress.is_complete(data.later_step):
+		return data.later_dialogue
 	return data.dialogue

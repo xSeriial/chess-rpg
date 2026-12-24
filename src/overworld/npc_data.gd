@@ -5,3 +5,6 @@ extends Resource
 ## A sheet from assets/characters in the layout of the player. Idle frames are optional.
 @export var image: Texture2D
 @export var dialogue: Dialogue
+## Replaces the dialogue as soon as the step of the story is complete.
+@export var later_dialogue: Dialogue
+@export var later_step: StringName

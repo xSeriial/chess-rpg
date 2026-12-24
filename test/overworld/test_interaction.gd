@@ -90,7 +90,7 @@ func test_a_does_nothing_during_a_step() -> void:
 
 func test_npc_turns_towards_the_player() -> void:
 	for facing: Vector2i in Player.SHEET_ROWS:
-		_npc.interact(facing)
+		_npc.interact(facing, StoryProgress.new())
 		assert_eq(Player.SHEET_ROWS[_npc_sprite().frame_coords.y], -facing)
 
 

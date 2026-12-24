@@ -5,5 +5,5 @@ extends Interactable
 @export var dialogue: Dialogue
 
 
-func interact(_player_facing: Vector2i) -> Dialogue:
+func interact(_player_facing: Vector2i, _progress: StoryProgress) -> Dialogue:
 	return dialogue
