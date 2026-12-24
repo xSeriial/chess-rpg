@@ -22,6 +22,6 @@ moves = "a5a7 d7e8 b6b8"
 script = ExtResource("lesson")
 title = "Ladder Mate"
 shown = SubResource("Shown")
-comments = Array[String](["One rook already guards the fifth rank. The other one takes the sixth.", "The king can only step along its rank.", "The rooks climb like on a ladder. Check!", "The king has to go back to the last rank.", "No step of the ladder is left. Checkmate!"])
+comments = Array[String](["One rook already guards the fifth rank. The other one takes the sixth.", "The king cannot go forward any more.", "The rooks climb like on a ladder. Check!", "The king has to go back to the last rank.", "No step of the ladder is left. Checkmate!"])
 tip = "Keep your rooks far away from the king, so that it cannot attack them."
 exercises = Array[ExtResource("puzzle")]([SubResource("Exercise1"), SubResource("Exercise2")])
