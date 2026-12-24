@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="NpcData" format=3]
+
+[ext_resource type="Script" path="res://src/overworld/npc_data.gd" id="npc"]
+[ext_resource type="Texture2D" path="res://assets/characters/student.png" id="image"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue.gd" id="dialogue"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue_choice.gd" id="choice"]
+[ext_resource type="Resource" path="res://src/chess/opponents/beginner.tres" id="opponent"]
+
+[sub_resource type="Resource" id="Won"]
+script = ExtResource("dialogue")
+pages = Array[String](["IVY: Well played! I will be ready next time."])
+
+[sub_resource type="Resource" id="NotWon"]
+script = ExtResource("dialogue")
+pages = Array[String](["IVY: Good game! Watch out for your pieces."])
+
+[sub_resource type="Resource" id="Yes"]
+script = ExtResource("choice")
+label = "YES"
+opponent = ExtResource("opponent")
+won = SubResource("Won")
+not_won = SubResource("NotWon")
+played_step = &"match_played"
+
+[sub_resource type="Resource" id="No"]
+script = ExtResource("choice")
+label = "NO"
+
+[sub_resource type="Resource" id="First"]
+script = ExtResource("dialogue")
+pages = Array[String](["IVY: I play every day. Do you want to play today's match against me?"])
+choices = Array[ExtResource("choice")]([SubResource("Yes"), SubResource("No")])
+
+[sub_resource type="Resource" id="Later"]
+script = ExtResource("dialogue")
+pages = Array[String](["IVY: The club is done for today. Go home and get some sleep!"])
+
+[resource]
+script = ExtResource("npc")
+image = ExtResource("image")
+dialogue = SubResource("First")
+later_dialogue = SubResource("Later")
+later_step = &"match_played"

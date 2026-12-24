@@ -8,6 +8,27 @@
 [ext_resource type="Resource" path="res://src/story/pip/intro.tres" id="intro"]
 [ext_resource type="PackedScene" path="res://src/overworld/npc.tscn" id="npc"]
 [ext_resource type="Resource" path="res://src/overworld/npcs/pip.tres" id="pip"]
+[ext_resource type="Script" path="res://src/overworld/sign.gd" id="sign"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue.gd" id="dialogue"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue_choice.gd" id="choice"]
+
+[sub_resource type="Resource" id="NotTired"]
+script = ExtResource("dialogue")
+pages = Array[String](["Your bed. You are not tired yet."])
+
+[sub_resource type="Resource" id="Sleep"]
+script = ExtResource("choice")
+label = "YES"
+is_sleep = true
+
+[sub_resource type="Resource" id="StayUp"]
+script = ExtResource("choice")
+label = "NO"
+
+[sub_resource type="Resource" id="Tired"]
+script = ExtResource("dialogue")
+pages = Array[String](["What a day! Do you want to go to bed?"])
+choices = Array[ExtResource("choice")]([SubResource("Sleep"), SubResource("StayUp")])
 
 [node name="PlayerRoom" type="Node2D"]
 script = ExtResource("map")
@@ -35,5 +56,12 @@ script = ExtResource("door")
 target_map = "res://src/overworld/maps/home_town.tscn"
 target_door = &"PlayerHouseDoor"
 exit_facing = 1
+
+[node name="Bed" type="Node2D" parent="."]
+position = Vector2(128, 16)
+script = ExtResource("sign")
+dialogue = SubResource("NotTired")
+later_dialogue = SubResource("Tired")
+later_step = &"match_played"
 
 [node name="DialogueBox" parent="." instance=ExtResource("box")]
