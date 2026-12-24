@@ -195,6 +195,16 @@ def puzzle_board():
     return image
 
 
+def solved_mark():
+    """Lies over the puzzle board, in its upper right corner."""
+    image = new(TILE, TILE)
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((8, 0, 15, 7), fill="#30a040", outline=INK)
+    draw.line((10, 3, 11, 5), fill=PAPER)
+    draw.line((11, 5, 13, 2), fill=PAPER)
+    return image
+
+
 def gate():
     image = new(TILE, TILE)
     draw = ImageDraw.Draw(image)
@@ -392,6 +402,7 @@ PLACEHOLDERS = {
     "objects/statue.png": statue,
     "objects/sign.png": sign,
     "objects/puzzle_board.png": puzzle_board,
+    "objects/solved_mark.png": solved_mark,
     "objects/gate.png": gate,
     "objects/exclamation.png": exclamation,
     "buildings/player_house.png": lambda: building(5, 4, "HOME", "#d05848"),

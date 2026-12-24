@@ -172,12 +172,12 @@ func _find_interactable(cell: Vector2i) -> Interactable:
 	return null
 
 
-## Hides everyone and everything that appears later in the story.
+## Shows what the player has done, and hides everyone who appears later in the story.
 func _show_everyone_present() -> void:
 	for child in get_children():
 		var interactable := child as Interactable
 		if interactable:
-			interactable.visible = interactable.is_present(progress)
+			interactable.show_progress(progress)
 
 
 func _find_door(cell: Vector2i) -> Door:
