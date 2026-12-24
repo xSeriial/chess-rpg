@@ -44,6 +44,7 @@ Use PNG with a transparent background, few colours and no smoothing.
 | `objects/statue.png` | 16x16 | The statue with the riddles |
 | `objects/sign.png` | 16x16 | A sign the player can read |
 | `objects/puzzle_board.png` | 16x16 | A board with a chess puzzle |
+| `objects/solved_mark.png` | 16x16 | Lies over a solved puzzle board |
 | `objects/gate.png` | 16x16 | A closed gate. It disappears when it opens |
 | `objects/exclamation.png` | 16x16 | Shown over a trainer who has seen the player |
 | `buildings/player_house.png` | any, now 80x64 | The player's house. See [Buildings](#buildings) |

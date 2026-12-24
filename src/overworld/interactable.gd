@@ -14,6 +14,11 @@ func is_present(progress: StoryProgress) -> bool:
 	return not appear_step or progress.is_complete(appear_step)
 
 
+## Call this whenever the story goes on.
+func show_progress(progress: StoryProgress) -> void:
+	visible = is_present(progress)
+
+
 ## player_facing is the direction the player looks in.
 @abstract
 func interact(player_facing: Vector2i, progress: StoryProgress, inventory: Inventory) -> Dialogue

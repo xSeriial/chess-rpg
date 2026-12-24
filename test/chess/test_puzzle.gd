@@ -79,17 +79,27 @@ func test_every_puzzle_is_on_a_map_and_can_be_reached() -> void:
 				continue
 			placed.append(choice.lesson)
 			assert_ne(choice.win_step, &"")
+			assert_false((board.get_node("SolvedMark") as Sprite2D).visible, "not solved yet")
 			assert_gt(choice.reward.min_money, 0)
 			assert_eq(board.interact(Vector2i.UP, map.progress, map.inventory), board.dialogue)
 			map.progress.complete(choice.win_step)
 			assert_eq(
 				board.interact(Vector2i.UP, map.progress, map.inventory), board.later_dialogue
 			)
+			assert_true((board.get_node("SolvedMark") as Sprite2D).visible, "solved")
 			var is_free := func(side: Vector2i) -> bool:
 				return not map.is_blocked(board.cell() + side)
 			assert_true(Player.SHEET_ROWS.any(is_free), board.name)
 	for file in DirAccess.get_files_at(PUZZLES_DIR):
 		assert_eq(placed.count(load(PUZZLES_DIR + file)), 1, file)
+
+
+func test_a_solved_puzzle_is_still_marked_on_the_next_visit() -> void:
+	var map: OverworldMap = load(MAPS_DIR + "home_town.tscn").instantiate()
+	map.progress.complete(&"solved_town_pond")
+	add_child_autofree(map)
+	assert_true((map.get_node("PondPuzzle/SolvedMark") as Sprite2D).visible)
+	assert_false((map.get_node("SchoolPuzzle/SolvedMark") as Sprite2D).visible)
 
 
 func test_the_town_has_no_puzzles_before_the_first_win() -> void:
