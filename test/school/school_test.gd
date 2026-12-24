@@ -25,6 +25,8 @@ func _play_against(student: String, player_won: bool) -> void:
 	simulate(_fade(), Fade.STEPS * 2, 0.0, true)
 	var reaction := choice.won if player_won else choice.not_won
 	assert_eq(_text(), TextPager.paginate(reaction.pages)[0])
+	var pages := _box()._pages
+	assert_eq("You got" in pages[-1], player_won, "the reward comes last")
 	_close_text()
 
 

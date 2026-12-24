@@ -22,6 +22,7 @@
 [ext_resource type="Script" path="res://src/dialogue/dialogue_choice.gd" id="choice"]
 [ext_resource type="Resource" path="res://src/chess/puzzles/town_school_side.tres" id="town_school_side"]
 [ext_resource type="Resource" path="res://src/chess/puzzles/town_pond.tres" id="town_pond"]
+[ext_resource type="Script" path="res://src/items/reward.gd" id="reward"]
 
 [sub_resource type="Resource" id="TownText"]
 script = ExtResource("dialogue")
@@ -40,11 +41,17 @@ pages = Array[String](["The door is locked."])
 script = ExtResource("dialogue")
 pages = Array[String](["The school is still closed."])
 
+[sub_resource type="Resource" id="SchoolPuzzleReward"]
+script = ExtResource("reward")
+min_money = 50
+max_money = 150
+
 [sub_resource type="Resource" id="SchoolPuzzleYes"]
 script = ExtResource("choice")
 label = "YES"
 lesson = ExtResource("town_school_side")
 win_step = &"solved_town_school_side"
+reward = SubResource("SchoolPuzzleReward")
 
 [sub_resource type="Resource" id="SchoolPuzzleNo"]
 script = ExtResource("choice")
@@ -59,11 +66,17 @@ choices = Array[ExtResource("choice")]([SubResource("SchoolPuzzleYes"), SubResou
 script = ExtResource("dialogue")
 pages = Array[String](["You have already solved this puzzle."])
 
+[sub_resource type="Resource" id="PondPuzzleReward"]
+script = ExtResource("reward")
+min_money = 50
+max_money = 150
+
 [sub_resource type="Resource" id="PondPuzzleYes"]
 script = ExtResource("choice")
 label = "YES"
 lesson = ExtResource("town_pond")
 win_step = &"solved_town_pond"
+reward = SubResource("PondPuzzleReward")
 
 [sub_resource type="Resource" id="PondPuzzleNo"]
 script = ExtResource("choice")

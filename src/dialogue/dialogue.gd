@@ -16,3 +16,11 @@ func filled(values: Dictionary) -> Dialogue:
 	for page in pages:
 		copy.pages.append(page.format(values))
 	return copy
+
+
+## A copy with more pages before the choices.
+func extended(more_pages: Array[String]) -> Dialogue:
+	var copy := Dialogue.new()
+	copy.pages = pages + more_pages
+	copy.choices = choices
+	return copy

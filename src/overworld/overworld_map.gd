@@ -23,8 +23,9 @@ const SOLID := "solid"
 ## Opens when the player wakes up on this map. {day} stands for the number of the day.
 @export var morning: Dialogue
 
-## Must be set before the map enters the tree if it should outlive the map.
+## These two must be set before the map enters the tree if they should outlive the map.
 var progress := StoryProgress.new()
+var inventory := Inventory.new()
 
 ## Set when a battle follows the dialogue.
 var _battle_choice: DialogueChoice
@@ -84,11 +85,22 @@ func start_intro() -> void:
 func finish_battle(choice: DialogueChoice, player_won: bool) -> void:
 	if choice.played_step:
 		progress.complete(choice.played_step)
-	if player_won and choice.win_step:
+	_react(choice, player_won, choice.won if player_won else choice.not_won)
+
+
+## Call this when the player is back from the lesson or puzzle that the choice led to.
+func finish_lesson(choice: DialogueChoice, is_complete: bool) -> void:
+	_react(choice, is_complete, null)
+
+
+func _react(choice: DialogueChoice, is_success: bool, reaction: Dialogue) -> void:
+	if is_success and choice.win_step:
 		progress.complete(choice.win_step)
-	var reaction := choice.won if player_won else choice.not_won
-	if reaction:
-		talk(reaction)
+	var text := reaction if reaction else Dialogue.new()
+	if is_success and choice.reward:
+		text = text.extended(choice.reward.give(inventory, _random))
+	if text.pages:
+		talk(text)
 
 
 func wake_up() -> void:

@@ -4,13 +4,14 @@ extends RefCounted
 ## must keep working.
 
 ## Goes up when old saves have to be converted in from_data().
-const VERSION := 1
+const VERSION := 2
 
 ## The name of the map file without its folder. Empty if the save does not know it.
 var map := ""
 var cell := Vector2i.ZERO
 var facing := Vector2i.DOWN
 var progress := StoryProgress.new()
+var inventory := Inventory.new()
 
 
 ## Only strings, numbers, arrays and dictionaries, so that it can be written as JSON.
@@ -21,6 +22,7 @@ func to_data() -> Dictionary:
 		"cell": [cell.x, cell.y],
 		"facing": [facing.x, facing.y],
 		"progress": progress.to_data(),
+		"inventory": inventory.to_data(),
 	}
 
 
@@ -35,7 +37,17 @@ static func from_data(data: Dictionary) -> SaveGame:
 		save.facing = saved_facing
 	if data.get("progress") is Dictionary:
 		save.progress = StoryProgress.from_data(data["progress"])
+	if data.get("inventory") is Dictionary:
+		save.inventory = Inventory.from_data(data["inventory"])
+	if not _is_number(data.get("version")) or data["version"] < 2:
+		_add_items_of_version_2(save)
 	return save
+
+
+## Before version 2 there were no items. Whoever has beaten Vera gets the letter afterwards.
+static func _add_items_of_version_2(save: SaveGame) -> void:
+	if save.progress.is_complete(&"beat_vera") and save.inventory.count(&"scout_letter") == 0:
+		save.inventory.add(&"scout_letter")
 
 
 static func _read_vector(value: Variant, default: Vector2i) -> Vector2i:

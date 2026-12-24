@@ -17,6 +17,8 @@ extends Resource
 @export var win_step: StringName
 ## The step of the story that any end of the game completes.
 @export var played_step: StringName
+## The player gets this for a win or a complete lesson or puzzle.
+@export var reward: Reward
 ## A teacher asks questions from one of these classes, picked at random.
 @export var classes: Array[SchoolClass] = []
 ## This lesson or puzzle starts when the dialogue is over.

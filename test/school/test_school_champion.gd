@@ -25,17 +25,23 @@ func test_the_scout_is_not_there_before_the_win() -> void:
 func test_a_win_brings_the_scout_for_good() -> void:
 	_play_against("Vera", true)
 	assert_true(_map().progress.is_complete(STEP))
+	assert_eq(_map().inventory.count(&"scout_letter"), 1)
+	assert_between(_map().inventory.money, 300, 500)
+	var money := _map().inventory.money
 	_assert_after_the_win()
 	_go_to(&"Exit", "classroom")
 	_map().progress.start_next_day()
 	_map().progress.complete(StoryProgress.CLASS_STEP)
 	_go_to(&"ClubDoor", "chess_club")
 	_assert_after_the_win()
+	assert_eq(_map().inventory.money, money, "outlives the map")
+	assert_eq(_map().inventory.count(&"scout_letter"), 1)
 
 
 func test_without_a_win_the_player_can_try_again_tomorrow() -> void:
 	_play_against("Vera", false)
 	assert_false((_map().get_node("Scout") as Npc).visible)
+	assert_eq(_map().inventory.to_data(), Inventory.new().to_data(), "a loss gives nothing")
 	for student: String in ["Vera", "Ivy"]:
 		assert_false(_talk_to(student), student + " does not play again today")
 	_map().progress.start_next_day()

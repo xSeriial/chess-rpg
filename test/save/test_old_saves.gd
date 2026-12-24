@@ -32,6 +32,27 @@ func test_steps_of_old_saves_are_still_used() -> void:
 			assert_true('&"%s"' % step in sources, "%s of %s is gone" % [step, file])
 
 
+func test_items_of_old_saves_still_exist() -> void:
+	for file in DirAccess.get_files_at(OLD_DIR):
+		var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(OLD_DIR + file))
+		for id: String in data.get("inventory", {}).get("items", {}):
+			assert_not_null(Item.find(id), "%s of %s is gone" % [id, file])
+
+
+func test_version_1_gets_the_letter_only_after_the_win_against_vera() -> void:
+	var inventory := _map(_continue(_read("v1.json"))).inventory
+	assert_eq(inventory.count(&"scout_letter"), 1)
+	assert_eq(inventory.money, 0)
+	var early := SaveGame.from_data({"version": 1, "progress": {"steps": ["beat_pip"]}})
+	assert_eq(early.inventory.count(&"scout_letter"), 0)
+
+
+func test_version_2_keeps_its_coins_and_items() -> void:
+	var inventory := _map(_continue(_read("v2.json"))).inventory
+	assert_eq(inventory.money, 640)
+	assert_eq(inventory.count(&"scout_letter"), 1)
+
+
 func test_released_maps_still_exist() -> void:
 	for map in RELEASED_MAPS:
 		assert_true(ResourceLoader.exists(MAPS_DIR + map + ".tscn"), map)

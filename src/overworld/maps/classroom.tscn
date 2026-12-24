@@ -13,16 +13,23 @@
 [ext_resource type="PackedScene" path="res://src/overworld/puzzle_board.tscn" id="puzzle_board"]
 [ext_resource type="Script" path="res://src/dialogue/dialogue_choice.gd" id="choice"]
 [ext_resource type="Resource" path="res://src/chess/puzzles/classroom.tres" id="classroom"]
+[ext_resource type="Script" path="res://src/items/reward.gd" id="reward"]
 
 [sub_resource type="Resource" id="ClubLocked"]
 script = ExtResource("dialogue")
 pages = Array[String](["The door to the chess club. It opens after today's class."])
+
+[sub_resource type="Resource" id="PuzzleReward"]
+script = ExtResource("reward")
+min_money = 50
+max_money = 150
 
 [sub_resource type="Resource" id="PuzzleYes"]
 script = ExtResource("choice")
 label = "YES"
 lesson = ExtResource("classroom")
 win_step = &"solved_classroom"
+reward = SubResource("PuzzleReward")
 
 [sub_resource type="Resource" id="PuzzleNo"]
 script = ExtResource("choice")

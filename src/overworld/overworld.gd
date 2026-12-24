@@ -1,7 +1,7 @@
 class_name Overworld
 extends Node
 ## Shows one map at a time and changes it when the player walks through a door.
-## The map stands still while the start menu is open or a chess battle or lesson covers it.
+## The map stands still while a menu is open or a chess battle or lesson covers it.
 
 const BATTLE: PackedScene = preload("res://src/chess/battle.tscn")
 const LESSON: PackedScene = preload("res://src/chess/lesson.tscn")
@@ -21,17 +21,21 @@ var save: SaveGame
 
 var _map: OverworldMap
 var _progress := StoryProgress.new()
+var _inventory := Inventory.new()
 ## True if the save file belongs to this game.
 var _is_own_save := false
 
 @onready var _fade: Fade = $Fade
 @onready var _wipe: BattleWipe = $BattleWipe
 @onready var _start_menu: StartMenu = $StartMenu
+@onready var _bag: Bag = $Bag
 
 
 func _ready() -> void:
 	_start_menu.closed.connect(_on_start_menu_closed)
 	_start_menu.save_chosen.connect(_on_save_chosen)
+	_start_menu.bag_chosen.connect(_on_bag_chosen)
+	_bag.closed.connect(_start_menu.open)
 	if save:
 		_continue_game()
 	else:
@@ -42,6 +46,7 @@ func _ready() -> void:
 func _continue_game() -> void:
 	_is_own_save = true
 	_progress = save.progress
+	_inventory = save.inventory
 	var path := MAPS_DIR + save.map + ".tscn"
 	if save.map.is_valid_filename() and ResourceLoader.exists(path):
 		_show_map(path)
@@ -57,6 +62,7 @@ func _show_map(path: String) -> void:
 		_map.queue_free()
 	_map = (load(path) as PackedScene).instantiate()
 	_map.progress = _progress
+	_map.inventory = _inventory
 	_map.door_entered.connect(_on_door_entered)
 	_map.menu_requested.connect(_on_menu_requested)
 	_map.battle_requested.connect(_on_battle_requested)
@@ -104,8 +110,7 @@ func _on_lesson_requested(choice: DialogueChoice) -> void:
 
 func _on_lesson_finished(is_complete: bool, lesson: ChessLesson, choice: DialogueChoice) -> void:
 	await _close_screen(lesson)
-	if is_complete and choice.win_step:
-		_progress.complete(choice.win_step)
+	_map.finish_lesson(choice, is_complete)
 
 
 func _cover_map() -> void:
@@ -153,6 +158,10 @@ func _on_start_menu_closed() -> void:
 	_map.process_mode = Node.PROCESS_MODE_INHERIT
 
 
+func _on_bag_chosen() -> void:
+	_bag.open(_inventory)
+
+
 func _on_save_chosen() -> void:
 	_map.process_mode = Node.PROCESS_MODE_INHERIT
 	if _is_own_save or not save_file.exists():
@@ -167,6 +176,7 @@ func _save_game() -> void:
 	new_save.cell = _map.player_cell()
 	new_save.facing = _map.player_facing()
 	new_save.progress = _progress
+	new_save.inventory = _inventory
 	var is_saved := save_file.write(new_save)
 	_is_own_save = _is_own_save or is_saved
 	_map.talk(saved if is_saved else not_saved)

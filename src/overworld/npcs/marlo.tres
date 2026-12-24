@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://src/dialogue/dialogue.gd" id="dialogue"]
 [ext_resource type="Script" path="res://src/dialogue/dialogue_choice.gd" id="choice"]
 [ext_resource type="Resource" path="res://src/chess/opponents/marlo.tres" id="opponent"]
+[ext_resource type="Script" path="res://src/items/reward.gd" id="reward"]
 
 [sub_resource type="Resource" id="Won"]
 script = ExtResource("dialogue")
@@ -14,6 +15,11 @@ pages = Array[String](["MARLO: Oh, I did not see that coming!"])
 script = ExtResource("dialogue")
 pages = Array[String](["MARLO: I did not lose? I have to tell everyone!"])
 
+[sub_resource type="Resource" id="Reward"]
+script = ExtResource("reward")
+min_money = 40
+max_money = 80
+
 [sub_resource type="Resource" id="Yes"]
 script = ExtResource("choice")
 label = "YES"
@@ -21,6 +27,7 @@ opponent = ExtResource("opponent")
 won = SubResource("Won")
 not_won = SubResource("NotWon")
 played_step = &"match_played"
+reward = SubResource("Reward")
 
 [sub_resource type="Resource" id="No"]
 script = ExtResource("choice")

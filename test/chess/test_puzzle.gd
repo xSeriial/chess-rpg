@@ -77,6 +77,7 @@ func test_every_puzzle_is_on_a_map_and_can_be_reached() -> void:
 			var choice := board.dialogue.choices[0]
 			placed.append(choice.lesson)
 			assert_ne(choice.win_step, &"")
+			assert_gt(choice.reward.min_money, 0)
 			assert_eq(board.interact(Vector2i.UP, map.progress), board.dialogue)
 			map.progress.complete(choice.win_step)
 			assert_eq(board.interact(Vector2i.UP, map.progress), board.later_dialogue)

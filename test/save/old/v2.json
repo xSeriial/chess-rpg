@@ -1,0 +1,25 @@
+{
+	"version": 2,
+	"map": "chess_club",
+	"cell": [5, 5],
+	"facing": [0, -1],
+	"progress": {
+		"day": 7,
+		"steps": [
+			"beat_pip",
+			"beat_vera",
+			"class_passed",
+			"match_played",
+			"solved_town_school_side",
+			"solved_town_pond",
+			"solved_classroom",
+			"solved_chess_club"
+		]
+	},
+	"inventory": {
+		"money": 640,
+		"items": {
+			"scout_letter": 1
+		}
+	}
+}

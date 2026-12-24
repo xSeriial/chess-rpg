@@ -28,15 +28,16 @@ func test_start_opens_the_menu_in_the_top_right_corner() -> void:
 	assert_false(_menu.visible)
 	_open()
 	assert_true(_menu.visible)
-	assert_eq((_menu.get_node("List") as Control).get_rect(), Rect2(184, 0, 56, 48))
-	assert_eq((_menu.get_node("List/Labels") as Label).text, "SAVE\nEXIT")
+	assert_eq((_menu.get_node("List") as Control).get_rect(), Rect2(184, 0, 56, 64))
+	assert_eq((_menu.get_node("List/Labels") as Label).text, "BAG\nSAVE\nEXIT")
 
 
 func test_b_start_and_a_on_exit_close_the_menu() -> void:
 	for action: StringName in [&"button_b", &"button_start", &"button_a"]:
 		_open()
 		assert_true(_menu.visible, action)
-		_press(&"pad_down")
+		for i in 2:
+			_press(&"pad_down")
 		_press(action)
 		simulate(_player, 2, 0.0)
 		assert_false(_menu.visible, action)
@@ -52,7 +53,8 @@ func test_the_world_stands_still_while_the_menu_is_open() -> void:
 func test_the_closing_press_does_not_talk_to_an_npc() -> void:
 	_player.enter(NPC_FRONT, _map.is_blocked, Vector2i.UP)
 	_open()
-	_press(&"pad_down")
+	for i in 2:
+		_press(&"pad_down")
 	_press(&"button_a")
 	assert_false(_box().visible)
 	_press(&"button_a")
