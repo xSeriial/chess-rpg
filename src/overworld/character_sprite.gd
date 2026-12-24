@@ -41,6 +41,6 @@ func idle() -> void:
 
 ## The column after some ticks: the standing frame, then every idle frame, then again.
 static func idle_column(ticks: int, columns: int) -> int:
-	var idle_columns := columns - WALK_COLUMNS
+	var idle_columns := maxi(0, columns - WALK_COLUMNS)
 	var step := ticks / IDLE_FRAME_TICKS % (idle_columns + 1)
 	return 0 if step == 0 else WALK_COLUMNS + step - 1
