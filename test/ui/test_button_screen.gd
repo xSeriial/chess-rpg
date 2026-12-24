@@ -42,9 +42,9 @@ func test_shows_every_button_and_leads_back_to_the_menu() -> void:
 func test_the_next_key_is_the_new_one() -> void:
 	_open()
 	_select(&"button_a")
-	assert_string_contains(_description(), "button for A.")
+	assert_string_contains(_description(), "button for A?")
 	_send(_key(KEY_K))
-	assert_false(_description().contains("button for A."))
+	assert_false(_description().contains("button for A?"))
 	assert_eq(_settings.key_name(&"button_a"), "K")
 	assert_true(InputMap.event_is_action(_key(KEY_K), &"button_a"))
 	assert_false(InputMap.event_is_action(_key(KEY_X), &"button_a"))
@@ -104,6 +104,37 @@ func test_works_again_after_a_restart_and_can_be_reset() -> void:
 	assert_eq(_settings.gamepad_number(&"button_b"), JOY_BUTTON_B)
 	ButtonSettings.new(PATH).restore()
 	assert_eq(_settings.key_name(&"button_a"), "X", "also after a restart")
+
+
+## The key that confirms is still down when it loses its button.
+func test_the_first_keys_work_right_after_a_reset(
+	is_restart: bool = use_parameters([false, true])
+) -> void:
+	_settings.assign(&"button_a", _key(KEY_K))
+	if is_restart:
+		InputMap.load_from_project_settings()
+		_settings.restore()
+	_open()
+	_screen._list.select(ButtonSettings.LABELS.size())
+	_send(_key(KEY_K))
+	assert_false(Input.is_action_pressed(&"button_a"))
+	assert_eq(_settings.key_name(&"button_a"), "X")
+	_screen._list.select(0)
+	_send(_key(KEY_X))
+	assert_eq(_screen._waiting, &"pad_up", "A confirms")
+
+
+func test_a_changed_key_is_not_stuck() -> void:
+	_open()
+	_screen._list.select(ButtonSettings.LABELS.keys().find(&"button_a"))
+	var old := _key(KEY_X)
+	old.pressed = true
+	Input.parse_input_event(old)
+	Input.flush_buffered_events()
+	_send(_key(KEY_K))
+	assert_false(Input.is_action_pressed(&"button_a"))
+	_send(_key(KEY_K))
+	assert_eq(_screen._waiting, &"button_a", "the new key confirms")
 
 
 func test_ignores_a_broken_file() -> void:
