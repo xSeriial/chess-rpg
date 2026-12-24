@@ -7,7 +7,7 @@
 
 [node name="Overworld" type="Node"]
 script = ExtResource("1")
-first_map = "res://src/overworld/maps/test_map.tscn"
+first_map = "res://src/overworld/maps/player_room.tscn"
 
 [node name="StartMenu" parent="." instance=ExtResource("3")]
 
