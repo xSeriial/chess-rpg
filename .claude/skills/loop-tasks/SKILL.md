@@ -9,8 +9,8 @@ One session handles issue after issue until a stop condition below is met. GitHu
 2. **Find the state** and continue at the matching step:
    | State | Next |
    |---|---|
-   | A pull request to `develop` from an issue branch is open | Resolve conflicts with `develop` first, because CI does not start with them. Review it again if you do not know of a PASS. Then step 5 |
-   | Any other pull request to `develop` is open | Stop |
+   | A pull request to `develop` from an issue branch of this repository is open | Resolve conflicts with `develop` first, because CI does not start with them. Review it again if you do not know of a PASS. Then step 5 |
+   | Any other pull request to `develop` is open, also every one from a fork | Stop |
    | An issue branch without a merged pull request exists | Step 4 |
    | Neither | Step 3 |
 3. **Pick** the issue that `tools/next_issue.py` prints, and run `start-issue` with its number. `none`: stop. Split an issue that is too big as in step 2 of `work-tasks`.
@@ -39,4 +39,4 @@ Stop and tell the user why, what is merged and what is open, when:
 - CI fails 3 times on the same pull request, or the reviewer gives no PASS after 3 rounds
 - the user says so
 
-Never merge to `main`. Releases stay with the user. Do not add new issues on your own, apart from splitting. Suggest them at the end.
+Never merge a pull request from a fork, and never merge to `main`. Releases stay with the user. Do not add new issues on your own, apart from splitting. Suggest them at the end.
