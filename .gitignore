@@ -37,3 +37,6 @@ __pycache__/
 *.pfx
 *.keystore
 *.jks
+
+# Exported builds
+build/

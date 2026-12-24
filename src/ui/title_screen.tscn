@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/ui/title_screen.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/ui/title_background.png" id="2"]
 [ext_resource type="Texture2D" path="res://assets/ui/title_logo.png" id="3"]
+[ext_resource type="Script" path="res://src/ui/web_update.gd" id="4"]
 
 [node name="TitleScreen" type="Control"]
 layout_mode = 3
@@ -37,5 +38,8 @@ text = "PRESS START"
 [node name="BlinkTimer" type="Timer" parent="."]
 wait_time = 0.5
 autostart = true
+
+[node name="WebUpdate" type="Node" parent="."]
+script = ExtResource("4")
 
 [connection signal="timeout" from="BlinkTimer" to="." method="_on_blink_timer_timeout"]
