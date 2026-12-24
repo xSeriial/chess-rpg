@@ -19,7 +19,8 @@ const RELEASED_MAPS: Array[String] = [
 	"bishops_bay_shop",
 	"route_3",
 	"knightholm",
-	"knightholm_arena"
+	"knightholm_arena",
+	"cave"
 ]
 
 
