@@ -4,6 +4,8 @@ A story game in classic GBA style that teaches chess. Explore a pixel-art world,
 
 Built with [Godot 4.8](https://godotengine.org). In early development.
 
+**[Play in the browser](https://xseriial.github.io/chess-rpg/)**: always the latest `develop`, on phones and computers.
+
 ## Run
 Needs Godot 4.8. Import the project once after cloning:
 ```bash

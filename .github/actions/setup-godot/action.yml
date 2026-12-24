@@ -1,0 +1,57 @@
+name: Set up Godot
+description: Installs the Godot version from .godot-version, and what it needs to export for the web.
+inputs:
+  web:
+    description: "'true' to install the export templates for the web too"
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    - id: godot
+      shell: bash
+      run: |
+        version="$(cat .godot-version)"
+        echo "version=$version" >> "$GITHUB_OUTPUT"
+        echo "templates=$HOME/.local/share/godot/export_templates/${version/-/.}" >> "$GITHUB_OUTPUT"
+        echo "$HOME/godot" >> "$GITHUB_PATH"
+    - id: cache
+      uses: actions/cache@v6
+      with:
+        path: ~/godot
+        key: godot-${{ steps.godot.outputs.version }}
+    - name: Download Godot
+      if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        VERSION: ${{ steps.godot.outputs.version }}
+      run: |
+        name="Godot_v${VERSION}_linux.x86_64"
+        base="https://github.com/godotengine/godot/releases/download/${VERSION}"
+        cd "$RUNNER_TEMP"
+        curl -fsSL --retry 3 -O "$base/$name.zip" -O "$base/SHA512-SUMS.txt"
+        grep " $name.zip\$" SHA512-SUMS.txt | sha512sum -c -
+        unzip -q "$name.zip"
+        install -D -m 755 "$name" ~/godot/godot
+    - id: templates
+      if: inputs.web == 'true'
+      uses: actions/cache@v6
+      with:
+        path: ${{ steps.godot.outputs.templates }}
+        key: godot-web-templates-${{ steps.godot.outputs.version }}
+    # The download has the templates of all platforms. Only the one for the web is kept.
+    - name: Download the web template
+      if: inputs.web == 'true' && steps.templates.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        VERSION: ${{ steps.godot.outputs.version }}
+        TEMPLATES: ${{ steps.godot.outputs.templates }}
+      run: |
+        name="Godot_v${VERSION}_export_templates.tpz"
+        base="https://github.com/godotengine/godot/releases/download/${VERSION}"
+        cd "$RUNNER_TEMP"
+        curl -fsSL --retry 3 -O "$base/$name" -O "$base/SHA512-SUMS.txt"
+        grep " $name\$" SHA512-SUMS.txt | sha512sum -c -
+        mkdir -p "$TEMPLATES"
+        unzip -q -j "$name" templates/version.txt templates/web_release.zip -d "$TEMPLATES"
+        rm "$name"

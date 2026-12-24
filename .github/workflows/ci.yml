@@ -43,28 +43,39 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - id: godot
-        run: echo "version=$(cat .godot-version)" >> "$GITHUB_OUTPUT"
-      - id: cache
-        uses: actions/cache@v6
-        with:
-          path: ~/godot
-          key: godot-${{ steps.godot.outputs.version }}
-      - name: Download Godot
-        if: steps.cache.outputs.cache-hit != 'true'
-        env:
-          VERSION: ${{ steps.godot.outputs.version }}
-        run: |
-          name="Godot_v${VERSION}_linux.x86_64"
-          base="https://github.com/godotengine/godot/releases/download/${VERSION}"
-          cd "$RUNNER_TEMP"
-          curl -fsSL --retry 3 -O "$base/$name.zip" -O "$base/SHA512-SUMS.txt"
-          grep " $name.zip\$" SHA512-SUMS.txt | sha512sum -c -
-          unzip -q "$name.zip"
-          install -D -m 755 "$name" ~/godot/godot
-      - run: echo "$HOME/godot" >> "$GITHUB_PATH"
+      - uses: ./.github/actions/setup-godot
       - run: ./run_tests.sh
       - run: python3 -m unittest tools/tests/test_screenshot.py
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-godot
+        with:
+          web: "true"
+      - run: tools/build_web.sh
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
+        with:
+          path: build/web
+
+  # The only job that may write. It runs no code of the repository.
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
+    needs: [lint, test, web]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    concurrency:
+      group: pages
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
 
   policy:
     if: github.event_name == 'pull_request'
