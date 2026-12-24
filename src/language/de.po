@@ -1789,3 +1789,6 @@ msgstr "PIP: Siehst du? Von wegen blutiger Anfang! Das ist lange her!"
 
 msgid "Your opponent gives up. You won the game!"
 msgstr "Dein Gegenüber gibt auf. Du hast die Partie gewonnen!"
+
+msgid "YOU WON"
+msgstr "GEWONNEN"

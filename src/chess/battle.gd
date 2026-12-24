@@ -147,6 +147,7 @@ func _next_turn() -> void:
 	elif _does_opponent_give_up():
 		_has_opponent_given_up = true
 		_is_over = true
+		_status.text = _status_text()
 		_talk(opponent_gave_up)
 	else:
 		_state = State.THINKING
@@ -233,6 +234,8 @@ func _is_weakness_new() -> bool:
 
 ## At most 9 characters per line.
 func _status_text() -> String:
+	if _has_opponent_given_up:
+		return tr("YOU WON")
 	if game.result == ChessGame.Result.CHECKMATE:
 		return tr("CHECKMATE")
 	if game.result != ChessGame.Result.ONGOING:

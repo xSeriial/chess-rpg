@@ -11,6 +11,7 @@ func test_the_player_wins_when_the_opponent_gives_up() -> void:
 	assert_false(_box.visible, "never at the start of a game")
 	_play("a3", "a4")
 	assert_true(_box.visible)
+	assert_eq(_status(), "YOU WON")
 	var text := TextPager.paginate(_battle.opponent_gave_up.pages)
 	assert_eq(_text(), text[0])
 	for page in text:
