@@ -312,7 +312,7 @@ msgid "LUCKY COIN"
 msgstr "GLÜCKSMÜNZE"
 
 msgid "A win gives double coins."
-msgstr "Ein Sieg gibt doppelt Geld"
+msgstr "Siege geben doppelt Geld."
 
 msgid "If you win this game, you get twice the coins!"
 msgstr "Wenn du diese Partie gewinnst, bekommst du doppelt so viele Münzen!"
