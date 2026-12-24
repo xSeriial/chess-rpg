@@ -23,18 +23,22 @@ func is_passed() -> bool:
 
 
 func start() -> Dialogue:
-	return _ask("Today's class is %s. Here is your first question!" % _subject)
+	return _ask(
+		tr("Today's class is {subject}. Here is your first question!").format(
+			{"subject": tr(_subject)}
+		)
+	)
 
 
 ## Takes a choice of the last dialogue and returns the next one.
 func answer(choice: DialogueChoice) -> Dialogue:
 	if choice != _right_choice:
-		return _ask("Not quite. Think again!")
+		return _ask(tr("Not quite. Think again!"))
 	_questions.pop_front()
 	if not is_passed():
-		return _ask("That is right!")
+		return _ask(tr("That is right!"))
 	var end := Dialogue.new()
-	end.pages = ["That is right! You passed today's class. Well done!"]
+	end.pages = [tr("That is right! You passed today's class. Well done!")]
 	return end
 
 

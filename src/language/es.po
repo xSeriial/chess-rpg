@@ -403,3 +403,1251 @@ msgstr "Tu bolsa aún está vacía."
 
 msgid "You have no battle items."
 msgstr "No tienes objetos de duelo."
+
+msgid "White takes the centre."
+msgstr "Las blancas ocupan el centro."
+
+msgid "A quiet step that prepares the next one."
+msgstr "Un paso tranquilo que prepara el siguiente."
+
+msgid "White takes even more space."
+msgstr "Las blancas ganan aún más espacio."
+
+msgid "We attack e4, and the pawn on c6 protects us."
+msgstr "Atacamos e4, y el peón de c6 nos protege."
+
+msgid "White protects the pawn with a knight."
+msgstr "Las blancas protegen el peón con un caballo."
+
+msgid "We trade the pawns."
+msgstr "Cambiamos los peones."
+
+msgid "The knight takes back."
+msgstr "El caballo recaptura."
+
+msgid "Our bishop comes out and attacks the knight!"
+msgstr "¡Nuestro alfil sale y ataca al caballo!"
+
+msgid "Your bishop is already outside of the pawns. That makes your position easy to play."
+msgstr "Tu alfil ya está fuera de los peones. Así tu posición es fácil de jugar."
+
+msgid "We begin on the side, and our pawn looks at the centre from there."
+msgstr "Empezamos por un lado, y desde allí nuestro peón mira al centro."
+
+msgid "Black takes the centre with the king's pawn."
+msgstr "Las negras ocupan el centro con el peón de rey."
+
+msgid "Our knight watches the square d5."
+msgstr "Nuestro caballo vigila la casilla d5."
+
+msgid "Black's knight comes out."
+msgstr "Sale el caballo negro."
+
+msgid "Our other knight attacks the pawn on e5."
+msgstr "Nuestro otro caballo ataca el peón de e5."
+
+msgid "Black protects it with a knight."
+msgstr "Las negras lo protegen con un caballo."
+
+msgid "We make room for our bishop. From g2 it will look at the centre too."
+msgstr "Hacemos sitio para nuestro alfil. Desde g2 también mirará al centro."
+
+msgid "Put your bishop on g2 and castle."
+msgstr "Pon tu alfil en g2 y enroca."
+
+msgid "A small step that prepares the next one."
+msgstr "Un pequeño paso que prepara el siguiente."
+
+msgid "Now we attack the pawn on e4!"
+msgstr "¡Ahora atacamos el peón de e4!"
+
+msgid "White protects it with a knight."
+msgstr "Las blancas lo protegen con un caballo."
+
+msgid "One more attacker on e4. White has to do something!"
+msgstr "Otro atacante más sobre e4. ¡Las blancas tienen que hacer algo!"
+
+msgid "Later, push the pawn to c5 and attack the centre again."
+msgstr "Más tarde, avanza el peón a c5 y ataca otra vez el centro."
+
+msgid "Our king's pawn takes the centre. The bishop and the queen can come out now."
+msgstr "Nuestro peón de rey ocupa el centro. El alfil y la dama ya pueden salir."
+
+msgid "Black does the same."
+msgstr "Las negras hacen lo mismo."
+
+msgid "Our knight attacks the pawn on e5."
+msgstr "Nuestro caballo ataca el peón de e5."
+
+msgid "Our bishop looks at f7, the weakest point next to the king!"
+msgstr "Nuestro alfil mira a f7, ¡el punto más débil junto al rey!"
+
+msgid "Castle soon, and then attack f7."
+msgstr "Enroca pronto y después ataca f7."
+
+msgid "Our king's pawn takes the centre."
+msgstr "Nuestro peón de rey ocupa el centro."
+
+msgid "We offer a pawn to pull Black's pawn out of the centre!"
+msgstr "¡Ofrecemos un peón para sacar del centro al peón negro!"
+
+msgid "Black takes it."
+msgstr "Las negras lo capturan."
+
+msgid "Our knight comes out and stops the queen from giving check on h4."
+msgstr "Nuestro caballo sale e impide que la dama dé jaque en h4."
+
+msgid "Play your pawn to d4 and attack f7 with your bishop."
+msgstr "Juega el peón a d4 y ataca f7 con el alfil."
+
+msgid "White's queen's pawn takes the centre."
+msgstr "El peón de dama blanco ocupa el centro."
+
+msgid "Our knight comes out and stops the pawn on e2 from moving two squares for now."
+msgstr "Nuestro caballo sale e impide por ahora que el peón de e2 avance dos casillas."
+
+msgid "White takes more space."
+msgstr "Las blancas ganan más espacio."
+
+msgid "We make room for our bishop."
+msgstr "Hacemos sitio para nuestro alfil."
+
+msgid "White's knight comes out."
+msgstr "Sale el caballo blanco."
+
+msgid "Our bishop looks through the whole centre."
+msgstr "Nuestro alfil mira a través de todo el centro."
+
+msgid "White has a big centre now. We let it happen!"
+msgstr "Las blancas tienen ahora un gran centro. ¡Lo permitimos!"
+
+msgid "Our pawn guards e5 against White's pawns."
+msgstr "Nuestro peón vigila e5 frente a los peones blancos."
+
+msgid "Castle, and then attack the centre with your pawn to e5."
+msgstr "Enroca y después ataca el centro con el peón a e5."
+
+msgid "Our queen's pawn takes the centre. The queen already protects it."
+msgstr "Nuestro peón de dama ocupa el centro. La dama ya lo protege."
+
+msgid "Our bishop comes out early, before the pawns lock it in."
+msgstr "Nuestro alfil sale pronto, antes de que los peones lo encierren."
+
+msgid "Black brings out a knight."
+msgstr "Las negras sacan un caballo."
+
+msgid "And so do we. This works against nearly everything!"
+msgstr "Y nosotros también. ¡Esto funciona contra casi todo!"
+
+msgid "Next, put pawns on e3 and c3. They hold the centre together."
+msgstr "Después, pon peones en e3 y c3. Mantienen unido el centro."
+
+msgid "Our queen's pawn takes the centre."
+msgstr "Nuestro peón de dama ocupa el centro."
+
+msgid "We offer a pawn to pull Black away from the centre!"
+msgstr "¡Ofrecemos un peón para alejar a las negras del centro!"
+
+msgid "If Black takes the pawn, move the king's pawn. Your bishop can often win it back."
+msgstr "Si las negras capturan el peón, mueve el peón de rey. Tu alfil a menudo puede recuperarlo."
+
+msgid "We do the same."
+msgstr "Hacemos lo mismo."
+
+msgid "White offers us a pawn. Do not be greedy!"
+msgstr "Las blancas nos ofrecen un peón. ¡Sin avaricia!"
+
+msgid "We protect d5 instead of taking the pawn."
+msgstr "Protegemos d5 en vez de capturar el peón."
+
+msgid "White attacks d5 once more."
+msgstr "Las blancas atacan d5 otra vez."
+
+msgid "And we protect it once more."
+msgstr "Y nosotros lo protegemos otra vez."
+
+msgid "Next, put the bishop on e7 and castle."
+msgstr "Después, pon el alfil en e7 y enroca."
+
+msgid "White's king's pawn takes the centre."
+msgstr "El peón de rey blanco ocupa el centro."
+
+msgid "We attack it at once!"
+msgstr "¡Lo atacamos de inmediato!"
+
+msgid "White takes our pawn."
+msgstr "Las blancas capturan nuestro peón."
+
+msgid "Our queen takes back."
+msgstr "Nuestra dama recaptura."
+
+msgid "The knight attacks our queen."
+msgstr "El caballo ataca a nuestra dama."
+
+msgid "Our queen steps aside. It is safe on a5."
+msgstr "Nuestra dama se aparta. En a5 está a salvo."
+
+msgid "Bring out your knights and the bishop from c8 next."
+msgstr "Después, saca tus caballos y el alfil de c8."
+
+msgid "Now we open the centre at once!"
+msgstr "¡Ahora abrimos el centro de inmediato!"
+
+msgid "Black takes our pawn."
+msgstr "Las negras capturan nuestro peón."
+
+msgid "We take back. Our knight is strong in the centre, and both bishops can come out."
+msgstr "Recapturamos. Nuestro caballo es fuerte en el centro, y los dos alfiles pueden salir."
+
+msgid "Bring out your bishops and castle soon."
+msgstr "Saca tus alfiles y enroca pronto."
+
+msgid "We fight for the square d4 from the side."
+msgstr "Luchamos por la casilla d4 desde un lado."
+
+msgid "White wants to push the queen's pawn."
+msgstr "Las blancas quieren avanzar el peón de dama."
+
+msgid "This keeps the white pawn away from e5."
+msgstr "Esto mantiene al peón blanco lejos de e5."
+
+msgid "White opens the centre."
+msgstr "Las blancas abren el centro."
+
+msgid "We take. Now we have more pawns in the centre!"
+msgstr "Capturamos. ¡Ahora tenemos más peones en el centro!"
+
+msgid "Our knight attacks the pawn on e4."
+msgstr "Nuestro caballo ataca el peón de e4."
+
+msgid "Your pawn has left the c-file. Put a rook there!"
+msgstr "Tu peón ha dejado la columna c. ¡Pon allí una torre!"
+
+msgid "We stop it with our own pawn."
+msgstr "Lo frenamos con nuestro propio peón."
+
+msgid "White attacks our pawn on d5."
+msgstr "Las blancas atacan nuestro peón de d5."
+
+msgid "We protect it with another pawn. The bishop on c8 stays free."
+msgstr "Lo protegemos con otro peón. El alfil de c8 queda libre."
+
+msgid "Ours does too, and it also protects d5."
+msgstr "El nuestro también, y además protege d5."
+
+msgid "Take the pawn on c4 when you can, and then bring out your bishop from c8."
+msgstr "Captura el peón de c4 cuando puedas y después saca tu alfil de c8."
+
+msgid "Caro-Kann Defence"
+msgstr "Defensa Caro-Kann"
+
+msgid "English Opening"
+msgstr "Apertura Inglesa"
+
+msgid "French Defence"
+msgstr "Defensa Francesa"
+
+msgid "Italian Game"
+msgstr "Apertura Italiana"
+
+msgid "King's Gambit"
+msgstr "Gambito de Rey"
+
+msgid "King's Indian Defence"
+msgstr "Defensa India de Rey"
+
+msgid "London System"
+msgstr "Sistema Londres"
+
+msgid "Queen's Gambit"
+msgstr "Gambito de Dama"
+
+msgid "Queen's Gambit Declined"
+msgstr "Gambito de Dama Rehusado"
+
+msgid "Scandinavian Defence"
+msgstr "Defensa Escandinava"
+
+msgid "Scotch Game"
+msgstr "Apertura Escocesa"
+
+msgid "Sicilian Defence"
+msgstr "Defensa Siciliana"
+
+msgid "Slav Defence"
+msgstr "Defensa Eslava"
+
+msgid "A crack in the ice!"
+msgstr "¡Una grieta en el hielo!"
+
+msgid "Oh no, not this opening!"
+msgstr "¡Oh, no, esta apertura no!"
+
+msgid "My plan is melting!"
+msgstr "¡Mi plan se derrite!"
+
+msgid "Ugh, this one is steeper than any hill!"
+msgstr "¡Uf, esta es más empinada que cualquier colina!"
+
+msgid "Not this one! I lose to it every time."
+msgstr "¡Esta no! Siempre pierdo contra ella."
+
+msgid "So you found my weak spot..."
+msgstr "Así que has encontrado mi punto débil..."
+
+msgid "This opening swims faster than my fish!"
+msgstr "¡Esta apertura nada más rápido que mis peces!"
+
+msgid "My map has no way out of this opening!"
+msgstr "¡Mi mapa no tiene salida para esta apertura!"
+
+msgid "That opening again? It is like fog to me!"
+msgstr "¿Otra vez esa apertura? ¡Para mí es como niebla!"
+
+msgid "I slipped! Not this one again!"
+msgstr "¡He resbalado! ¡Otra vez esta no!"
+
+msgid "A storm! How did you know?"
+msgstr "¡Una tormenta! ¿Cómo lo sabías?"
+
+msgid "Wait, what are you doing there?"
+msgstr "Espera, ¿qué haces ahí?"
+
+msgid "This opening? In my own arena?"
+msgstr "¿Esta apertura? ¿En mi propia arena?"
+
+msgid "Oh no! I never know what to do here..."
+msgstr "¡Oh, no! Aquí nunca sé qué hacer..."
+
+msgid "Oh dear, I have sunk like this before!"
+msgstr "¡Ay, así ya me hundí una vez!"
+
+msgid "Hm. I should have read that chapter!"
+msgstr "Hm. ¡Debí leer ese capítulo!"
+
+msgid "Help! There is a hole in my boat!"
+msgstr "¡Socorro! ¡Mi barco tiene un agujero!"
+
+msgid "The wind has turned against me!"
+msgstr "¡El viento se ha vuelto contra mí!"
+
+msgid "Oh no, I skipped this lesson!"
+msgstr "¡Oh, no, me salté esta lección!"
+
+msgid "You come from the side? Nobody does that here!"
+msgstr "¿Vienes por un lado? ¡Aquí nadie hace eso!"
+
+msgid "Oh! This opening ruined my last picnic!"
+msgstr "¡Oh! ¡Esta apertura me arruinó el último pícnic!"
+
+msgid "My fingers are too cold for this opening!"
+msgstr "¡Tengo los dedos muy fríos para esta apertura!"
+
+msgid "What? Who told you about my weak spot?"
+msgstr "¿Qué? ¿Quién te ha contado mi punto débil?"
+
+msgid "Who told you that I hate this opening?"
+msgstr "¿Quién te ha dicho que odio esta apertura?"
+
+msgid "Brr! That gives me the shivers!"
+msgstr "¡Brr! ¡Me da escalofríos!"
+
+msgid "Back Rank Mate"
+msgstr "Mate del pasillo"
+
+msgid "The rook goes to the last rank. The king's own pawns lock it in!"
+msgstr "La torre va a la última fila. ¡Los propios peones encierran al rey!"
+
+msgid "Move one of your own pawns early, so that your king has a way out."
+msgstr "Mueve pronto uno de tus peones para que tu rey tenga una salida."
+
+msgid "Ladder Mate"
+msgstr "Mate de la escalera"
+
+msgid "One rook already guards the fifth rank. The other one takes the sixth."
+msgstr "Una torre ya vigila la quinta fila. La otra toma la sexta."
+
+msgid "The king cannot go forward any more."
+msgstr "El rey ya no puede avanzar."
+
+msgid "The rooks climb like on a ladder. Check!"
+msgstr "Las torres suben como por una escalera. ¡Jaque!"
+
+msgid "The king has to go back to the last rank."
+msgstr "El rey tiene que volver a la última fila."
+
+msgid "No step of the ladder is left. Checkmate!"
+msgstr "No queda ningún peldaño. ¡Jaque mate!"
+
+msgid "Keep your rooks far away from the king, so that it cannot attack them."
+msgstr "Mantén tus torres lejos del rey para que no pueda atacarlas."
+
+msgid "Scholar's Mate"
+msgstr "Mate del pastor"
+
+msgid "We open the way for the queen and the bishop."
+msgstr "Abrimos el camino a la dama y al alfil."
+
+msgid "The queen comes out and looks at f7."
+msgstr "La dama sale y mira a f7."
+
+msgid "Black protects the pawn on e5."
+msgstr "Las negras protegen el peón de e5."
+
+msgid "Now the bishop looks at f7 too!"
+msgstr "¡Ahora el alfil también mira a f7!"
+
+msgid "Black attacks the queen, but does not see the danger."
+msgstr "Las negras atacan a la dama, pero no ven el peligro."
+
+msgid "The queen takes on f7, and the bishop protects her. Checkmate!"
+msgstr "La dama captura en f7 y el alfil la protege. ¡Jaque mate!"
+
+msgid "Good players know how to stop this. Always look at who attacks f7 or f2!"
+msgstr "Quien juega bien sabe evitarlo. ¡Mira siempre quién ataca f7 o f2!"
+
+msgid "Smothered Mate"
+msgstr "Mate de la coz"
+
+msgid "Only a knight can do this. The king is smothered by its own pieces!"
+msgstr "Solo un caballo puede hacerlo. ¡Sus propias piezas ahogan al rey!"
+
+msgid "Sometimes you can give up your queen to lock the king in."
+msgstr "A veces puedes sacrificar tu dama para encerrar al rey."
+
+msgid "White to move. Checkmate in 2 moves!"
+msgstr "Juegan blancas. ¡Mate en 2 jugadas!"
+
+msgid "White to move. Win the black queen!"
+msgstr "Juegan blancas. ¡Gana la dama negra!"
+
+msgid "White to move. Checkmate in 1 move!"
+msgstr "Juegan blancas. ¡Mate en 1 jugada!"
+
+msgid "BISHOPS BAY\nWhere the sea meets the board."
+msgstr "BISHOPS BAY\nDonde el mar toca tablero."
+
+msgid "BAY ARENA\nLeader: MARISOL"
+msgstr "ARENA DE LA BAHÍA\nLíder: MARISOL"
+
+msgid "The door is locked."
+msgstr "La puerta está cerrada con llave."
+
+msgid "The gate to Route 3. Only players with the BISHOP BADGE may pass."
+msgstr "La puerta a la Ruta 3. Solo se puede pasar con la INSIGNIA DE ALFIL."
+
+msgid "You show the BISHOP BADGE. The gate opens!"
+msgstr "Enseñas la INSIGNIA DE ALFIL. ¡La puerta se abre!"
+
+msgid "Win against the leader to earn the BISHOP BADGE. Even the sea has a weak spot!"
+msgstr "Gana al líder para conseguir la INSIGNIA DE ALFIL. ¡Hasta el mar tiene un punto débil!"
+
+msgid "A chess board with a puzzle on it. Do you want to try?"
+msgstr "Un tablero de ajedrez con un problema. ¿Quieres intentarlo?"
+
+msgid "You have already solved this puzzle."
+msgstr "Ya has resuelto este problema."
+
+msgid "The door to the chess club. It opens after today's class."
+msgstr "La puerta del club de ajedrez. Se abre después de la clase de hoy."
+
+msgid "PAWNFIELD\nA small town with big dreams."
+msgstr "PAWNFIELD\nPueblo de grandes sueños."
+
+msgid "PAWNFIELD SCHOOL"
+msgstr "ESCUELA DE PAWNFIELD"
+
+msgid "PAWNFIELD SHOP\nNew goods every day!"
+msgstr "TIENDA DE PAWNFIELD\n¡Novedades cada día!"
+
+msgid "The gate to Route 1. Only players with a letter from a scout may leave the town."
+msgstr "La puerta a la Ruta 1. Solo se puede salir del pueblo con la CARTA DEL OJEADOR."
+
+msgid "You show the SCOUT LETTER. The gate opens!"
+msgstr "Enseñas la CARTA DEL OJEADOR. ¡La puerta se abre!"
+
+msgid "The school is still closed."
+msgstr "La escuela aún está cerrada."
+
+msgid "KNIGHTHOLM\nWhere winter never ends."
+msgstr "KNIGHTHOLM\nEl invierno sin fin."
+
+msgid "KNIGHTHOLM ARENA\nLeader: SOLVEIG"
+msgstr "ARENA DE KNIGHTHOLM\nLíder: SOLVEIG"
+
+msgid "Win against the leader to earn the KNIGHT BADGE. Even knights can be caught!"
+msgstr "Gana al líder para conseguir la INSIGNIA DE CABALLO. ¡Hasta los caballos se pueden atrapar!"
+
+msgid "Your bed. You are not tired yet."
+msgstr "Tu cama. Aún no tienes sueño."
+
+msgid "What a day! Do you want to go to bed?"
+msgstr "¡Qué día! ¿Quieres irte a la cama?"
+
+msgid "Day {day}. Time for school!"
+msgstr "Día {day}. ¡Hora de ir a la escuela!"
+
+msgid "ROOKFORD\nThe city of towers."
+msgstr "ROOKFORD\nLa ciudad de las torres."
+
+msgid "ROOKFORD ARENA\nLeader: TORVA"
+msgstr "ARENA DE ROOKFORD\nLíder: TORVA"
+
+msgid "The gate to Route 2. Only players with the ROOK BADGE may pass."
+msgstr "La puerta a la Ruta 2. Solo se puede pasar con la INSIGNIA DE TORRE."
+
+msgid "You show the ROOK BADGE. The gate opens!"
+msgstr "Enseñas la INSIGNIA DE TORRE. ¡La puerta se abre!"
+
+msgid "Win against the leader to earn the ROOK BADGE. Every tower has a weak spot!"
+msgstr "Gana al líder para conseguir la INSIGNIA DE TORRE. ¡Toda torre tiene un punto débil!"
+
+msgid "ROUTE 1\nTrainers play whoever crosses their view!"
+msgstr "RUTA 1\n¡Si te ven, te toca jugar!"
+
+msgid "ROUTE 2\nThe lake road to Bishops Bay."
+msgstr "RUTA 2\nPor el lago a Bishops Bay."
+
+msgid "ROUTE 3\nUp to the snow of Knightholm."
+msgstr "RUTA 3\nA la nieve de Knightholm."
+
+msgid "ASTRID: Ice in the heart, fire on the board. That is how we play here!"
+msgstr "ASTRID: Hielo en el corazón, fuego en el tablero. ¡Así jugamos aquí!"
+
+msgid "ASTRID: Birk plays even colder than I do."
+msgstr "ASTRID: Birk juega con más frialdad que yo."
+
+msgid "ASTRID: You put out my fire."
+msgstr "ASTRID: Has apagado mi fuego."
+
+msgid "ASTRID: Too hot for you? Come back when you are ready!"
+msgstr "ASTRID: ¿Demasiado calor para ti? ¡Vuelve cuando quieras!"
+
+msgid "KING'S GAMBIT"
+msgstr "GAMBITO DE REY"
+
+msgid "SLAV DEFENCE"
+msgstr "DEFENSA ESLAVA"
+
+msgid "NOT NOW"
+msgstr "AHORA NO"
+
+msgid "Marisol likes quiet games. So make it wild, or build a wall that no bishop can break!"
+msgstr "A Marisol le gustan las partidas tranquilas. ¡Juega a lo loco o levanta un muro que ningún alfil pueda romper!"
+
+msgid "Which opening do you want to learn?"
+msgstr "¿Qué apertura quieres aprender?"
+
+msgid "I lost to Marisol again. If only I had offered a pawn on the second move!"
+msgstr "He vuelto a perder contra Marisol. ¡Ojalá hubiera ofrecido un peón en la segunda jugada!"
+
+msgid "Fresh from the ship! Do you want to see my goods?"
+msgstr "¡Recién llegado del barco! ¿Quieres ver mi mercancía?"
+
+msgid "BIRK: ... That means: let's play!"
+msgstr "BIRK: ... Eso significa: ¡juguemos!"
+
+msgid "BIRK: ... That means: good luck with Solveig!"
+msgstr "BIRK: ... Eso significa: ¡suerte con Solveig!"
+
+msgid "BIRK: ... That means: well played!"
+msgstr "BIRK: ... Eso significa: ¡bien jugado!"
+
+msgid "BIRK: ... That means: not today!"
+msgstr "BIRK: ... Eso significa: ¡hoy no!"
+
+msgid "BRUNO: Every hill needs a rest, and every rest needs a game!"
+msgstr "BRUNO: ¡Cada colina pide un descanso, y cada descanso una partida!"
+
+msgid "BRUNO: The next trainer is up the hill. Mind your king!"
+msgstr "BRUNO: Colina arriba te espera alguien más. ¡Cuida de tu rey!"
+
+msgid "BRUNO: Phew! You climbed right over me."
+msgstr "BRUNO: ¡Uf! Me has pasado por encima."
+
+msgid "BRUNO: You need more breath for this hill. Try again any time!"
+msgstr "BRUNO: Te falta aliento para esta colina. ¡Inténtalo cuando quieras!"
+
+msgid "ITALIAN GAME"
+msgstr "APERTURA ITALIANA"
+
+msgid "LONDON SYSTEM"
+msgstr "SISTEMA LONDRES"
+
+msgid "FRENCH DEFENCE"
+msgstr "DEFENSA FRANCESA"
+
+msgid "CARO-KANN DEFENCE"
+msgstr "DEFENSA CARO-KANN"
+
+msgid "I teach the first moves of a game. We call them openings."
+msgstr "Enseño las primeras jugadas de una partida. Las llamamos aperturas."
+
+msgid "Which one do you want to learn?"
+msgstr "¿Cuál quieres aprender?"
+
+msgid "BACK RANK MATE"
+msgstr "MATE DEL PASILLO"
+
+msgid "LADDER MATE"
+msgstr "MATE DE LA ESCALERA"
+
+msgid "SMOTHERED MATE"
+msgstr "MATE DE LA COZ"
+
+msgid "SCHOLAR'S MATE"
+msgstr "MATE DEL PASTOR"
+
+msgid "I am the coach. A game is only won with checkmate!"
+msgstr "Yo entreno al club. ¡Una partida solo se gana con jaque mate!"
+
+msgid "Which checkmate do you want to practise?"
+msgstr "¿Qué mate quieres practicar?"
+
+msgid "FENNA: Nothing bites today. But you look like a good catch!"
+msgstr "FENNA: Hoy no pica nada. ¡Pero tú pareces una buena captura!"
+
+msgid "FENNA: The fish on this side are smarter than me."
+msgstr "FENNA: Los peces de este lado saben más que yo."
+
+msgid "FENNA: You got away, and took my bait with you!"
+msgstr "FENNA: ¡Te has escapado con mi cebo!"
+
+msgid "FENNA: Got you! Swim along, and come back stronger."
+msgstr "FENNA: ¡Te pillé! Sigue nadando y vuelve con más fuerza."
+
+msgid "IVY: Well played! I will be ready next time."
+msgstr "IVY: ¡Bien jugado! La próxima vez no me pillarás."
+
+msgid "IVY: Good game! Watch out for your pieces."
+msgstr "IVY: ¡Buena partida! Cuida tus piezas."
+
+msgid "IVY: I play every day. Do you want to play today's match against me?"
+msgstr "IVY: Juego todos los días. ¿Quieres jugar la partida de hoy contra mí?"
+
+msgid "IVY: The club is done for today. Go home and get some sleep!"
+msgstr "IVY: El club ha terminado por hoy. ¡Vete a casa a dormir!"
+
+msgid "JUNA: Stop! Only good players may go on from here. Show me what you can do!"
+msgstr "JUNA: ¡Alto! De aquí solo pasa quien juega bien. ¡Demuéstrame lo que sabes!"
+
+msgid "JUNA: Rookford is just ahead, and it has an arena. Its leader is really strong!"
+msgstr "JUNA: Rookford está ahí delante y tiene una arena. ¡Torva, su líder, juega muy bien!"
+
+msgid "JUNA: You know your way around the board!"
+msgstr "JUNA: ¡Te orientas bien en el tablero!"
+
+msgid "JUNA: Not bad, but you got lost in the middle. Come back later!"
+msgstr "JUNA: No está mal, pero te perdiste por el camino. ¡Vuelve más tarde!"
+
+msgid "KAJA: I have counted every tree here. Now I count your mistakes!"
+msgstr "KAJA: He contado todos los árboles de aquí. ¡Ahora cuento tus errores!"
+
+msgid "KAJA: Marisol leads the arena in the bay. Marisol never gets impatient."
+msgstr "KAJA: Marisol lidera la arena de la bahía. Marisol nunca pierde la paciencia."
+
+msgid "KAJA: Zero mistakes. Well, almost."
+msgstr "KAJA: Cero errores. Bueno, casi."
+
+msgid "KAJA: I counted enough of them. Come back later!"
+msgstr "KAJA: He contado bastantes. ¡Vuelve más tarde!"
+
+msgid "LINNEA: Out of the way! Oh, a chess player? Then I will stop for you!"
+msgstr "LINNEA: ¡Aparta! Ah, ¿juegas al ajedrez? ¡Entonces paro por ti!"
+
+msgid "LINNEA: Going down is easy. Going up takes practice, like chess."
+msgstr "LINNEA: Bajar es fácil. Subir requiere práctica, como el ajedrez."
+
+msgid "LINNEA: Downhill all the way..."
+msgstr "LINNEA: Cuesta abajo todo el rato..."
+
+msgid "LINNEA: I was faster! See you on the next run."
+msgstr "LINNEA: ¡Gané la carrera! Nos vemos en la próxima bajada."
+
+msgid "MARISOL: Welcome to my bay! I am Marisol, and my bishops see across the whole sea."
+msgstr "MARISOL: ¡Te doy la bienvenida a mi bahía! Soy Marisol, y mis alfiles ven todo el mar."
+
+msgid "You beat Torva? Towers cannot swim. Let's play!"
+msgstr "¿Has ganado a Torva? Las torres no saben nadar. ¡Juguemos!"
+
+msgid "MARISOL: Your badge opens the gate in the north. May the wind always be behind your pieces!"
+msgstr "MARISOL: Tu insignia abre la puerta del norte. ¡Que tus piezas tengan siempre el viento a favor!"
+
+msgid "MARISOL: The storm is over, and you still stand!"
+msgstr "MARISOL: La tormenta ha pasado, ¡y sigues en pie!"
+
+msgid "Take the BISHOP BADGE. You have earned it."
+msgstr "Toma la INSIGNIA DE ALFIL. Te la has ganado."
+
+msgid "MARISOL: The sea is patient, and so am I. Come back when you are ready!"
+msgstr "MARISOL: El mar tiene paciencia, y yo también. ¡Vuelve cuando quieras!"
+
+msgid "MARLO: Oh, I did not see that coming!"
+msgstr "MARLO: ¡Oh, eso no lo vi venir!"
+
+msgid "MARLO: I did not lose? I have to tell everyone!"
+msgstr "MARLO: ¿No he perdido? ¡Tengo que contárselo a todo el mundo!"
+
+msgid "MARLO: I joined last week. Shall we play today's match?"
+msgstr "MARLO: Entré la semana pasada. ¿Jugamos la partida de hoy?"
+
+msgid "MARLO: One match a day is enough for me. See you tomorrow!"
+msgstr "MARLO: Con una partida al día me basta. ¡Hasta mañana!"
+
+msgid "MARTEN: Welcome to the arena! Nobody walks past my rooks!"
+msgstr "MARTEN: ¡Esto es la arena! ¡Nadie pasa por delante de mis torres!"
+
+msgid "MARTEN: Selma is next, and Selma is better than me."
+msgstr "MARTEN: Ahora viene Selma, y Selma juega mejor que yo."
+
+msgid "MARTEN: You walked right past my rooks..."
+msgstr "MARTEN: Has pasado por delante de mis torres..."
+
+msgid "MARTEN: My rooks still stand. Try again!"
+msgstr "MARTEN: Mis torres siguen en pie. ¡Inténtalo otra vez!"
+
+msgid "OLE: Ahoy! Nobody passes the lake without a game!"
+msgstr "OLE: ¡Ah del barco! ¡Nadie cruza el lago sin jugar una partida!"
+
+msgid "OLE: Follow the path to the sea. The bay is not far!"
+msgstr "OLE: Sigue el camino hacia el mar. ¡La bahía no está lejos!"
+
+msgid "OLE: Man overboard! You are good!"
+msgstr "OLE: ¡Me voy por la borda! ¡Juegas muy bien!"
+
+msgid "OLE: Steady as a ship! Try again when the wind is better."
+msgstr "OLE: ¡Firme como un barco! Inténtalo cuando el viento mejore."
+
+msgid "OTTO: Impossible! That was not in my book!"
+msgstr "OTTO: ¡Imposible! ¡Eso no salía en mi libro!"
+
+msgid "OTTO: Just like in my book!"
+msgstr "OTTO: ¡Igual que en mi libro!"
+
+msgid "OTTO: I read chess books at night. Dare to play today's match against me?"
+msgstr "OTTO: De noche leo libros de ajedrez. ¿Te atreves a jugar contra mí la partida de hoy?"
+
+msgid "OTTO: No more matches today. I have a chapter to finish."
+msgstr "OTTO: Hoy no hay más partidas. Tengo que acabar un capítulo."
+
+msgid "PELLE: Careful, the floor is slippery! And so am I!"
+msgstr "PELLE: ¡Cuidado, el suelo resbala! ¡Y a mí tampoco es fácil atraparme!"
+
+msgid "PELLE: Runa guards the other side. Or do you walk past?"
+msgstr "PELLE: Runa vigila el otro lado. ¿O pasas de largo?"
+
+msgid "PELLE: I slipped..."
+msgstr "PELLE: He resbalado..."
+
+msgid "PELLE: Splash! That was your king falling into the water."
+msgstr "PELLE: ¡Plaf! Ese era tu rey cayendo al agua."
+
+msgid "PIP: Ready for a game of chess? I will go easy on you!"
+msgstr "PIP: ¿Jugamos al ajedrez? ¡Te lo pondré fácil!"
+
+msgid "PIP: I still cannot believe that you beat me! Shall we play again?"
+msgstr "PIP: ¡Aún no me creo que me ganaras! ¿Jugamos otra vez?"
+
+msgid "I watch every game in the arena. Torva never loses, except in open positions!"
+msgstr "Veo todas las partidas de la arena. Torva nunca pierde, ¡salvo en posiciones abiertas!"
+
+msgid "SCOTCH GAME"
+msgstr "APERTURA ESCOCESA"
+
+msgid "SCANDINAVIAN DEFENCE"
+msgstr "DEFENSA ESCANDINAVA"
+
+msgid "Do you want to challenge Torva? Then open the centre early! I teach an opening for each colour."
+msgstr "¿Quieres desafiar a Torva? ¡Pues abre pronto el centro! Enseño una apertura para cada color."
+
+msgid "RUNA: The tide brings me a new player every day. Show me something new!"
+msgstr "RUNA: La marea me trae cada día a alguien con quien jugar. ¡Enséñame algo nuevo!"
+
+msgid "RUNA: Marisol cannot stand it when someone gives away a pawn early."
+msgstr "RUNA: Marisol no soporta que alguien entregue pronto un peón."
+
+msgid "RUNA: That was new! I have never lost so fast."
+msgstr "RUNA: ¡Eso sí que era nuevo! Nunca había perdido tan rápido."
+
+msgid "RUNA: The tide has taken your king. It brings you back one day!"
+msgstr "RUNA: La marea se ha llevado a tu rey. ¡Algún día te traerá de vuelta!"
+
+msgid "SCOUT: You have a rare talent. Your journey starts here!"
+msgstr "OJEADOR: Tienes un talento poco común. ¡Tu viaje empieza aquí!"
+
+msgid "Show my letter at the gate in the east of the town."
+msgstr "Enseña mi carta en la puerta del este del pueblo."
+
+msgid "Beat the trainers and arenas in every city, and one day you can become champion."
+msgstr "Gana a los entrenadores y las arenas de cada ciudad, y algún día serás leyenda del ajedrez."
+
+msgid "SELMA: You made it this far? Then I have to be careful!"
+msgstr "SELMA: ¿Has llegado hasta aquí? ¡Entonces debo tener cuidado!"
+
+msgid "SELMA: Torva hates open positions. That is all I can say!"
+msgstr "SELMA: Torva odia las posiciones abiertas. ¡No puedo decir más!"
+
+msgid "SELMA: I was careful, and you still won!"
+msgstr "SELMA: Tuve cuidado, ¡y aun así has ganado!"
+
+msgid "SELMA: Torva would beat you in ten moves. Practise with me!"
+msgstr "SELMA: Torva te ganaría en diez jugadas. ¡Practica conmigo!"
+
+msgid "Welcome! I get new goods every day. Do you want to have a look?"
+msgstr "¡Hola! Recibo mercancía nueva cada día. ¿Quieres echar un vistazo?"
+
+msgid "ENGLISH OPENING"
+msgstr "APERTURA INGLESA"
+
+msgid "KING'S INDIAN DEFENCE"
+msgstr "DEFENSA INDIA DE REY"
+
+msgid "Solveig knows every usual move. So come from the side!"
+msgstr "Solveig conoce todas las jugadas habituales. ¡Así que ataca por un lado!"
+
+msgid "Solveig gets nervous when the first pawn does not go to the centre. Do not tell anyone!"
+msgstr "Solveig se pone de los nervios si el primer peón no va al centro. ¡No se lo digas a nadie!"
+
+msgid "SOLVEIG: I am Solveig. My knights jump over every wall, and nobody has caught them this winter."
+msgstr "SOLVEIG: Soy Solveig. Mis caballos saltan cualquier muro, y nadie los ha atrapado este invierno."
+
+msgid "You have come far. Now show me why!"
+msgstr "Has llegado lejos. ¡Ahora demuéstrame por qué!"
+
+msgid "SOLVEIG: Three leaders have lost to you. Only the very best can say that!"
+msgstr "SOLVEIG: Tres líderes han perdido contra ti. ¡Muy poca gente puede decir eso!"
+
+msgid "SOLVEIG: You caught my knights in the snow! I have never seen such a game."
+msgstr "SOLVEIG: ¡Has atrapado mis caballos en la nieve! Nunca había visto una partida así."
+
+msgid "Take the KNIGHT BADGE. Everyone will hear about you!"
+msgstr "Toma la INSIGNIA DE CABALLO. ¡Todo el mundo oirá hablar de ti!"
+
+msgid "SOLVEIG: The winter is long here. There is time for many more games!"
+msgstr "SOLVEIG: Aquí el invierno es largo. ¡Hay tiempo para muchas más partidas!"
+
+msgid "I hope it is maths today. I know what 7 times 8 is!"
+msgstr "Ojalá hoy toque mates. ¡Sé cuánto es 7 por 8!"
+
+msgid "Wrong answers are fine here. You just get to try again."
+msgstr "Aquí no pasa nada si fallas. Puedes volver a intentarlo."
+
+msgid "NOT YET"
+msgstr "TODAVÍA NO"
+
+msgid "Welcome to class! Three questions and you are done for today. Are you ready?"
+msgstr "¡Empieza la clase! Tres preguntas y habrás terminado por hoy. ¿Empezamos?"
+
+msgid "You passed today's class. Enjoy the rest of your day!"
+msgstr "Has superado la clase de hoy. ¡Disfruta del resto del día!"
+
+msgid "TILDA: Hey, you there! I packed cake, tea and a chess board!"
+msgstr "TILDA: ¡Eh, tú! ¡Traigo pastel, té y un tablero de ajedrez!"
+
+msgid "TILDA: Do not step on my cake on your way!"
+msgstr "TILDA: ¡No pises mi pastel al pasar!"
+
+msgid "TILDA: You eat pieces faster than cake!"
+msgstr "TILDA: ¡Comes piezas más rápido que pastel!"
+
+msgid "TILDA: Sweet! Come back when you are hungry for another game."
+msgstr "TILDA: ¡Qué dulce! Vuelve cuando tengas hambre de otra partida."
+
+msgid "TOMAS: It gets cold up there. A game will keep us warm!"
+msgstr "TOMAS: Allí arriba hace frío. ¡Una partida nos dará calor!"
+
+msgid "TOMAS: Dress warmly. The snow begins behind the next trees."
+msgstr "TOMAS: Abrígate bien. La nieve empieza tras los próximos árboles."
+
+msgid "TOMAS: Now I am hot! And beaten."
+msgstr "TOMAS: ¡Ahora tengo calor! Y he perdido."
+
+msgid "TOMAS: That warmed me up! Stay a while and try again later."
+msgstr "TOMAS: ¡Eso me ha hecho entrar en calor! Quédate un rato y prueba más tarde."
+
+msgid "TORVA: I am Torva, the leader of this arena."
+msgstr "TORVA: Soy Torva, líder de esta arena."
+
+msgid "Few players reach me, and nearly all go home without my badge. Let's see what you can do!"
+msgstr "Poca gente llega hasta mí, y casi toda se va a casa sin mi insignia. ¡Veamos lo que sabes hacer!"
+
+msgid "TORVA: Show the badge at the gate in the east. The world has more arenas, and each leader is stronger than the last."
+msgstr "TORVA: Enseña la insignia en la puerta del este. En el mundo hay más arenas, y cada una es más difícil que la anterior."
+
+msgid "TORVA: My tower has fallen! What a game."
+msgstr "TORVA: ¡Mi torre ha caído! Qué partida."
+
+msgid "The ROOK BADGE is yours. Wear it with pride!"
+msgstr "La INSIGNIA DE TORRE es tuya. ¡Llévala con orgullo!"
+
+msgid "TORVA: A strong tower does not fall at the first try. Come back when you are ready!"
+msgstr "TORVA: Una torre fuerte no cae al primer intento. ¡Vuelve cuando quieras!"
+
+msgid "Look how the grass sways in the wind!"
+msgstr "¡Mira cómo se mece la hierba con el viento!"
+
+msgid "I could watch it all day."
+msgstr "Podría mirarla todo el día."
+
+msgid "QUEEN'S GAMBIT"
+msgstr "GAMBITO DE DAMA"
+
+msgid "QUEEN'S GAMBIT DECLINED"
+msgstr "GAMBITO DE DAMA REHUSADO"
+
+msgid "SICILIAN DEFENCE"
+msgstr "DEFENSA SICILIANA"
+
+msgid "I teach openings for the queen's pawn, and a wild one for Black."
+msgstr "Enseño aperturas con el peón de dama, y una salvaje para las negras."
+
+msgid "Hold B to run. That way you are never late for school!"
+msgstr "Mantén B para correr. ¡Así nunca llegarás tarde a la escuela!"
+
+msgid "VERA: I lost? Nobody here has ever beaten me!"
+msgstr "VERA: ¿He perdido? ¡Aquí nadie me había ganado nunca!"
+
+msgid "You are the best player in school now."
+msgstr "Ahora nadie en la escuela juega mejor que tú."
+
+msgid "SCOUT: Bravo! I travel the country to find new talents, and I have found one!"
+msgstr "OJEADOR: ¡Bravo! Recorro el país buscando nuevos talentos, ¡y he encontrado uno!"
+
+msgid "Out there are trainers, arenas and a great championship. Take this letter and come and see me!"
+msgstr "Ahí fuera hay entrenadores, arenas y un gran campeonato. ¡Toma esta carta y ven a verme!"
+
+msgid "VERA: As expected. Practise and come back tomorrow!"
+msgstr "VERA: Como esperaba. ¡Practica y vuelve mañana!"
+
+msgid "VERA: I am Vera, the best player in school. Nobody beats me!"
+msgstr "VERA: Soy Vera. ¡En esta escuela nadie juega mejor que yo!"
+
+msgid "Do you want to waste today's match on me?"
+msgstr "¿Quieres malgastar conmigo la partida de hoy?"
+
+msgid "VERA: I play one match a day. Come back tomorrow!"
+msgstr "VERA: Juego una partida al día. ¡Vuelve mañana!"
+
+msgid "VERA: The world out there is big. Show them how our school plays!"
+msgstr "VERA: El mundo ahí fuera es grande. ¡Enséñales cómo juega nuestra escuela!"
+
+msgid "VIGGO: I built a snow king. It has never been mated. Can you beat me?"
+msgstr "VIGGO: He hecho un rey de nieve. Nunca le han dado mate. ¿Puedes ganarme?"
+
+msgid "VIGGO: Solveig rides over every defence. Never play the usual moves!"
+msgstr "VIGGO: Solveig cabalga sobre cualquier defensa. ¡No hagas nunca las jugadas de siempre!"
+
+msgid "VIGGO: My snow king is melting!"
+msgstr "VIGGO: ¡Mi rey de nieve se derrite!"
+
+msgid "VIGGO: The snow king stands! Come back later."
+msgstr "VIGGO: ¡El rey de nieve sigue en pie! Vuelve más tarde."
+
+msgid "Today's class is {subject}. Here is your first question!"
+msgstr "Hoy toca {subject}. ¡Aquí va tu primera pregunta!"
+
+msgid "Not quite. Think again!"
+msgstr "No del todo. ¡Piénsalo otra vez!"
+
+msgid "That is right!"
+msgstr "¡Correcto!"
+
+msgid "That is right! You passed today's class. Well done!"
+msgstr "¡Correcto! Has superado la clase de hoy. ¡Muy bien!"
+
+msgid "How many legs does a spider have?"
+msgstr "¿Cuántas patas tiene una araña?"
+
+msgid "What do bees make?"
+msgstr "¿Qué hacen las abejas?"
+
+msgid "HONEY"
+msgstr "MIEL"
+
+msgid "MILK"
+msgstr "LECHE"
+
+msgid "WOOL"
+msgstr "LANA"
+
+msgid "Which animal is a mammal?"
+msgstr "¿Qué animal es un mamífero?"
+
+msgid "WHALE"
+msgstr "BALLENA"
+
+msgid "SHARK"
+msgstr "TIBURÓN"
+
+msgid "FROG"
+msgstr "RANA"
+
+msgid "What do plants need to grow?"
+msgstr "¿Qué necesitan las plantas para crecer?"
+
+msgid "LIGHT AND WATER"
+msgstr "LUZ Y AGUA"
+
+msgid "SALT AND SAND"
+msgstr "SAL Y ARENA"
+
+msgid "ONLY WIND"
+msgstr "SOLO VIENTO"
+
+msgid "What does the heart do?"
+msgstr "¿Qué hace el corazón?"
+
+msgid "IT PUMPS BLOOD"
+msgstr "BOMBEA SANGRE"
+
+msgid "IT DIGESTS FOOD"
+msgstr "DIGIERE LA COMIDA"
+
+msgid "IT HELPS US HEAR"
+msgstr "NOS AYUDA A OÍR"
+
+msgid "What does a caterpillar turn into?"
+msgstr "¿En qué se convierte una oruga?"
+
+msgid "A BUTTERFLY"
+msgstr "EN MARIPOSA"
+
+msgid "A BEETLE"
+msgstr "EN ESCARABAJO"
+
+msgid "A SNAIL"
+msgstr "EN CARACOL"
+
+msgid "BIOLOGY"
+msgstr "BIOLOGÍA"
+
+msgid "What is water made of?"
+msgstr "¿De qué está hecha el agua?"
+
+msgid "HYDROGEN AND OXYGEN"
+msgstr "HIDRÓGENO Y OXÍGENO"
+
+msgid "CARBON AND IRON"
+msgstr "CARBONO Y HIERRO"
+
+msgid "GOLD AND SILVER"
+msgstr "ORO Y PLATA"
+
+msgid "Which gas do we need to breathe?"
+msgstr "¿Qué gas necesitamos para respirar?"
+
+msgid "OXYGEN"
+msgstr "OXÍGENO"
+
+msgid "HELIUM"
+msgstr "HELIO"
+
+msgid "NEON"
+msgstr "NEÓN"
+
+msgid "What is frozen water called?"
+msgstr "¿Cómo se llama el agua congelada?"
+
+msgid "ICE"
+msgstr "HIELO"
+
+msgid "STEAM"
+msgstr "VAPOR"
+
+msgid "SALT"
+msgstr "SAL"
+
+msgid "Which metal is liquid at room temperature?"
+msgstr "¿Qué metal es líquido a temperatura ambiente?"
+
+msgid "MERCURY"
+msgstr "MERCURIO"
+
+msgid "IRON"
+msgstr "HIERRO"
+
+msgid "COPPER"
+msgstr "COBRE"
+
+msgid "What does iron turn into when it gets old and wet?"
+msgstr "¿Qué le sale al hierro cuando está viejo y mojado?"
+
+msgid "RUST"
+msgstr "ÓXIDO"
+
+msgid "GLASS"
+msgstr "VIDRIO"
+
+msgid "GOLD"
+msgstr "ORO"
+
+msgid "Which of these tastes sour?"
+msgstr "¿Cuál de estos sabe ácido?"
+
+msgid "LEMON JUICE"
+msgstr "ZUMO DE LIMÓN"
+
+msgid "SUGAR"
+msgstr "AZÚCAR"
+
+msgid "CHEMISTRY"
+msgstr "QUÍMICA"
+
+msgid "Which is the largest ocean?"
+msgstr "¿Cuál es el océano más grande?"
+
+msgid "PACIFIC"
+msgstr "PACÍFICO"
+
+msgid "ATLANTIC"
+msgstr "ATLÁNTICO"
+
+msgid "INDIAN"
+msgstr "ÍNDICO"
+
+msgid "Where do you find the South Pole?"
+msgstr "¿Dónde está el Polo Sur?"
+
+msgid "ANTARCTICA"
+msgstr "ANTÁRTIDA"
+
+msgid "AFRICA"
+msgstr "ÁFRICA"
+
+msgid "EUROPE"
+msgstr "EUROPA"
+
+msgid "What does a compass needle point to?"
+msgstr "¿Hacia dónde apunta la aguja de una brújula?"
+
+msgid "NORTH"
+msgstr "AL NORTE"
+
+msgid "WEST"
+msgstr "AL OESTE"
+
+msgid "THE SUN"
+msgstr "AL SOL"
+
+msgid "What is the capital of France?"
+msgstr "¿Cuál es la capital de Francia?"
+
+msgid "PARIS"
+msgstr "PARÍS"
+
+msgid "ROME"
+msgstr "ROMA"
+
+msgid "MADRID"
+msgstr "MADRID"
+
+msgid "On which continent is Egypt?"
+msgstr "¿En qué continente está Egipto?"
+
+msgid "SOUTH AMERICA"
+msgstr "SUDAMÉRICA"
+
+msgid "What comes out of a volcano?"
+msgstr "¿Qué sale de un volcán?"
+
+msgid "LAVA"
+msgstr "LAVA"
+
+msgid "SAND"
+msgstr "ARENA"
+
+msgid "SNOW"
+msgstr "NIEVE"
+
+msgid "GEOGRAPHY"
+msgstr "GEOGRAFÍA"
+
+msgid "What is 7 times 8?"
+msgstr "¿Cuánto es 7 por 8?"
+
+msgid "How many squares are on a chess board?"
+msgstr "¿Cuántas casillas tiene un tablero de ajedrez?"
+
+msgid "What is half of 90?"
+msgstr "¿Cuánto es la mitad de 90?"
+
+msgid "How many sides does a hexagon have?"
+msgstr "¿Cuántos lados tiene un hexágono?"
+
+msgid "What is 12 plus 19?"
+msgstr "¿Cuánto es 12 más 19?"
+
+msgid "What is 9 times 9?"
+msgstr "¿Cuánto es 9 por 9?"
+
+msgid "MATHS"
+msgstr "MATEMÁTICAS"
+
+msgid "PIP: Good morning, sleepyhead! Look what I found in our attic!"
+msgstr "PIP: ¡Buenos días! ¡Arriba, que ya es tarde! ¡Mira lo que he encontrado en nuestro desván!"
+
+msgid "It is a game called chess. Two armies, black and white, take turns to move."
+msgstr "Es un juego que se llama ajedrez. Dos ejércitos, blanco y negro, mueven por turnos."
+
+msgid "You attack the king of the other side. When he cannot escape, it is checkmate and you win!"
+msgstr "Atacas al rey del otro bando. Si no puede escapar, es jaque mate ¡y ganas!"
+
+msgid "I practised all night. I am almost a master already! Shall we play?"
+msgstr "He practicado toda la noche. ¡Ya casi soy leyenda! ¿Jugamos?"
+
+msgid "LATER"
+msgstr "MÁS TARDE"
+
+msgid "PIP: What?! You beat me?"
+msgstr "PIP: ¿Qué? ¿Me has ganado?"
+
+msgid "After all my practice! You must have real talent."
+msgstr "¡Con todo lo que he practicado! Debes de tener verdadero talento."
+
+msgid "There is a chess club at school. They have to see this!"
+msgstr "En la escuela hay un club de ajedrez. ¡Tienen que ver esto!"
+
+msgid "PIP: Good game! Nobody is a master on the first day."
+msgstr "PIP: ¡Buena partida! Nadie lo domina el primer día."
+
+msgid "Talk to me when you want to try again."
+msgstr "Habla conmigo cuando quieras volver a intentarlo."
+
+msgid "LET'S PLAY!"
+msgstr "¡A JUGAR!"
+
+msgid "The rook moves in straight lines, as far as it likes."
+msgstr "La torre se mueve en línea recta, tan lejos como quiera."
+
+msgid "The bishop does the same, but diagonally."
+msgstr "El alfil hace lo mismo, pero en diagonal."
+
+msgid "The queen can do both. She is the strongest piece!"
+msgstr "La dama puede hacer ambas cosas. ¡Es la pieza más fuerte!"
+
+msgid "The king moves one square in any direction. Keep him safe!"
+msgstr "El rey mueve una casilla en cualquier dirección. ¡Protégelo!"
+
+msgid "The knight jumps in an L: two squares ahead and one to the side."
+msgstr "El caballo salta en L: dos casillas adelante y una al lado."
+
+msgid "The pawn walks one square forward, or two on its first move."
+msgstr "El peón avanza una casilla, o dos en su primera jugada."
+
+msgid "But it captures diagonally. At the other end it turns into a stronger piece."
+msgstr "Pero captura en diagonal. Al llegar al otro lado se convierte en una pieza más fuerte."
+
+msgid "Castling: the king jumps two squares towards a rook."
+msgstr "Enroque: el rey salta dos casillas hacia una torre."
+
+msgid "It works once, if neither has moved yet and the way is free."
+msgstr "Se puede una vez, si ninguno se ha movido y el camino está libre."
+
+msgid "Press A to pick a piece, and A again to put it down. Marks show where it can go."
+msgstr "Pulsa A para coger una pieza y otra vez A para soltarla. Las marcas muestran adónde puede ir."
+
+msgid "That is all! Ready?"
+msgstr "¡Eso es todo! ¿Empezamos?"
+
+msgid "HOW DO PIECES MOVE?"
+msgstr "¿CÓMO MUEVEN LAS PIEZAS?"
