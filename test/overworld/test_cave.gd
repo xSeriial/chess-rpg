@@ -58,6 +58,15 @@ func test_stones_stop_at_things_and_never_close_the_way_out() -> void:
 	assert_false(_player.is_busy, "a wall")
 
 
+func test_plates_lie_on_the_floor_below_everyone() -> void:
+	_load()
+	var ground: TileMapLayer = map.get_node("Ground")
+	for plate in (map.get_node("StonePuzzle") as StonePuzzle)._plates():
+		assert_gt(plate.z_index, ground.z_index)
+		assert_lt(plate.z_index, _player.z_index)
+		assert_lt(plate.z_index, (map.get_node("Boulder1") as Boulder).z_index)
+
+
 func test_the_statue_opens_the_second_gate_only_for_two_right_answers() -> void:
 	_load()
 	for labels: Array in [["A RIVER"], ["A ROAD", "A HILL"]]:
