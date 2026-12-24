@@ -332,7 +332,7 @@ PLACEHOLDERS = {
     "characters/skier.png": lambda: character("#e84878"),
     "characters/villager.png": lambda: character("#a86848"),
     "characters/snow_player.png": lambda: character("#7088b8"),
-    "characters/snow_leader.png": lambda: character("#f0f0f8"),
+    "characters/snow_leader.png": lambda: character("#5828a0"),
     "objects/sign.png": sign,
     "objects/puzzle_board.png": puzzle_board,
     "objects/gate.png": gate,
