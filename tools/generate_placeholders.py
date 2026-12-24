@@ -240,6 +240,7 @@ PLACEHOLDERS = {
     "tiles/wind_grass.png": wind_grass,
     "characters/player.png": lambda: character("#d05848"),
     "characters/npc.png": lambda: character("#5868b0"),
+    "characters/friend.png": lambda: character("#308040"),
     "objects/sign.png": sign,
     "buildings/player_house.png": lambda: building(5, 4, "HOME", "#d05848"),
     "buildings/friend_house.png": lambda: building(5, 4, "FRIEND", "#308040"),
