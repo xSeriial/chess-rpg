@@ -31,6 +31,7 @@ func _show_map(path: String) -> void:
 	_map.door_entered.connect(_on_door_entered)
 	_map.menu_requested.connect(_on_menu_requested)
 	_map.battle_requested.connect(_on_battle_requested)
+	_map.sleep_requested.connect(_on_sleep_requested)
 	add_child(_map)
 
 
@@ -71,6 +72,17 @@ func _on_battle_finished(player_won: bool, battle: ChessBattle, choice: Dialogue
 	await _fade.finished
 	_map.process_mode = Node.PROCESS_MODE_INHERIT
 	_map.finish_battle(choice, player_won)
+
+
+func _on_sleep_requested() -> void:
+	_map.process_mode = Node.PROCESS_MODE_DISABLED
+	_fade.fade_out()
+	await _fade.finished
+	_progress.start_next_day()
+	_fade.fade_in()
+	await _fade.finished
+	_map.process_mode = Node.PROCESS_MODE_INHERIT
+	_map.wake_up()
 
 
 func _on_menu_requested() -> void:
