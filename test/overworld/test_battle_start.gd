@@ -83,6 +83,9 @@ func test_only_a_solved_puzzle_is_remembered() -> void:
 	var choice := DialogueChoice.new()
 	choice.lesson = load("res://src/chess/puzzles/classroom.tres")
 	choice.win_step = &"solved"
+	choice.reward = Reward.new()
+	choice.reward.min_money = 5
+	choice.reward.max_money = 5
 	for is_complete: bool in [false, true]:
 		_map.lesson_requested.emit(choice)
 		simulate(_wipe, WIPE * 2, 0.0, true)
@@ -91,6 +94,9 @@ func test_only_a_solved_puzzle_is_remembered() -> void:
 		puzzle.finished.emit(is_complete)
 		simulate(_overworld.get_node("Fade"), Fade.STEPS * 2, 0.0, true)
 		assert_eq(_map.progress.is_complete(&"solved"), is_complete)
+		assert_eq(_map.inventory.money, 5 if is_complete else 0)
+		var box: DialogueBox = _map.get_node("DialogueBox")
+		assert_eq(box.visible, is_complete)
 
 
 func test_a_battle_waits_for_the_rest_of_the_dialogue() -> void:

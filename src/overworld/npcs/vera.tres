@@ -5,14 +5,22 @@
 [ext_resource type="Script" path="res://src/dialogue/dialogue.gd" id="dialogue"]
 [ext_resource type="Script" path="res://src/dialogue/dialogue_choice.gd" id="choice"]
 [ext_resource type="Resource" path="res://src/chess/opponents/vera.tres" id="opponent"]
+[ext_resource type="Script" path="res://src/items/reward.gd" id="reward"]
+[ext_resource type="Resource" path="res://src/items/scout_letter.tres" id="letter"]
 
 [sub_resource type="Resource" id="Won"]
 script = ExtResource("dialogue")
-pages = Array[String](["VERA: I lost? Nobody here has ever beaten me!", "You are the best player in school now.", "SCOUT: Bravo! I travel the country to find new talents, and I have found one!", "Out there are trainers, arenas and a great championship. Come and see me!"])
+pages = Array[String](["VERA: I lost? Nobody here has ever beaten me!", "You are the best player in school now.", "SCOUT: Bravo! I travel the country to find new talents, and I have found one!", "Out there are trainers, arenas and a great championship. Take this letter and come and see me!"])
 
 [sub_resource type="Resource" id="NotWon"]
 script = ExtResource("dialogue")
 pages = Array[String](["VERA: As expected. Practise and come back tomorrow!"])
+
+[sub_resource type="Resource" id="Reward"]
+script = ExtResource("reward")
+min_money = 300
+max_money = 500
+item = ExtResource("letter")
 
 [sub_resource type="Resource" id="Yes"]
 script = ExtResource("choice")
@@ -22,6 +30,7 @@ won = SubResource("Won")
 not_won = SubResource("NotWon")
 win_step = &"beat_vera"
 played_step = &"match_played"
+reward = SubResource("Reward")
 
 [sub_resource type="Resource" id="No"]
 script = ExtResource("choice")
