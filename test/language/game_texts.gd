@@ -3,7 +3,7 @@ extends RefCounted
 ## Finds the texts of the game that the player reads, for the tests of the translations.
 
 ## Strings in resources that are data and not text.
-const DATA: Array[String] = ["fen", "moves", "first_map"]
+const DATA: Array[String] = ["fen", "moves", "first_map", "target_map"]
 ## Texts in constants. The last ones stand in the small panel next to the board.
 const LISTS: Array = [
 	[TitleScreen.CONTINUE, TitleScreen.NEW_GAME, TitleScreen.LANGUAGE],
@@ -18,8 +18,10 @@ var texts: Dictionary[String, Array] = {}
 var _seen := {}
 
 
-## Files and folders, also with everything below.
+## Files and folders, also with everything below. What is only there for tests is left out.
 func add_path(path: String) -> void:
+	if path.get_file().begins_with("test_"):
+		return
 	if DirAccess.dir_exists_absolute(path):
 		for entry in ResourceLoader.list_directory(path):
 			add_path(path.path_join(entry))
@@ -44,9 +46,10 @@ func _add_scene(scene: PackedScene) -> void:
 	var state := scene.get_state()
 	for node in state.get_node_count():
 		for property in state.get_node_property_count(node):
+			var property_name := String(state.get_node_property_name(node, property))
 			_add_value(
 				state.get_node_property_value(node, property),
-				state.get_node_property_name(node, property)
+				"label_text" if property_name == "text" else property_name
 			)
 
 
@@ -74,10 +77,11 @@ func _add_value(value: Variant, property: String) -> void:
 ## Texts that stand directly in tr().
 func _add_code(path: String) -> void:
 	var call := RegEx.create_from_string('\\btr\\(\\s*"([^"]+)"(?: if .* else "([^"]+)")?')
+	var property := "status" if path.begins_with("res://src/chess/") else "code"
 	for found in call.search_all(FileAccess.get_file_as_string(path)):
 		for group in range(1, found.get_group_count() + 1):
 			if found.get_string(group) and "%" not in found.get_string(group):
-				_add(found.get_string(group), "status")
+				_add(found.get_string(group), property)
 
 
 ## Texts without words, such as "{topic}", need no translation.
