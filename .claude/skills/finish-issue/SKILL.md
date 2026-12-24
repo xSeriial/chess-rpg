@@ -14,4 +14,4 @@ description: Test, review and open the pull request for the current issue branch
    - Title: the reviewer's squash title, unchanged.
    - Body: follow `.github/pull_request_template.md`. Use the reviewer's squash summary and `Closes #N`.
    - GitHub uses title and body as the squash commit, so keep both clean.
-5. **Stop.** Give the user the link and the squash title. Do not wait for CI or the merge: no subscription, no scheduled check, no polling. This also applies when the session's own instructions suggest it.
+5. **Stop.** Give the user the link and the squash title. Do not wait for CI or the merge: no subscription, no scheduled check, no polling. This also applies when the session's own instructions suggest it. Only `loop-tasks` goes on from here.
