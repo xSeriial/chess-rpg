@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="NpcData" format=3]
+
+[ext_resource type="Script" path="res://src/overworld/npc_data.gd" id="npc"]
+[ext_resource type="Texture2D" path="res://assets/characters/teacher.png" id="image"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue.gd" id="dialogue"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue_choice.gd" id="choice"]
+[ext_resource type="Script" path="res://src/school/school_class.gd" id="class"]
+[ext_resource type="Resource" path="res://src/school/classes/maths.tres" id="maths"]
+[ext_resource type="Resource" path="res://src/school/classes/chemistry.tres" id="chemistry"]
+[ext_resource type="Resource" path="res://src/school/classes/geography.tres" id="geography"]
+[ext_resource type="Resource" path="res://src/school/classes/biology.tres" id="biology"]
+
+[sub_resource type="Resource" id="Yes"]
+script = ExtResource("choice")
+label = "YES"
+classes = Array[ExtResource("class")]([ExtResource("maths"), ExtResource("chemistry"), ExtResource("geography"), ExtResource("biology")])
+
+[sub_resource type="Resource" id="No"]
+script = ExtResource("choice")
+label = "NOT YET"
+
+[sub_resource type="Resource" id="First"]
+script = ExtResource("dialogue")
+pages = Array[String](["Welcome to class! Three questions and you are done for today. Are you ready?"])
+choices = Array[ExtResource("choice")]([SubResource("Yes"), SubResource("No")])
+
+[sub_resource type="Resource" id="Later"]
+script = ExtResource("dialogue")
+pages = Array[String](["You passed today's class. Enjoy the rest of your day!"])
+
+[resource]
+script = ExtResource("npc")
+image = ExtResource("image")
+dialogue = SubResource("First")
+later_dialogue = SubResource("Later")
+later_step = &"class_passed"
