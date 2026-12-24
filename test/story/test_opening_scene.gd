@@ -6,6 +6,7 @@ const FRIEND: ChessOpponent = preload("res://src/chess/opponents/friend.tres")
 const PIP: NpcData = preload("res://src/overworld/npcs/pip.tres")
 const INTRO: Dialogue = preload("res://src/story/pip/intro.tres")
 const PLAY: DialogueChoice = preload("res://src/story/pip/play_choice.tres")
+const HOUSE := "res://src/overworld/maps/friend_house.tscn"
 const TOWN := "res://src/overworld/maps/home_town.tscn"
 
 var _overworld: Overworld
@@ -63,18 +64,56 @@ func test_the_player_can_play_later() -> void:
 func test_a_win_impresses_the_friend_for_good() -> void:
 	_play_and_finish(true)
 	_assert_says(PLAY.won)
-	_close_text()
+	var pip: Npc = _map().get_node("Pip")
+	assert_true(pip.visible, "says goodbye")
+	_read_text()
+	assert_true(_player().is_busy, "Pip walks to the door")
+	for i in 200:
+		simulate(pip, 1, 0.0)
+		assert_eq(pip.position, pip.position.round())
+		if i == 20:
+			assert_true(pip.visible)
+	assert_false(pip.visible)
+	assert_eq(pip.cell(), (_map().get_node("Exit") as Door).cell())
+	assert_false(_player().is_busy)
+
+	_change_map(&"Exit")
+	assert_eq(_map().scene_file_path, TOWN)
+	_change_map(&"FriendHouseDoor")
+	assert_eq(_map().scene_file_path, HOUSE)
+	pip = _map().get_node("Pip")
+	_player().enter(pip.cell() + Vector2i.DOWN, _map().is_blocked, Vector2i.UP)
 	_press(&"button_a")
 	_assert_says(PIP.later_dialogue)
+	_close_text_without_a_game()
 
 	# The map is loaded again on the way back.
 	_change_map(&"Exit")
-	assert_eq(_map().scene_file_path, TOWN)
 	_change_map(&"PlayerHouseDoor")
 	assert_false(_box().visible, "the scene does not start again")
-	_player().enter(Vector2i(7, 2), _map().is_blocked, Vector2i.DOWN)
-	_press(&"button_a")
-	_assert_says(PIP.later_dialogue)
+	assert_false((_map().get_node("Pip") as Npc).visible)
+
+
+func test_the_house_of_the_friend_is_closed_before_the_first_win() -> void:
+	var town: OverworldMap = load(TOWN).instantiate()
+	add_child_autofree(town)
+	assert_true((town.get_node("FriendHouseDoor") as Door).is_locked(town.progress))
+	town.progress.complete(&"beat_pip")
+	assert_false((town.get_node("FriendHouseDoor") as Door).is_locked(town.progress))
+
+
+func test_the_friend_plays_better_at_home_after_the_journey() -> void:
+	var progress := StoryProgress.new()
+	var house: OverworldMap = load(HOUSE).instantiate()
+	house.progress = progress
+	add_child_autofree(house)
+	var pip: Npc = house.get_node("Pip")
+	progress.complete(&"beat_pip")
+	var before := pip.interact(Vector2i.UP, progress, house.inventory).choices[0].opponent
+	progress.complete(&"beat_pip_route_3")
+	var after := pip.interact(Vector2i.UP, progress, house.inventory).choices[0].opponent
+	assert_eq(before, FRIEND)
+	assert_gt(after.depth, before.depth)
 
 
 func test_without_a_win_the_friend_offers_another_game() -> void:
@@ -134,10 +173,24 @@ func _talk_until_the_choice() -> void:
 	assert_true(choices.visible)
 
 
-func _close_text() -> void:
+## Picks the last choice.
+func _close_text_without_a_game() -> void:
+	_talk_until_the_choice()
+	for i in 2:
+		_press(&"pad_down")
+	_press(&"button_a")
+	assert_false(_box().visible)
+
+
+func _read_text() -> void:
 	for i in 60:
 		if _box().visible:
 			_press(&"button_a")
+	assert_false(_box().visible)
+
+
+func _close_text() -> void:
+	_read_text()
 	assert_false(_player().is_busy)
 
 

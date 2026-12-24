@@ -50,7 +50,7 @@ The game uses its own engine, written in GDScript on top of the rules in `src/ch
 - Stockfish is not used. Its GPL licence affects distribution and app stores.
 
 ## Story
-1. **Small town.** The player's best friend tells them about a game called chess and plays against them. The friend is really bad, which motivates the player to get into it. The friend is called Pip. The story goes on after the first win against Pip.
+1. **Small town.** The player's best friend tells them about a game called chess and plays against them. The friend is really bad, which motivates the player to get into it. The friend is called Pip. The story goes on after the first win against Pip. Then Pip goes home, and turns up near the end of every route to ask for another game. Pip gets stronger each time.
 2. **School days.** Each day has one class, such as maths or chemistry. Answering 3 simple questions passes it. Then comes the chess club, where the player freely learns openings or plays other students. There is one match per day. After it the player can go to bed, which starts the next day.
 3. **Discovery.** This repeats until the player beats Vera, the best player in school. A talent scout notices, and the world opens up.
 4. **Journey.** Trainers, cities and arenas. The letter of the scout opens the gate in the east of Pawnfield, which leads to Route 1 and the city Rookford. Each badge opens the gate to the next route. Route 2 leads to Bishops Bay, a harbour with its own shop. Route 3 leads into the snow, to Knightholm.

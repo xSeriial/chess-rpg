@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" path="res://assets/buildings/cave_entrance.png" id="cave_entrance"]
 [ext_resource type="PackedScene" path="res://src/overworld/npc.tscn" id="npc"]
 [ext_resource type="Resource" path="res://src/overworld/npcs/nell.tres" id="nell"]
+[ext_resource type="Resource" path="res://src/overworld/npcs/pip_route_1.tres" id="pip"]
 
 [sub_resource type="Resource" id="RouteText"]
 script = ExtResource("dialogue")
@@ -85,5 +86,13 @@ start_facing = 0
 [node name="RouteSign" parent="." instance=ExtResource("sign")]
 position = Vector2(160, 160)
 dialogue = SubResource("RouteText")
+
+[node name="PipRoute1" parent="." instance=ExtResource("trainer")]
+position = Vector2(704, 192)
+data = ExtResource("pip")
+start_facing = 0
+sight = 3
+leave_step = &"beat_pip_route_1"
+leave_door = &"CityDoor"
 
 [node name="DialogueBox" parent="." instance=ExtResource("box")]

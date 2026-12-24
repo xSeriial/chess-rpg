@@ -7,7 +7,7 @@
 
 [sub_resource type="Resource" id="Won"]
 script = ExtResource("dialogue")
-pages = Array[String](["PIP: What?! You beat me?", "After all my practice! You must have real talent.", "There is a chess club at school. They have to see this!"])
+pages = Array[String](["PIP: What?! You beat me?", "After all my practice! You must have real talent.", "There is a chess club at school. They have to see this!", "I am going home to practise. Visit me any time!"])
 
 [sub_resource type="Resource" id="NotWon"]
 script = ExtResource("dialogue")

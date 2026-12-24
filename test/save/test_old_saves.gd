@@ -20,7 +20,8 @@ const RELEASED_MAPS: Array[String] = [
 	"route_3",
 	"knightholm",
 	"knightholm_arena",
-	"cave"
+	"cave",
+	"friend_house"
 ]
 
 

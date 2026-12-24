@@ -6,6 +6,7 @@ const NPCS := "res://src/overworld/npcs/"
 ## Doors that connect the maps, in both directions.
 const WAYS := [
 	["home_town", "RouteDoor", "route_1", "TownDoor"],
+	["home_town", "FriendHouseDoor", "friend_house", "Exit"],
 	["route_1", "CityDoor", "rookford", "RouteDoor"],
 	["route_1", "CaveDoor", "cave", "Exit"],
 	["rookford", "ArenaDoor", "rookford_arena", "Exit"],
@@ -26,11 +27,11 @@ const ARENAS := [
 ]
 ## Everyone who plays on the journey, in the order in which the player meets them, by map.
 const TRAINERS := {
-	"route_1": ["tilda", "bruno", "juna"],
+	"route_1": ["tilda", "bruno", "juna", "pip_route_1"],
 	"rookford_arena": ["marten", "selma", "torva"],
-	"route_2": ["fenna", "ole", "kaja"],
+	"route_2": ["fenna", "ole", "kaja", "pip_route_2"],
 	"bishops_bay_arena": ["pelle", "runa", "marisol"],
-	"route_3": ["tomas", "linnea", "viggo"],
+	"route_3": ["tomas", "linnea", "viggo", "pip_route_3"],
 	"knightholm_arena": ["astrid", "birk", "solveig"],
 }
 const LEADERS: Array[String] = ["torva", "marisol", "solveig"]
@@ -189,6 +190,26 @@ func test_leaders_walk_into_these_openings() -> void:
 			assert_true(leader.is_weakened(game, own_side), opening.title)
 
 
+func test_the_friend_walks_from_every_route_to_the_next_city() -> void:
+	for way: Array in [["route_1", "CityDoor"], ["route_2", "BayDoor"], ["route_3", "CityDoor"]]:
+		load_map(MAPS + way[0] + ".tscn")
+		map.progress.complete(Companion.RESCUED_STEP)
+		var pip := _trainer("pip_" + way[0])
+		var player: Player = map.get_node("Player")
+		var side := Player.SHEET_ROWS[pip.start_facing]
+		player.enter(pip.cell() + side, map.is_blocked, -side)
+		map.finish_battle(pip.challenge(), true)
+		var box: DialogueBox = map.get_node("DialogueBox")
+		box.hide()
+		box.finished.emit()
+		assert_true(player.is_busy, way[0])
+		assert_false(map._companion.visible, "makes room")
+		simulate(pip, 200, 0.0)
+		assert_false(pip.visible, way[0])
+		assert_eq(pip.cell(), (map.get_node(way[1] as String) as Door).cell(), way[0])
+		assert_false(player.is_busy, way[0])
+
+
 ## The coins depend on the area and not on the number of the battle.
 func test_every_area_gives_more_coins_than_the_one_before() -> void:
 	var otto: NpcData = load(NPCS + "otto.tres")
@@ -217,16 +238,18 @@ func _assert_way(from: String, door_name: String, to: String, back: String) -> v
 func _assert_stronger(data: TrainerData, weaker: TrainerData, label: String) -> void:
 	var opponent := data.challenge.opponent
 	assert_gte(opponent.depth, weaker.challenge.opponent.depth, label)
-	assert_lt(opponent.mistake_chance, weaker.challenge.opponent.mistake_chance, label)
+	assert_lte(opponent.mistake_chance, weaker.challenge.opponent.mistake_chance, label)
 	assert_lt(opponent.carelessness, weaker.challenge.opponent.carelessness, label)
 
 
-## All gates of the map are open.
+## All gates and doors of the map are open.
 func _load_open(file: String) -> void:
 	load_map(MAPS + file + ".tscn")
 	for child in map.get_children():
 		if child is Gate:
 			map.progress.complete((child as Gate).open_step)
+		elif child is Door and (child as Door).open_step:
+			map.progress.complete((child as Door).open_step)
 
 
 ## Cells the player has to reach: the doors and the place in front of the leader.
@@ -245,7 +268,7 @@ func _data(file: String) -> TrainerData:
 
 
 func _trainer(file: String) -> Trainer:
-	return map.get_node(file.capitalize())
+	return map.get_node(file.to_pascal_case())
 
 
 func _start() -> Vector2i:

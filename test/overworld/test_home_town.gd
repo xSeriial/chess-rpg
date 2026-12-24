@@ -45,7 +45,7 @@ func test_every_building_has_a_door_the_player_can_reach() -> void:
 		assert_true(cells.has_point(cell), door.name + " is in the building")
 		assert_eq(cell.y, cells.end.y - 1, door.name + " is at the bottom")
 		assert_has(reached, cell + Vector2i.DOWN, door.name)
-		assert_eq(door is Door, building.name in ["PlayerHouse", "School", "Shop"], door.name)
+		assert_eq(door is Door, not building.name.begins_with("TownHouse"), door.name)
 
 
 func test_everyone_can_be_talked_to() -> void:

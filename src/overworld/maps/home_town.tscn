@@ -181,10 +181,13 @@ target_map = "res://src/overworld/maps/route_1.tscn"
 target_door = &"TownDoor"
 exit_facing = 2
 
-[node name="FriendHouseDoor" type="Node2D" parent="."]
+[node name="FriendHouseDoor" type="Marker2D" parent="."]
 position = Vector2(432, 208)
-script = ExtResource("locked")
-dialogue = SubResource("LockedText")
+script = ExtResource("door")
+target_map = "res://src/overworld/maps/friend_house.tscn"
+target_door = &"Exit"
+open_step = &"beat_pip"
+locked_dialogue = SubResource("LockedText")
 
 [node name="TownHouse1Door" type="Node2D" parent="."]
 position = Vector2(160, 304)
