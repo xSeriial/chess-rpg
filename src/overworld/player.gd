@@ -38,6 +38,14 @@ func enter(cell: Vector2i, is_blocked: Callable, facing := Vector2i.DOWN) -> voi
 	_show_walker()
 
 
+func cell() -> Vector2i:
+	return _walker.cell
+
+
+func facing() -> Vector2i:
+	return _walker.facing
+
+
 func _physics_process(_delta: float) -> void:
 	if _walker == null:
 		return

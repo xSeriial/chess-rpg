@@ -1,13 +1,40 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/overworld/overworld.gd" id="1"]
 [ext_resource type="PackedScene" path="res://src/overworld/fade.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://src/ui/start_menu.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://src/overworld/battle_wipe.tscn" id="4"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue.gd" id="5"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue_choice.gd" id="6"]
+
+[sub_resource type="Resource" id="saved"]
+script = ExtResource("5")
+pages = Array[String](["The game was saved."])
+
+[sub_resource type="Resource" id="not_saved"]
+script = ExtResource("5")
+pages = Array[String](["The game could not be saved!"])
+
+[sub_resource type="Resource" id="no"]
+script = ExtResource("6")
+label = "NO"
+
+[sub_resource type="Resource" id="yes"]
+script = ExtResource("6")
+label = "YES"
+is_save = true
+
+[sub_resource type="Resource" id="replace_save"]
+script = ExtResource("5")
+pages = Array[String](["There is another saved game. Do you want to replace it?"])
+choices = Array[ExtResource("6")]([SubResource("no"), SubResource("yes")])
 
 [node name="Overworld" type="Node"]
 script = ExtResource("1")
 first_map = "res://src/overworld/maps/player_room.tscn"
+saved = SubResource("saved")
+not_saved = SubResource("not_saved")
+replace_save = SubResource("replace_save")
 
 [node name="StartMenu" parent="." instance=ExtResource("3")]
 

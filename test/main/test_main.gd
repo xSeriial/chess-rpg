@@ -9,6 +9,8 @@ var _screen: SubViewport
 
 func before_each() -> void:
 	_main = load(SCENE).instantiate()
+	# The real saved game must not matter.
+	_main.save_file = SaveFile.new("user://no_save.json")
 	add_child_autofree(_main)
 	_main.arrange(WINDOW)
 	_screen = _main.get_node("Picture/Screen")
@@ -45,8 +47,8 @@ func test_the_picture_is_in_the_middle_on_whole_pixels() -> void:
 
 func test_pressing_start_twice_begins_one_game() -> void:
 	var title: TitleScreen = _screen.get_node("TitleScreen")
-	title.start_pressed.emit()
-	title.start_pressed.emit()
+	title.start_pressed.emit(false)
+	title.start_pressed.emit(false)
 	assert_eq(_screen.get_child_count(), 2, "the title screen is freed later")
 
 

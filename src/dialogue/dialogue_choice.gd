@@ -23,3 +23,5 @@ extends Resource
 @export var lesson: LessonPlan
 ## The player sleeps until the next day.
 @export var is_sleep := false
+## The game is saved.
+@export var is_save := false

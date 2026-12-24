@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/ui/title_background.png" id="2"]
 [ext_resource type="Texture2D" path="res://assets/ui/title_logo.png" id="3"]
 [ext_resource type="Script" path="res://src/ui/web_update.gd" id="4"]
+[ext_resource type="PackedScene" path="res://src/ui/choice_list.tscn" id="5"]
 
 [node name="TitleScreen" type="Control"]
 layout_mode = 3
@@ -34,6 +35,9 @@ offset_right = 164.0
 offset_bottom = 136.0
 theme_override_colors/font_color = Color(0.1254902, 0.1254902, 0.21960784, 1)
 text = "PRESS START"
+
+[node name="List" parent="." instance=ExtResource("5")]
+visible = false
 
 [node name="BlinkTimer" type="Timer" parent="."]
 wait_time = 0.5

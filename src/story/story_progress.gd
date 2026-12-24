@@ -28,3 +28,23 @@ func start_next_day() -> void:
 	for step in DAILY_STEPS:
 		_completed.erase(step)
 	changed.emit()
+
+
+func to_data() -> Dictionary:
+	return {
+		"day": day, "steps": _completed.keys().map(func(step: StringName) -> String: return step)
+	}
+
+
+## Steps this version does not know are kept.
+static func from_data(data: Dictionary) -> StoryProgress:
+	var progress := StoryProgress.new()
+	var saved_day: Variant = data.get("day")
+	if saved_day is float or saved_day is int:
+		progress.day = maxi(1, saved_day)
+	var steps: Variant = data.get("steps")
+	if steps is Array:
+		for step: Variant in steps:
+			if step is String:
+				progress.complete(step)
+	return progress
