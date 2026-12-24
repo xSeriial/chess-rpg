@@ -8,7 +8,7 @@ extends Interactable
 @export var later_step: StringName
 
 
-func interact(_player_facing: Vector2i, progress: StoryProgress) -> Dialogue:
+func interact(_player_facing: Vector2i, progress: StoryProgress, _inventory: Inventory) -> Dialogue:
 	if later_dialogue and progress.is_complete(later_step):
 		return later_dialogue
 	return dialogue

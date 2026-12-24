@@ -15,4 +15,5 @@ func is_present(progress: StoryProgress) -> bool:
 
 
 ## player_facing is the direction the player looks in.
-@abstract func interact(player_facing: Vector2i, progress: StoryProgress) -> Dialogue
+@abstract
+func interact(player_facing: Vector2i, progress: StoryProgress, inventory: Inventory) -> Dialogue

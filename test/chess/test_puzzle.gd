@@ -78,9 +78,11 @@ func test_every_puzzle_is_on_a_map_and_can_be_reached() -> void:
 			placed.append(choice.lesson)
 			assert_ne(choice.win_step, &"")
 			assert_gt(choice.reward.min_money, 0)
-			assert_eq(board.interact(Vector2i.UP, map.progress), board.dialogue)
+			assert_eq(board.interact(Vector2i.UP, map.progress, map.inventory), board.dialogue)
 			map.progress.complete(choice.win_step)
-			assert_eq(board.interact(Vector2i.UP, map.progress), board.later_dialogue)
+			assert_eq(
+				board.interact(Vector2i.UP, map.progress, map.inventory), board.later_dialogue
+			)
 			var is_free := func(side: Vector2i) -> bool:
 				return not map.is_blocked(board.cell() + side)
 			assert_true(Player.SHEET_ROWS.any(is_free), board.name)

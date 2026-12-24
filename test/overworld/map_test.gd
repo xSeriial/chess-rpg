@@ -45,6 +45,7 @@ func assert_everyone_can_be_talked_to(start: Vector2i) -> Array[Script]:
 			"way to " + interactable.name
 		)
 		assert_false(
-			interactable.interact(Vector2i.UP, map.progress).pages.is_empty(), interactable.name
+			interactable.interact(Vector2i.UP, map.progress, map.inventory).pages.is_empty(),
+			interactable.name
 		)
 	return kinds
