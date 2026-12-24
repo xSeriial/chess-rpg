@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/characters/sailor.png" id="image"]
 [ext_resource type="Script" path="res://src/dialogue/dialogue.gd" id="dialogue"]
 [ext_resource type="Script" path="res://src/dialogue/dialogue_choice.gd" id="choice"]
-[ext_resource type="Script" path="res://src/items/reward.gd" id="reward"]
+[ext_resource type="Resource" path="res://src/items/rewards/route_2.tres" id="reward"]
 [ext_resource type="Resource" path="res://src/chess/opponents/ole.tres" id="opponent"]
 
 [sub_resource type="Resource" id="Hello"]
@@ -23,19 +23,13 @@ pages = Array[String](["OLE: Man overboard! You are good!"])
 script = ExtResource("dialogue")
 pages = Array[String](["OLE: Steady as a ship! Try again when the wind is better."])
 
-[sub_resource type="Resource" id="Reward"]
-script = ExtResource("reward")
-min_money = 350
-max_money = 520
-cosmetic_chance = 25
-
 [sub_resource type="Resource" id="Challenge"]
 script = ExtResource("choice")
 opponent = ExtResource("opponent")
 won = SubResource("Won")
 not_won = SubResource("NotWon")
 win_step = &"beat_ole"
-reward = SubResource("Reward")
+reward = ExtResource("reward")
 
 [resource]
 script = ExtResource("trainer")

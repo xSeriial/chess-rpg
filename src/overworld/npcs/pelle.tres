@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/characters/bay_player.png" id="image"]
 [ext_resource type="Script" path="res://src/dialogue/dialogue.gd" id="dialogue"]
 [ext_resource type="Script" path="res://src/dialogue/dialogue_choice.gd" id="choice"]
-[ext_resource type="Script" path="res://src/items/reward.gd" id="reward"]
+[ext_resource type="Resource" path="res://src/items/rewards/bishops_bay_arena.tres" id="reward"]
 [ext_resource type="Resource" path="res://src/chess/opponents/pelle.tres" id="opponent"]
 
 [sub_resource type="Resource" id="Hello"]
@@ -23,19 +23,13 @@ pages = Array[String](["PELLE: I slipped..."])
 script = ExtResource("dialogue")
 pages = Array[String](["PELLE: Splash! That was your king falling into the water."])
 
-[sub_resource type="Resource" id="Reward"]
-script = ExtResource("reward")
-min_money = 450
-max_money = 650
-cosmetic_chance = 35
-
 [sub_resource type="Resource" id="Challenge"]
 script = ExtResource("choice")
 opponent = ExtResource("opponent")
 won = SubResource("Won")
 not_won = SubResource("NotWon")
 win_step = &"beat_pelle"
-reward = SubResource("Reward")
+reward = ExtResource("reward")
 
 [resource]
 script = ExtResource("trainer")

@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://src/dialogue/dialogue_choice.gd" id="choice"]
 [ext_resource type="Script" path="res://src/dialogue/dialogue.gd" id="dialogue"]
 [ext_resource type="Resource" path="res://src/chess/opponents/friend.tres" id="friend"]
-[ext_resource type="Script" path="res://src/items/reward.gd" id="reward"]
+[ext_resource type="Resource" path="res://src/items/rewards/pip.tres" id="reward"]
 
 [sub_resource type="Resource" id="Won"]
 script = ExtResource("dialogue")
@@ -13,12 +13,6 @@ pages = Array[String](["PIP: What?! You beat me?", "After all my practice! You m
 script = ExtResource("dialogue")
 pages = Array[String](["PIP: Good game! Nobody is a master on the first day.", "Talk to me when you want to try again."])
 
-[sub_resource type="Resource" id="Reward"]
-script = ExtResource("reward")
-min_money = 10
-max_money = 30
-cosmetic_chance = 5
-
 [resource]
 script = ExtResource("choice")
 label = "LET'S PLAY!"
@@ -26,4 +20,4 @@ opponent = ExtResource("friend")
 won = SubResource("Won")
 not_won = SubResource("NotWon")
 win_step = &"beat_pip"
-reward = SubResource("Reward")
+reward = ExtResource("reward")
