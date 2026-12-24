@@ -54,7 +54,7 @@ msgid "KNIGHT"
 msgstr "CABALLO"
 
 msgid "THINKING"
-msgstr "PIENSA"
+msgstr "PENSANDO"
 
 msgid "YOUR TURN"
 msgstr "TU TURNO"
@@ -393,7 +393,7 @@ msgid "A: USE"
 msgstr "A: USAR"
 
 msgid "A: STOP"
-msgstr "A: STOP"
+msgstr "A: QUITAR"
 
 msgid "A: OPEN"
 msgstr "A: ABRIR"

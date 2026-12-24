@@ -14,4 +14,4 @@ The game is in English, German and Spanish. The player chooses on the title scre
 
 ## Add a language
 1. Copy a `.po` file, name it after the language code and translate it.
-2. Add it to `NAMES` in `src/language/game_language.gd`, and to `locale/translations` in `project.godot`.
+2. Add it to `NAMES` in `src/language/game_language.gd`.

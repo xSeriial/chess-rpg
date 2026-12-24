@@ -353,10 +353,6 @@ button_select={
 )]
 }
 
-[internationalization]
-
-locale/translations=PackedStringArray("res://src/language/de.po", "res://src/language/es.po")
-
 [rendering]
 
 environment/defaults/default_clear_color=Color(0, 0, 0, 1)
