@@ -33,26 +33,18 @@ func open(labels: Array[String], max_rows := labels.size()) -> void:
 	_first = 0
 	size = Vector2(columns * LETTER_SIZE + 24, _rows * ROW_HEIGHT + 16)
 	_cursor.visible = not labels.is_empty()
-	_select(0)
+	select(0)
 	show()
 
 
 ## Changes the text of the labels. Their number and the cursor stay the same.
 func relabel(labels: Array[String]) -> void:
 	_entries = labels
-	_select(selected)
+	select(selected)
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	if not is_visible_in_tree():
-		return
-	if Input.is_action_just_pressed_by_event(&"pad_up", event):
-		_select(selected - 1)
-	elif Input.is_action_just_pressed_by_event(&"pad_down", event):
-		_select(selected + 1)
-
-
-func _select(index: int) -> void:
+## Moves the cursor, and scrolls if necessary.
+func select(index: int) -> void:
 	selected = clampi(index, 0, maxi(0, _entries.size() - 1))
 	_first = clampi(_first, selected - _rows + 1, selected)
 	_labels.text = "\n".join(_entries.slice(_first, _first + _rows))
@@ -60,3 +52,12 @@ func _select(index: int) -> void:
 	_more_above.visible = _first > 0
 	_more_below.visible = _first + _rows < _entries.size()
 	selection_changed.emit(selected)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not is_visible_in_tree():
+		return
+	if Input.is_action_just_pressed_by_event(&"pad_up", event):
+		select(selected - 1)
+	elif Input.is_action_just_pressed_by_event(&"pad_down", event):
+		select(selected + 1)

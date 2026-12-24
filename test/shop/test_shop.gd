@@ -84,19 +84,24 @@ func test_an_owned_cosmetic_is_sold_out() -> void:
 
 
 func test_other_cosmetics_every_day() -> void:
-	var different := {}
-	for day in range(1, 11):
+	var yesterday: Array = []
+	var seen := {}
+	for day in range(1, 121):
 		var items := STOCK.items(day)
-		assert_eq(items, STOCK.items(day), "the same all day")
-		assert_eq(items.size(), 4)
-		assert_eq(items[0].id(), PACK)
-		var cosmetics := {}
-		for item: Item in items.slice(1):
-			assert_true(item is Cosmetic)
-			cosmetics[item] = true
-		assert_eq(cosmetics.size(), 3, "no cosmetic twice")
-		different[str(items)] = true
-	assert_gt(different.size(), 7)
+		var ids := items.slice(STOCK.always.size()).map(
+			func(item: Cosmetic) -> StringName: return item.id()
+		)
+		ids.sort()
+		if ids.size() != 3 or ids[0] == ids[1] or ids[1] == ids[2]:
+			fail_test("day %d has a cosmetic twice: %s" % [day, ids])
+		if ids == yesterday:
+			fail_test("day %d is like the day before" % day)
+		yesterday = ids
+		for id: StringName in ids:
+			seen[id] = true
+	assert_eq(STOCK.items(1), STOCK.items(1), "the same all day")
+	assert_eq(STOCK.items(1).slice(0, STOCK.always.size()), STOCK.always)
+	assert_eq(seen.size(), Cosmetic.all().size(), "every cosmetic is for sale one day")
 
 
 func test_the_shop_uses_the_day_of_the_game() -> void:

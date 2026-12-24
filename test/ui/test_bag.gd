@@ -73,15 +73,18 @@ func test_a_uses_a_cosmetic_and_stops_using_it() -> void:
 
 
 func test_opens_a_surprise_pack() -> void:
+	_map.inventory.add(&"scout_letter")
 	_map.inventory.add(&"surprise_pack", 2)
 	_open()
+	_press(&"pad_down")
 	assert_string_contains(_line("Description/Text", 0), "A: OPEN")
 	_press(&"button_a")
 	var box: DialogueBox = _bag.get_node("DialogueBox")
 	assert_true(box.visible)
 	assert_string_contains(box._pages[0], "You got the")
-	assert_eq(_map.inventory.items().size(), 2, "one pack and one cosmetic")
-	assert_eq(_line("List/Labels", 0), "SURPRISE PACK".rpad(25) + "x1")
+	assert_eq(_map.inventory.items().size(), 3, "letter, pack and cosmetic")
+	assert_string_contains(_line("Description/Text", 0), "A: OPEN", "still selected")
+	assert_eq(_line("List/Labels", 1), "SURPRISE PACK".rpad(25) + "x1")
 	_press(&"button_b")
 	assert_true(_bag.visible, "the text is still open")
 	_close_text(box)

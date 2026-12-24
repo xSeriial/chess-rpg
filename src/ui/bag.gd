@@ -38,8 +38,13 @@ func _confirm(item: Item) -> void:
 
 func _open_pack(pack: SurprisePack) -> void:
 	var pages := pack.open(_inventory, _random)
-	open(_inventory)
-	_talk(Dialogue.new().extended(pages) if pages else nothing_new)
+	if pages:
+		var selected := _list.selected
+		open(_inventory)
+		_list.select(selected)
+		_talk(Dialogue.new().extended(pages))
+	else:
+		_talk(nothing_new)
 
 
 func _is_used(cosmetic: Cosmetic) -> bool:
