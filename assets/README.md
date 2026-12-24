@@ -45,7 +45,7 @@ Every frame has the same 4x5 block of tiles. The shore is on these sides:
 | Row 4 | top, bottom, left | top, bottom | top, bottom, right | all four |
 | Row 5 | only the top left corner | only the top right corner | only the bottom left corner | only the bottom right corner |
 
-Paint it in Godot with the terrain `water` in the tab "Terrains". The shores are placed automatically. Lakes of any size and straight rivers work. Where a river bends or joins other water, make it at least 2 tiles wide, because there is no tile for narrower turns. Transparent shores show the layer below.
+Paint it in Godot with the terrain `water` in the tab "Terrains". The shores are placed automatically. Lakes and straight rivers work. Where a river bends or joins other water, or a lake has a bulge, make it at least 2 tiles wide, because there is no tile for narrower turns. Transparent shores show the layer below.
 
 ## Idle frames
 All columns after the first 3 of a character sheet are idle frames. They play one after the other while the character stands still, and then it stands again. Any number works, also none: a sheet with 48 pixels in width has no idle animation.
