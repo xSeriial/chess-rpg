@@ -10,6 +10,10 @@ func before_each() -> void:
 	_random.seed = 1
 
 
+func after_each() -> void:
+	TranslationServer.set_locale("en")
+
+
 func test_three_right_answers_pass() -> void:
 	var quiz := Quiz.new(_class(5), _random)
 	var dialogue := quiz.start()
@@ -70,13 +74,27 @@ func test_every_class_has_enough_questions_that_fit_on_the_screen() -> void:
 		for question in school_class.questions:
 			assert_does_not_have(texts, question.text)
 			texts.append(question.text)
-			# The whole question stays visible above the answers.
-			assert_eq(TextPager.paginate([question.text]).size(), 1, question.text)
-			var answers := question.wrong_answers + [question.right_answer]
-			assert_eq(answers.size(), 3, question.text)
-			for answer in answers:
-				assert_eq(answers.count(answer), 1, answer)
-				assert_between(answer.length(), 1, 27, answer)
+			assert_eq(question.wrong_answers.size(), 2, question.text)
+			for code: String in GameLanguage.NAMES:
+				TranslationServer.set_locale(code)
+				_assert_fits(question)
+
+
+func test_the_subject_is_translated() -> void:
+	var school_class := _class(3)
+	school_class.subject = "MATHS"
+	TranslationServer.set_locale("de")
+	assert_string_contains(Quiz.new(school_class, _random).start().pages[0], "MATHE dran")
+
+
+## In the current language.
+func _assert_fits(question: QuizQuestion) -> void:
+	# The whole question stays visible above the answers.
+	assert_eq(TextPager.paginate([tr(question.text)]).size(), 1, tr(question.text))
+	var answers := (question.wrong_answers + [question.right_answer]).map(tr)
+	for answer: String in answers:
+		assert_eq(answers.count(answer), 1, answer)
+		assert_between(answer.length(), 1, 27, answer)
 
 
 func _class(size: int) -> SchoolClass:
