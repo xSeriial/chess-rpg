@@ -12,6 +12,7 @@ var _wipe: BattleWipe
 
 func before_each() -> void:
 	_overworld = load("res://src/overworld/overworld.tscn").instantiate()
+	_overworld.first_map = "res://src/overworld/maps/test_map.tscn"
 	add_child_autofree(_overworld)
 	_map = _overworld.get_node("TestMap")
 	_player = _map.get_node("Player")

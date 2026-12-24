@@ -12,6 +12,7 @@ var _black: ColorRect
 
 func before_each() -> void:
 	_overworld = load("res://src/overworld/overworld.tscn").instantiate()
+	_overworld.first_map = MAPS_DIR + "test_map.tscn"
 	add_child_autofree(_overworld)
 	_fade = _overworld.get_node("Fade")
 	_black = _fade.get_node("Black")

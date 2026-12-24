@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="NpcData" format=3]
+
+[ext_resource type="Script" path="res://src/overworld/npc_data.gd" id="1"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/characters/npc.png" id="3"]
+
+[sub_resource type="Resource" id="Dialogue"]
+script = ExtResource("2")
+pages = Array[String](["Look how the grass sways in the wind!", "I could watch it all day."])
+
+[resource]
+script = ExtResource("1")
+image = ExtResource("3")
+dialogue = SubResource("Dialogue")

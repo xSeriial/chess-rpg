@@ -12,6 +12,7 @@ var _menu: StartMenu
 
 func before_each() -> void:
 	_overworld = load("res://src/overworld/overworld.tscn").instantiate()
+	_overworld.first_map = "res://src/overworld/maps/test_map.tscn"
 	add_child_autofree(_overworld)
 	_menu = _overworld.get_node("StartMenu")
 	_map = _overworld.get_node("TestMap")
