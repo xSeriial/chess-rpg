@@ -3,11 +3,16 @@
 import configparser
 import os
 import re
+import sys
 import unittest
 
 import yaml
 
 ROOT = os.path.realpath(os.path.join(os.path.dirname(__file__), "..", ".."))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+
+import patch_service_worker as worker  # noqa: E402
+
 WORKFLOWS = os.path.join(ROOT, ".github", "workflows")
 
 
@@ -31,6 +36,17 @@ class PublishTest(unittest.TestCase):
             jobs["publish"]["if"], "github.event_name == 'push' && github.ref == 'refs/heads/develop'"
         )
         self.assertEqual(set(jobs["publish"]["needs"]), {"lint", "test", "web"})
+
+
+class ServiceWorkerTest(unittest.TestCase):
+    def test_skips_the_browser_cache(self):
+        patched = worker.patch("\n".join(old for old, _ in worker.REPLACEMENTS))
+        self.assertEqual(patched.count("cache: 'no-cache'"), 2)
+        self.assertNotIn("preloadResponse", patched)
+
+    def test_fails_when_godot_changes_the_worker(self):
+        with self.assertRaises(ValueError):
+            worker.patch("self.fetch(event.request)")
 
 
 class PageTest(unittest.TestCase):

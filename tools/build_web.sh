@@ -11,3 +11,4 @@ godot --headless --export-release Web build/web/index.html
 for file in index.html index.js index.wasm index.pck index.service.worker.js; do
 	[ -s "build/web/$file" ] || { echo "build_web: $file was not written" >&2; exit 1; }
 done
+tools/patch_service_worker.py build/web/index.service.worker.js
