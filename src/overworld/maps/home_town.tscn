@@ -18,6 +18,10 @@
 [ext_resource type="Resource" path="res://src/overworld/npcs/town_gardener.tres" id="gardener"]
 [ext_resource type="Resource" path="res://src/overworld/npcs/town_runner.tres" id="runner"]
 [ext_resource type="Resource" path="res://src/overworld/npcs/town_opening_teacher.tres" id="opening_teacher"]
+[ext_resource type="PackedScene" path="res://src/overworld/puzzle_board.tscn" id="puzzle_board"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue_choice.gd" id="choice"]
+[ext_resource type="Resource" path="res://src/chess/puzzles/town_school_side.tres" id="town_school_side"]
+[ext_resource type="Resource" path="res://src/chess/puzzles/town_pond.tres" id="town_pond"]
 
 [sub_resource type="Resource" id="TownText"]
 script = ExtResource("dialogue")
@@ -35,6 +39,44 @@ pages = Array[String](["The door is locked."])
 [sub_resource type="Resource" id="SchoolLockedText"]
 script = ExtResource("dialogue")
 pages = Array[String](["The school is still closed."])
+
+[sub_resource type="Resource" id="SchoolPuzzleYes"]
+script = ExtResource("choice")
+label = "YES"
+lesson = ExtResource("town_school_side")
+win_step = &"solved_town_school_side"
+
+[sub_resource type="Resource" id="SchoolPuzzleNo"]
+script = ExtResource("choice")
+label = "NO"
+
+[sub_resource type="Resource" id="SchoolPuzzleText"]
+script = ExtResource("dialogue")
+pages = Array[String](["A chess board with a puzzle on it. Do you want to try?"])
+choices = Array[ExtResource("choice")]([SubResource("SchoolPuzzleYes"), SubResource("SchoolPuzzleNo")])
+
+[sub_resource type="Resource" id="SchoolPuzzleSolved"]
+script = ExtResource("dialogue")
+pages = Array[String](["You have already solved this puzzle."])
+
+[sub_resource type="Resource" id="PondPuzzleYes"]
+script = ExtResource("choice")
+label = "YES"
+lesson = ExtResource("town_pond")
+win_step = &"solved_town_pond"
+
+[sub_resource type="Resource" id="PondPuzzleNo"]
+script = ExtResource("choice")
+label = "NO"
+
+[sub_resource type="Resource" id="PondPuzzleText"]
+script = ExtResource("dialogue")
+pages = Array[String](["A chess board with a puzzle on it. Do you want to try?"])
+choices = Array[ExtResource("choice")]([SubResource("PondPuzzleYes"), SubResource("PondPuzzleNo")])
+
+[sub_resource type="Resource" id="PondPuzzleSolved"]
+script = ExtResource("dialogue")
+pages = Array[String](["You have already solved this puzzle."])
 
 [node name="HomeTown" type="Node2D"]
 script = ExtResource("map")
@@ -135,6 +177,20 @@ start_facing = 1
 [node name="OpeningTeacher" parent="." instance=ExtResource("npc")]
 position = Vector2(336, 208)
 data = ExtResource("opening_teacher")
+appear_step = &"beat_pip"
+
+[node name="SchoolPuzzle" parent="." instance=ExtResource("puzzle_board")]
+position = Vector2(336, 176)
+dialogue = SubResource("SchoolPuzzleText")
+later_dialogue = SubResource("SchoolPuzzleSolved")
+later_step = &"solved_town_school_side"
+appear_step = &"beat_pip"
+
+[node name="PondPuzzle" parent="." instance=ExtResource("puzzle_board")]
+position = Vector2(272, 272)
+dialogue = SubResource("PondPuzzleText")
+later_dialogue = SubResource("PondPuzzleSolved")
+later_step = &"solved_town_pond"
 appear_step = &"beat_pip"
 
 [node name="DialogueBox" parent="." instance=ExtResource("box")]

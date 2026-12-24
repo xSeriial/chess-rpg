@@ -10,7 +10,8 @@ func _start_lesson(path: String) -> void:
 
 
 func _start_plan(plan: LessonPlan) -> void:
-	_lesson = load("res://src/chess/lesson.tscn").instantiate()
+	var scene := "puzzle" if plan is PuzzleChallenge else "lesson"
+	_lesson = load("res://src/chess/%s.tscn" % scene).instantiate()
 	_lesson.lesson = plan
 	add_child_autofree(_lesson)
 	watch_signals(_lesson)

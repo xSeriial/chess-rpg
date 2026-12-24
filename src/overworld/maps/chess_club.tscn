@@ -13,6 +13,29 @@
 [ext_resource type="Resource" path="res://src/overworld/npcs/scout.tres" id="scout"]
 [ext_resource type="Resource" path="res://src/overworld/npcs/club_opening_teacher.tres" id="opening_teacher"]
 [ext_resource type="Resource" path="res://src/overworld/npcs/coach.tres" id="coach"]
+[ext_resource type="PackedScene" path="res://src/overworld/puzzle_board.tscn" id="puzzle_board"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue_choice.gd" id="choice"]
+[ext_resource type="Resource" path="res://src/chess/puzzles/chess_club.tres" id="chess_club"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue.gd" id="dialogue"]
+
+[sub_resource type="Resource" id="PuzzleYes"]
+script = ExtResource("choice")
+label = "YES"
+lesson = ExtResource("chess_club")
+win_step = &"solved_chess_club"
+
+[sub_resource type="Resource" id="PuzzleNo"]
+script = ExtResource("choice")
+label = "NO"
+
+[sub_resource type="Resource" id="PuzzleText"]
+script = ExtResource("dialogue")
+pages = Array[String](["A chess board with a puzzle on it. Do you want to try?"])
+choices = Array[ExtResource("choice")]([SubResource("PuzzleYes"), SubResource("PuzzleNo")])
+
+[sub_resource type="Resource" id="PuzzleSolved"]
+script = ExtResource("dialogue")
+pages = Array[String](["You have already solved this puzzle."])
 
 [node name="ChessClub" type="Node2D"]
 script = ExtResource("map")
@@ -64,5 +87,11 @@ data = ExtResource("opening_teacher")
 [node name="Coach" parent="." instance=ExtResource("npc")]
 position = Vector2(32, 32)
 data = ExtResource("coach")
+
+[node name="Puzzle" parent="." instance=ExtResource("puzzle_board")]
+position = Vector2(128, 96)
+dialogue = SubResource("PuzzleText")
+later_dialogue = SubResource("PuzzleSolved")
+later_step = &"solved_chess_club"
 
 [node name="DialogueBox" parent="." instance=ExtResource("box")]
