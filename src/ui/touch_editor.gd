@@ -15,6 +15,8 @@ var _button := &""
 var _grip := Vector2.ZERO
 var _start := Vector2.ZERO
 var _is_dragging := false
+## Nothing is stored if another button was in the way.
+var _is_changed := false
 
 @onready var _reset: Control = $Reset
 @onready var _done: Control = $Done
@@ -24,6 +26,7 @@ func open(controls: TouchControls, arrange: Callable) -> void:
 	_controls = controls
 	_arrange = arrange
 	_button = &""
+	_is_dragging = false
 	_controls.is_editing = true
 	# Keys hide them.
 	_controls.show()
@@ -31,6 +34,8 @@ func open(controls: TouchControls, arrange: Callable) -> void:
 
 
 func close() -> void:
+	if _is_dragging:
+		_drop()
 	_controls.is_editing = false
 	hide()
 
@@ -56,6 +61,7 @@ func _input(event: InputEvent) -> void:
 func _grab(point: Vector2) -> void:
 	_start = point
 	_is_dragging = false
+	_is_changed = false
 	_button = _controls.layout().button_at(point)
 	if _button:
 		_grip = Vector2(_controls.layout().rects[_button].get_center()) - point
@@ -71,7 +77,8 @@ func _drag(point: Vector2) -> void:
 		return
 	_is_dragging = _is_dragging or point.distance_to(_start) >= TAP_REACH
 	if _is_dragging:
-		_controls.layout().move(_button, point + _grip)
+		if _controls.layout().move(_button, point + _grip):
+			_is_changed = true
 		_controls.show_layout()
 
 
@@ -79,11 +86,13 @@ func _drop() -> void:
 	if _button.is_empty():
 		return
 	if not _is_dragging:
-		_controls.layout().resize(_button)
+		_is_changed = _controls.layout().resize(_button)
 		_controls.show_layout()
+	if _is_changed:
+		_controls.layout().write_to(_controls.settings, _button)
+		_controls.settings.store()
 	_button = &""
-	_controls.layout().write_to(_controls.settings)
-	_controls.settings.store()
+	_is_dragging = false
 
 
 func _has(field: Control, point: Vector2) -> bool:

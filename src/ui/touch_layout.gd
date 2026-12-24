@@ -59,10 +59,9 @@ func factor_of(button: StringName) -> int:
 	return rects[button].size.x / SIZES[button].x
 
 
-func write_to(settings: TouchSettings) -> void:
-	for button in rects:
-		settings.centers[button] = Vector2(rects[button].get_center()) / Vector2(_window.size)
-		settings.factors[button] = factor_of(button)
+func write_to(settings: TouchSettings, button: StringName) -> void:
+	settings.centers[button] = Vector2(rects[button].get_center()) / Vector2(_window.size)
+	settings.factors[button] = factor_of(button)
 
 
 ## The nearest button in reach, or an empty name.
@@ -88,16 +87,21 @@ func direction_at(point: Vector2) -> StringName:
 	return &"pad_down" if offset.y > 0 else &"pad_up"
 
 
-## Keeps the first places if the buttons do not fit into this window.
+## A changed button that does not fit into this window has its first place there.
 func _use(settings: TouchSettings) -> void:
 	var first := rects.duplicate()
-	for button in settings.centers:
-		var center := settings.centers[button] * Vector2(_window.size)
-		rects[button] = _rect_at(button, center, settings.factors[button])
-	for button in rects:
-		if not _is_free(button, rects[button]):
-			rects = first
+	var changed := settings.centers.keys()
+	while true:
+		rects = first.duplicate()
+		for button: StringName in changed:
+			var center := settings.centers[button] * Vector2(_window.size)
+			rects[button] = _rect_at(button, center, settings.factors[button])
+		var is_in_the_way := func(button: StringName) -> bool:
+			return not _is_free(button, rects[button])
+		var index := changed.find_custom(is_in_the_way)
+		if index < 0:
 			return
+		changed.remove_at(index)
 
 
 func _place(button: StringName, center: Vector2, factor: int) -> bool:

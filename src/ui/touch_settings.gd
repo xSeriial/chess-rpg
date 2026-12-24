@@ -1,7 +1,7 @@
 class_name TouchSettings
 extends RefCounted
 ## Where the player has put the touch buttons, and how large they are. A setting of its own and not
-## part of the saved game. Empty as long as the player has not changed anything.
+## part of the saved game. Only has the buttons that the player has changed.
 
 const SECTION := "touch"
 
