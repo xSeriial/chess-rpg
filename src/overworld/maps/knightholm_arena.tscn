@@ -41,11 +41,13 @@ exit_facing = 1
 position = Vector2(0, 144)
 data = ExtResource("astrid")
 start_facing = 3
+sight = 5
 
 [node name="Birk" parent="." instance=ExtResource("trainer")]
 position = Vector2(160, 96)
 data = ExtResource("birk")
 start_facing = 2
+sight = 5
 
 [node name="Solveig" parent="." instance=ExtResource("trainer")]
 position = Vector2(80, 32)
