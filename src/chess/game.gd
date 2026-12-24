@@ -16,6 +16,8 @@ enum Result {
 const MAX_QUIET_MOVES := 100
 ## A capture, and the answer to it.
 const LEAD_MOVES := 2
+## A rook for a bishop is less than this. In hundredths of a pawn.
+const CLEAR_WIN := 200
 
 var board: ChessBoard
 var result := Result.ONGOING
@@ -24,6 +26,7 @@ var legal_moves: Array[ChessMove] = []
 
 ## The boards before the current one, oldest first.
 var _past: Array[ChessBoard] = []
+var _last_move: ChessMove
 
 
 func _init(start: ChessBoard = ChessBoard.from_fen()) -> void:
@@ -35,6 +38,7 @@ func play(move: ChessMove) -> bool:
 	if result != Result.ONGOING or not legal_moves.any(move.equals):
 		return false
 	_past.append(board)
+	_last_move = move
 	_set_board(board.after(move))
 	return true
 
@@ -62,6 +66,20 @@ func lead(side: ChessPiece.Side) -> int:
 	for position: ChessBoard in _past.slice(-LEAD_MOVES):
 		least = mini(least, ChessEvaluation.material(position, side))
 	return maxi(least, 0)
+
+
+## The piece the last move won, or NONE. An exchange for a piece of about the same worth does
+## not count, only what cannot be taken back or is worth much more.
+func last_win() -> ChessPiece.Kind:
+	if _past.is_empty():
+		return ChessPiece.Kind.NONE
+	var before: ChessBoard = _past[-1]
+	var square := _last_move.to
+	var victim := before.kind_at(square)
+	var gain: int = ChessEvaluation.VALUES[victim]
+	if legal_moves.any(func(answer: ChessMove) -> bool: return answer.to == square):
+		gain -= ChessEvaluation.VALUES[board.kind_at(square)]
+	return victim if gain >= CLEAR_WIN else ChessPiece.Kind.NONE
 
 
 ## Only useful after checkmate.

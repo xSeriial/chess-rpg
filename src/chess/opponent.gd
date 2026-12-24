@@ -35,6 +35,10 @@ const RESIGN_SCALE := 200.0
 @export var weaknesses: Array[ChessOpening] = []
 ## Said once per game when the player completes such an opening. Nothing if it is empty.
 @export_multiline var weakness_text := ""
+## Said after pieces are lost or won.
+@export var lines: BattleLines = preload("res://src/chess/lines.tres")
+## How often, in percent. Queens always get a line, except with 0.
+@export_range(0, 100) var line_chance := 50
 
 
 ## How likely the opponent gives up before this move, in percent. Almost never when only a bishop
@@ -78,6 +82,18 @@ func is_weakened(game: ChessGame, own_side: ChessPiece.Side) -> bool:
 		func(opening: ChessOpening) -> bool:
 			return opening.side != own_side and opening.was_played(game)
 	)
+
+
+## A comment on the last move, or nothing.
+func comment(game: ChessGame, own_side: ChessPiece.Side, random: RandomNumberGenerator) -> String:
+	var kind := game.last_win()
+	var choices := lines.about(kind, game.board.turn == own_side)
+	var chance := line_chance
+	if kind == ChessPiece.Kind.QUEEN and line_chance > 0:
+		chance = 100
+	if choices.is_empty() or random.randi_range(1, 100) > chance:
+		return ""
+	return choices[random.randi() % choices.size()]
 
 
 func weakened() -> ChessOpponent:
