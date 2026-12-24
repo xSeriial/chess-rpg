@@ -7,8 +7,6 @@ signal finished(player_won: bool)
 
 enum State { CHOOSING, PROMOTING, SLIDING, THINKING, ENDING, TALKING }
 
-## The pawn in front of the king: e2 for white and e7 for black.
-const START_CURSORS := {ChessPiece.Side.WHITE: 52, ChessPiece.Side.BLACK: 12}
 ## Time to look at the final position before the text box covers a part of it.
 const ENDING_TICKS := 60
 ## In the order of ChessBoard.PROMOTIONS.
@@ -31,9 +29,8 @@ var game := ChessGame.new()
 
 var _state := State.CHOOSING
 var _player_side := ChessPiece.Side.WHITE
-var _picked := ChessBoard.NO_SQUARE
+var _input: BoardInput
 var _move: ChessMove
-var _last_move: Array[int] = []
 var _ticks := 0
 var _is_over := false
 var _is_weakness_told := false
@@ -50,8 +47,8 @@ func _ready() -> void:
 	_box.chosen.connect(_on_chosen)
 	_box.finished.connect(_on_dialogue_finished)
 	_player_side = ChessPiece.opponent(opponent.pick_side(_engine.random))
-	_view.bottom_side = _player_side
-	_view.cursor = START_CURSORS[_player_side]
+	_input = BoardInput.new(_view, game, _player_side)
+	_input.move_chosen.connect(_on_move_chosen)
 	_next_turn()
 
 
@@ -82,60 +79,27 @@ func _unhandled_input(event: InputEvent) -> void:
 			_promotions.hide()
 			_state = State.CHOOSING
 	elif _state == State.CHOOSING:
-		if Input.is_action_just_pressed_by_event(&"button_a", event):
-			_confirm()
-		elif Input.is_action_just_pressed_by_event(&"button_b", event):
-			_pick(ChessBoard.NO_SQUARE)
-		elif Input.is_action_just_pressed_by_event(&"button_start", event):
+		if Input.is_action_just_pressed_by_event(&"button_start", event):
 			_talk(give_up)
 		else:
-			_move_cursor(event)
+			_input.handle(event)
 
 
-func _move_cursor(event: InputEvent) -> void:
-	for action in Player.DIRECTIONS:
-		if Input.is_action_just_pressed_by_event(action, event):
-			var cell := _view.cell_of(_view.cursor) + Player.DIRECTIONS[action]
-			_view.cursor = _view.square_at(cell.clampi(0, 7))
-
-
-## Picks the piece under the cursor, or moves the picked one there.
-func _confirm() -> void:
-	if _view.cursor not in _view.targets:
-		if _targets_of(_view.cursor):
-			_pick(_view.cursor)
-		return
-	_move = ChessMove.new(_picked, _view.cursor)
-	if game.legal_moves.any(_move.equals):
-		_start_move(_move)
+func _on_move_chosen(move: ChessMove) -> void:
+	if game.legal_moves.any(move.equals):
+		_start_move(move)
 	else:
 		# Only a promotion is not legal without a piece.
+		_move = move
 		_state = State.PROMOTING
 		_promotions.open(PROMOTION_LABELS)
-
-
-func _pick(square: int) -> void:
-	_picked = square
-	_view.targets = _targets_of(square)
-	if square == ChessBoard.NO_SQUARE:
-		_view.highlights = _last_move
-	else:
-		_view.highlights = [square]
-
-
-func _targets_of(square: int) -> Array[int]:
-	var targets: Array[int] = []
-	for move in game.legal_moves:
-		if move.from == square and move.to not in targets:
-			targets.append(move.to)
-	return targets
 
 
 func _start_move(move: ChessMove) -> void:
 	_state = State.SLIDING
 	_move = move
-	_last_move = [move.from, move.to]
-	_pick(ChessBoard.NO_SQUARE)
+	_input.last_move = [move.from, move.to]
+	_input.pick(ChessBoard.NO_SQUARE)
 	_view.slide(move)
 
 
