@@ -17,7 +17,7 @@ This is the most important requirement: it must look and feel like a GBA RPG.
 ## World
 - **Trainers:** many difficulty levels. The first ones are very easy, later ones get harder step by step.
 - **Arenas:** extra hard leaders. Each is weak to certain openings, which the player can learn shortly before the arena.
-- **Teachers:** people around the map who teach openings and strategies.
+- **Teachers:** people around the map who teach openings and strategies. All teachers of openings look the same, so the player knows them at once.
 - **School:** the fixed place to learn mating patterns and other basics.
 - **Puzzles:** challenges that give money or random items.
 - **Shop:** sells random chess pieces, accessories and battle items.

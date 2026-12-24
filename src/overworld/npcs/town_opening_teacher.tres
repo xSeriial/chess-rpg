@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="NpcData" format=3]
+
+[ext_resource type="Script" path="res://src/overworld/npc_data.gd" id="npc"]
+[ext_resource type="Texture2D" path="res://assets/characters/opening_teacher.png" id="image"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue.gd" id="dialogue"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue_choice.gd" id="choice"]
+[ext_resource type="Resource" path="res://src/chess/lessons/queens_gambit.tres" id="queens_gambit"]
+[ext_resource type="Resource" path="res://src/chess/lessons/queens_gambit_declined.tres" id="queens_gambit_declined"]
+[ext_resource type="Resource" path="res://src/chess/lessons/sicilian_defence.tres" id="sicilian_defence"]
+
+[sub_resource type="Resource" id="queens_gambit_choice"]
+script = ExtResource("choice")
+label = "QUEEN'S GAMBIT"
+lesson = ExtResource("queens_gambit")
+
+[sub_resource type="Resource" id="queens_gambit_declined_choice"]
+script = ExtResource("choice")
+label = "QUEEN'S GAMBIT DECLINED"
+lesson = ExtResource("queens_gambit_declined")
+
+[sub_resource type="Resource" id="sicilian_defence_choice"]
+script = ExtResource("choice")
+label = "SICILIAN DEFENCE"
+lesson = ExtResource("sicilian_defence")
+
+[sub_resource type="Resource" id="later"]
+script = ExtResource("choice")
+label = "NOT NOW"
+
+[sub_resource type="Resource" id="Dialogue"]
+script = ExtResource("dialogue")
+pages = Array[String](["I teach openings for the queen's pawn, and a wild one for Black.", "Which one do you want to learn?"])
+choices = Array[ExtResource("choice")]([SubResource("queens_gambit_choice"), SubResource("queens_gambit_declined_choice"), SubResource("sicilian_defence_choice"), SubResource("later")])
+
+[resource]
+script = ExtResource("npc")
+image = ExtResource("image")
+dialogue = SubResource("Dialogue")
