@@ -8,6 +8,7 @@ Use PNG with a transparent background, few colours and no smoothing.
 | `tiles/overworld.png` | 128x16 | 16x16 tiles: grass, path, water, tree, house wall, roof, door, floor |
 | `tiles/indoor.png` | 128x16 | 16x16 tiles: floor, rug, wall, window, table, shelf, bed, plant |
 | `tiles/rookford.png` | 128x16 | 16x16 tiles of Rookford: street, plaza, hedge, flowers, lamp, fence, lawn, fountain |
+| `tiles/bay.png` | 128x16 | 16x16 tiles of Bishops Bay: boardwalk, sand, palm, umbrella, crates, rope fence, dune grass, sea |
 | `tiles/arena.png` | 128x16 | 16x16 tiles: light floor, dark floor, wall, banner, pillar, carpet, trophies, railing |
 | `tiles/water.png` | 256x80 | 4 frames side by side, each a block of 4x5 tiles. See [Water](#water) |
 | `tiles/wind_grass.png` | 64x16 | 4 frames of one grass tile that sways in the wind |
@@ -24,7 +25,11 @@ Use PNG with a transparent background, few colours and no smoothing.
 | `characters/hiker.png` | 80x128 | A trainer. Same as the player |
 | `characters/picnicker.png` | 80x128 | A trainer. Same as the player |
 | `characters/ranger.png` | 80x128 | A trainer. Same as the player |
-| `characters/arena_player.png` | 80x128 | Trainers in the arena. Same as the player |
+| `characters/fisher.png` | 80x128 | A trainer. Same as the player |
+| `characters/sailor.png` | 80x128 | A trainer. Same as the player |
+| `characters/bay_player.png` | 80x128 | Trainers in the arena of Bishops Bay. Same as the player |
+| `characters/bay_leader.png` | 80x128 | Marisol, the leader in Bishops Bay. Same as the player |
+| `characters/arena_player.png` | 80x128 | Trainers in the arena of Rookford. Same as the player |
 | `characters/arena_leader.png` | 80x128 | Torva, the leader of the arena in Rookford. Same as the player |
 | `objects/sign.png` | 16x16 | A sign the player can read |
 | `objects/puzzle_board.png` | 16x16 | A board with a chess puzzle |
@@ -40,6 +45,10 @@ Use PNG with a transparent background, few colours and no smoothing.
 | `buildings/rookford_house_1.png` | any, now 64x80 | House in Rookford |
 | `buildings/rookford_house_2.png` | any, now 64x80 | House in Rookford |
 | `buildings/rookford_house_3.png` | any, now 96x64 | House in Rookford |
+| `buildings/bay_arena.png` | any, now 144x80 | The arena in Bishops Bay |
+| `buildings/bay_house_1.png` | any, now 80x64 | House in Bishops Bay |
+| `buildings/bay_house_2.png` | any, now 64x64 | House in Bishops Bay |
+| `buildings/bay_shop.png` | any, now 96x64 | The shop in Bishops Bay |
 | `pieces/classic.png` | 96x32 | 16x16 pieces: king, queen, rook, bishop, knight, pawn. Rows: white, black |
 | `pieces/marble.png` | 96x32 | Same as the classic pieces |
 | `pieces/forest.png` | 96x32 | Same as the classic pieces |
