@@ -89,16 +89,19 @@ def wind_grass():
 
 
 def character(color):
-    """3 walk frames per row. Rows face down, up, left, right."""
-    image = new(3 * TILE, 4 * 2 * TILE)
+    """3 walk frames and 2 idle frames per row. Rows face down, up, left, right."""
+    image = new(5 * TILE, 4 * 2 * TILE)
     draw = ImageDraw.Draw(image)
     for row, letter in enumerate("DULR"):
-        for frame in range(3):
+        for frame in range(5):
             x, y = frame * TILE, row * 2 * TILE
             draw.rectangle((x + 4, y + 9, x + 11, y + 16), fill="#f0c8a0", outline=INK)
             draw.rectangle((x + 2, y + 17, x + 13, y + 28), fill=color, outline=INK)
             text(image, (x + 4, y + 19), letter, PAPER)
-            # The feet show the step: both, left, right.
+            # The idle frames show hair that moves to one side and back.
+            hair = x + (4, 4, 4, 5, 6)[frame]
+            draw.rectangle((hair, y + 7, hair + 5, y + 9), fill=INK)
+            # The feet show the step: both, left, right. Both are down in the idle frames.
             if frame != 2:
                 draw.rectangle((x + 4, y + 29, x + 6, y + 31), fill=INK)
             if frame != 1:

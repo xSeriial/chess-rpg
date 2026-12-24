@@ -9,8 +9,8 @@ Use PNG with a transparent background, few colours and no smoothing.
 | `tiles/indoor.png` | 128x16 | 16x16 tiles: floor, rug, wall, window, table, shelf, bed, plant |
 | `tiles/water.png` | 256x80 | 4 frames side by side, each a block of 4x5 tiles. See [Water](#water) |
 | `tiles/wind_grass.png` | 64x16 | 4 frames of one grass tile that sways in the wind |
-| `characters/player.png` | 48x128 | 16x32 frames. Columns: stand, step left, step right. Rows: down, up, left, right |
-| `characters/npc.png` | 48x128 | Same as the player |
+| `characters/player.png` | 80x128 | 16x32 frames. Columns: stand, step left, step right, 2 idle frames. Rows: down, up, left, right |
+| `characters/npc.png` | 80x128 | Same as the player |
 | `objects/sign.png` | 16x16 | A sign the player can read |
 | `pieces/classic.png` | 96x32 | 16x16 pieces: king, queen, rook, bishop, knight, pawn. Rows: white, black |
 | `boards/classic.png` | 32x16 | 16x16 squares: light, dark |
@@ -46,6 +46,9 @@ Every frame has the same 4x5 block of tiles. The shore is on these sides:
 | Row 5 | only the top left corner | only the top right corner | only the bottom left corner | only the bottom right corner |
 
 Paint it in Godot with the terrain `water` in the tab "Terrains". The shores are placed automatically. Lakes of any size and straight rivers work. Where a river bends or joins other water, make it at least 2 tiles wide, because there is no tile for narrower turns. Transparent shores show the layer below.
+
+## Idle frames
+All columns after the first 3 of a character sheet are idle frames. They play one after the other while the character stands still, and then it stands again. Any number works, also none: a sheet with 48 pixels in width has no idle animation.
 
 ## Add an NPC
 1. Add `characters/<name>.png` in the layout of the player, a row in the table above and a placeholder in the generator.
