@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="OpeningLesson" format=3]
+
+[ext_resource type="Script" path="res://src/chess/opening_lesson.gd" id="1"]
+[ext_resource type="Resource" path="res://src/chess/openings/french_defence.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+opening = ExtResource("2")
+comments = Array[String](["White takes the centre.", "A small step that prepares the next one.", "White takes even more space.", "Now we attack the pawn on e4!", "White protects it with a knight.", "One more attacker on e4. White has to do something!"])
+tip = "Later, push the pawn to c5 and attack the centre again."

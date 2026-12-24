@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="OpeningLesson" format=3]
+
+[ext_resource type="Script" path="res://src/chess/opening_lesson.gd" id="1"]
+[ext_resource type="Resource" path="res://src/chess/openings/queens_gambit_declined.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+opening = ExtResource("2")
+comments = Array[String](["White takes the centre.", "We do the same.", "White offers us a pawn. Do not be greedy!", "We protect d5 instead of taking the pawn.", "White attacks d5 once more.", "And we protect it once more."])
+tip = "Next, put the bishop on e7 and castle."

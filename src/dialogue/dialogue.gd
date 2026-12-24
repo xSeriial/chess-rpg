@@ -7,3 +7,12 @@ extends Resource
 @export_multiline var pages: Array[String] = []
 ## At most 6.
 @export var choices: Array[DialogueChoice] = []
+
+
+## A copy with values in place of their names in braces, e.g. {day}.
+func filled(values: Dictionary) -> Dialogue:
+	var copy := Dialogue.new()
+	copy.choices = choices
+	for page in pages:
+		copy.pages.append(page.format(values))
+	return copy

@@ -60,6 +60,25 @@ func test_the_player_is_back_at_the_same_place() -> void:
 	assert_eq(_player.position, start)
 
 
+func test_a_lesson_covers_the_map_until_it_is_over() -> void:
+	var choice := DialogueChoice.new()
+	choice.lesson = load("res://src/chess/lessons/italian_game.tres")
+	var box: DialogueBox = _map.get_node("DialogueBox")
+	box.chosen.emit(choice)
+	box.finished.emit()
+	assert_false(_map.can_process())
+	simulate(_wipe, WIPE * 2, 0.0, true)
+	var lesson := _overworld.get_child(-1) as ChessLesson
+	assert_not_null(lesson)
+	assert_eq(lesson.lesson, choice.lesson)
+	assert_true(lesson.can_process())
+	lesson.finished.emit()
+	simulate(_overworld.get_node("Fade"), Fade.STEPS * 2, 0.0, true)
+	assert_true(lesson.is_queued_for_deletion())
+	assert_true(_map.can_process())
+	assert_false(_player.is_busy)
+
+
 func test_a_battle_waits_for_the_rest_of_the_dialogue() -> void:
 	var box: DialogueBox = _map.get_node("DialogueBox")
 	watch_signals(_map)

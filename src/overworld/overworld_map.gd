@@ -9,6 +9,8 @@ signal door_entered(door: Door)
 signal menu_requested
 ## The player agreed to a game of chess and the dialogue is over.
 signal battle_requested(choice: DialogueChoice)
+## The player asked for a lesson and the dialogue is over.
+signal lesson_requested(lesson: OpeningLesson)
 ## The player went to bed and the dialogue is over.
 signal sleep_requested
 
@@ -24,6 +26,8 @@ var progress := StoryProgress.new()
 
 ## Set when a battle follows the dialogue.
 var _battle_choice: DialogueChoice
+## Set when a lesson follows the dialogue.
+var _lesson: OpeningLesson
 ## Set when the player goes to bed after the dialogue.
 var _is_sleepy := false
 ## Set while a teacher asks questions.
@@ -71,10 +75,7 @@ func finish_battle(choice: DialogueChoice, player_won: bool) -> void:
 
 
 func wake_up() -> void:
-	var dialogue := Dialogue.new()
-	for page in morning.pages:
-		dialogue.pages.append(page.format({"day": progress.day}))
-	_talk(dialogue)
+	_talk(morning.filled({"day": progress.day}))
 
 
 ## Blocked are cells without any tile, with a solid tile on any layer, or with a building, NPC or
@@ -156,6 +157,8 @@ func _on_choice_chosen(choice: DialogueChoice) -> void:
 		_dialogue_box.open(_quiz.start())
 	elif choice.opponent:
 		_battle_choice = choice
+	elif choice.lesson:
+		_lesson = choice.lesson
 	elif choice.is_sleep:
 		_is_sleepy = true
 
@@ -166,6 +169,10 @@ func _on_dialogue_finished() -> void:
 		var choice := _battle_choice
 		_battle_choice = null
 		battle_requested.emit(choice)
+	elif _lesson:
+		var lesson := _lesson
+		_lesson = null
+		lesson_requested.emit(lesson)
 	elif _is_sleepy:
 		_is_sleepy = false
 		sleep_requested.emit()
