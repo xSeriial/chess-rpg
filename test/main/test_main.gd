@@ -50,23 +50,32 @@ func test_pressing_start_twice_begins_one_game() -> void:
 	assert_eq(_screen.get_child_count(), 2, "the title screen is freed later")
 
 
-func test_touch_works_from_the_title_to_the_battle() -> void:
+func test_touch_starts_the_game_and_opens_the_menu() -> void:
 	(_main.get_node("TouchControls") as TouchControls).show()
 	_tap(&"button_start")
 	var overworld := _screen.get_child(-1) as Overworld
 	assert_not_null(overworld)
 	await wait_process_frames(2)
 	assert_eq(_screen.get_child_count(), 1, "the title screen is gone")
-	var map: OverworldMap = overworld.get_node("TestMap")
-	var player: Player = map.get_node("Player")
+	var player: Player = overworld.get_child(-1).get_node("Player")
 	var menu: StartMenu = overworld.get_node("StartMenu")
-	var wipe: BattleWipe = overworld.get_node("BattleWipe")
 
 	_tap(&"button_start")
 	simulate(player, 1, 0.0, true)
 	assert_true(menu.visible)
 	_tap(&"button_b")
 	assert_false(menu.visible)
+
+
+func test_touch_walks_talks_and_starts_a_battle() -> void:
+	(_main.get_node("TouchControls") as TouchControls).show()
+	_screen.get_node("TitleScreen").free()
+	var overworld: Overworld = load("res://src/overworld/overworld.tscn").instantiate()
+	overworld.first_map = "res://src/overworld/maps/test_map.tscn"
+	_screen.add_child(overworld)
+	var map: OverworldMap = overworld.get_node("TestMap")
+	var player: Player = map.get_node("Player")
+	var wipe: BattleWipe = overworld.get_node("BattleWipe")
 
 	player.enter(Vector2i(17, 16), map.is_blocked, Vector2i.UP)
 	var start := player.position
