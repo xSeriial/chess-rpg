@@ -5,10 +5,12 @@ The Claude hooks, the git hooks and CI all use this file, so the rules exist onc
 
   branch_policy.py branch [name]        check a branch name (default: current branch)
   branch_policy.py commit-msg <file>    check a commit message
+  branch_policy.py staged-files         check that no secret files are staged
   branch_policy.py tests <base-ref>     check that game code changes come with tests
   branch_policy.py pr                   check a pull request (CI, reads the environment)
 """
 
+import fnmatch
 import json
 import os
 import re
@@ -21,6 +23,11 @@ BRANCH_RE = re.compile(rf"({TYPES})/(\d+)-[a-z0-9]+(-[a-z0-9]+)*")
 SUBJECT_RE = re.compile(rf"({TYPES})(\([a-z0-9_-]+\))?!?: \S.* \(#(\d+)\)")
 MAX_SUBJECT = 80
 NEEDS_TESTS = ("feat", "fix")
+# Files that hold keys or passwords. .gitignore lists them too.
+SECRET_FILES = (
+    ".env", ".env.*", "*.pem", "*.key", "*.p8", "*.p12", "*.pfx", "*.keystore", "*.jks",
+    "export_credentials.cfg",
+)
 # git diff option that leaves out deleted files.
 KEPT = "--diff-filter=d"
 
@@ -66,6 +73,16 @@ def tests_error(branch, files):
     has_tests = any(f.startswith("test/") and f.endswith(".gd") for f in files)
     if has_code and not has_tests:
         return "This branch changes code in src/ but no test in test/. Add tests."
+    return None
+
+
+def secret_files_error(files):
+    found = [
+        f for f in files
+        if any(fnmatch.fnmatchcase(os.path.basename(f).lower(), p) for p in SECRET_FILES)
+    ]
+    if found:
+        return f"Secret files must not be committed: {', '.join(found)}."
     return None
 
 
@@ -120,7 +137,12 @@ def issue_error(number, state):
 
 
 def changed_files(base, *options):
-    return git("diff", "--name-only", *options, f"{base}...HEAD").splitlines()
+    return diff_names(*options, f"{base}...HEAD")
+
+
+def diff_names(*options):
+    # With -z git does not quote unusual names.
+    return [f for f in git("diff", "--name-only", "-z", *options).split("\0") if f]
 
 
 def pr_errors(base, head, title, files, same_repo, state_of=issue_state):
@@ -136,6 +158,7 @@ def pr_errors(base, head, title, files, same_repo, state_of=issue_state):
         subject_error(title, number),
         issue_error(number, state),
         tests_error(head, files),
+        secret_files_error(files),
     ]
     if state is None:
         errors.append(f"Could not read issue #{number} from GitHub.")
@@ -151,6 +174,8 @@ def main(argv):
             subject = file.readline().strip()
         generated = subject.startswith(("Merge ", "Revert ", "fixup! ", "squash! "))
         errors = [] if generated else [subject_error(subject, branch_issue(current_branch()))]
+    elif command == "staged-files":
+        errors = [secret_files_error(diff_names("--cached", KEPT))]
     elif command == "tests":
         errors = [tests_error(current_branch(), changed_files(argv[2], KEPT))]
     elif command == "pr":

@@ -32,6 +32,7 @@ Every change starts with an issue. Set up once:
 pip install gdtoolkit==4.8.0 pillow==13.0.0
 git config core.hooksPath .githooks
 ```
+Optional: install [gitleaks](https://github.com/gitleaks/gitleaks), e.g. with `brew install gitleaks`. The commit hook then searches your changes for keys and passwords. CI always does.
 
 - [Game design](docs/GAME_DESIGN.md)
 - [Workflow and conventions](CLAUDE.md)
