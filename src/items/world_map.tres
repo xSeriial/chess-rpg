@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SelectItem" format=3]
+
+[ext_resource type="Script" path="res://src/items/select_item.gd" id="item"]
+
+[resource]
+script = ExtResource("item")
+name = "WORLD MAP"
+type = "SELECT ITEM"
+description = "Shows where you are."
