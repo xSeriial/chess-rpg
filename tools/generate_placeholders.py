@@ -349,6 +349,33 @@ def battle_background():
     return image
 
 
+def world_map_background():
+    image = new(240, 160, "#5098e0")
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((16, 40, 223, 151), fill="#a8d878", outline=INK)
+    return image
+
+
+def world_map_icons():
+    """A city, a route across and a route down. Unknown places are grey in the second row."""
+    image = new(3 * TILE, 2 * TILE)
+    draw = ImageDraw.Draw(image)
+    for row, (city, route) in enumerate((("#d05848", "#e8d090"), ("#989898", "#b8b8b8"))):
+        y = row * TILE
+        draw.rectangle((2, y + 2, 13, y + 13), fill=city, outline=INK)
+        draw.rectangle((TILE, y + 6, 2 * TILE - 1, y + 9), fill=route)
+        draw.rectangle((2 * TILE + 6, y, 2 * TILE + 9, y + 15), fill=route)
+    return image
+
+
+def world_map_marker():
+    image = new(TILE, TILE)
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((4, 4, 11, 11), fill=PAPER, outline=INK)
+    draw.rectangle((6, 6, 9, 9), fill="#3050c0")
+    return image
+
+
 def title_background():
     image = new(240, 160, "#5098e0")
     image.paste("#78c850", (0, 112, 240, 160))
@@ -447,6 +474,9 @@ PLACEHOLDERS = {
     "ui/touch_round_buttons.png": lambda: touch_buttons(24, 24, ("A", "B"), "ellipse"),
     "ui/touch_flat_buttons.png": lambda: touch_buttons(48, 16, ("L", "R", "START", "SELECT"), "rectangle"),
     "ui/battle_background.png": battle_background,
+    "ui/world_map_background.png": world_map_background,
+    "ui/world_map_icons.png": world_map_icons,
+    "ui/world_map_marker.png": world_map_marker,
     "ui/title_background.png": title_background,
     "ui/title_logo.png": title_logo,
 }

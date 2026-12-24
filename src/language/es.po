@@ -1840,3 +1840,45 @@ msgstr "¡Tu caballo es mío!"
 
 msgid "That knight jumped too far."
 msgstr "Ese caballo saltó demasiado lejos."
+
+msgid "WORLD MAP"
+msgstr "MAPAMUNDI"
+
+msgid "SELECT ITEM"
+msgstr "OBJETO SELECT"
+
+msgid "Shows where you are."
+msgstr "Muestra dónde estás."
+
+msgid "You beat Vera? I am so proud! Take this for your journey."
+msgstr "¿Has ganado a Vera? ¡Qué orgullo! Toma esto para tu viaje."
+
+msgid "You got the WORLD MAP!"
+msgstr "¡Has conseguido: MAPAMUNDI!"
+
+msgid "Pick it in your bag to put it on SELECT. Then press SELECT to look at it."
+msgstr "Elígelo en la bolsa para ponerlo en SELECT. Después pulsa SELECT para verlo."
+
+msgid "Say goodbye to your teacher, who has a present for you."
+msgstr "Despídete en tu clase. Allí te espera un regalo."
+
+msgid "PAWNFIELD"
+msgstr "PAWNFIELD"
+
+msgid "ROUTE 1"
+msgstr "RUTA 1"
+
+msgid "ROOKFORD"
+msgstr "ROOKFORD"
+
+msgid "ROUTE 2"
+msgstr "RUTA 2"
+
+msgid "BISHOPS BAY"
+msgstr "BISHOPS BAY"
+
+msgid "ROUTE 3"
+msgstr "RUTA 3"
+
+msgid "KNIGHTHOLM"
+msgstr "KNIGHTHOLM"

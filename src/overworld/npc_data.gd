@@ -11,3 +11,7 @@ extends Resource
 ## Replaces both as soon as this step is complete.
 @export var last_dialogue: Dialogue
 @export var last_step: StringName
+## Given once, as soon as the step of the story is complete. The dialogue goes with it.
+@export var gift: Item
+@export var gift_step: StringName
+@export var gift_dialogue: Dialogue

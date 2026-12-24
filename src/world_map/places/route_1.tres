@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="WorldPlace" format=3]
+
+[ext_resource type="Script" path="res://src/world_map/world_place.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+name = "ROUTE 1"
+look = 1
+cells = Array[Vector2i]([Vector2i(3, 7), Vector2i(4, 7)])
+maps = Array[String](["route_1", "cave"])
+steps = Array[StringName]([&"beat_bruno", &"beat_juna", &"beat_pip_route_1", &"beat_tilda", &"solved_cave_chess", &"solved_cave_riddles", &"solved_cave_stones"])

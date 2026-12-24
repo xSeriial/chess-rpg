@@ -1840,3 +1840,45 @@ msgstr "Dein Springer ist weg!"
 
 msgid "That knight jumped too far."
 msgstr "Der Springer ist zu weit gesprungen."
+
+msgid "WORLD MAP"
+msgstr "WELTKARTE"
+
+msgid "SELECT ITEM"
+msgstr "SELECT-ITEM"
+
+msgid "Shows where you are."
+msgstr "Zeigt, wo du bist."
+
+msgid "You beat Vera? I am so proud! Take this for your journey."
+msgstr "Du hast Vera geschlagen? Ich bin so stolz! Nimm das hier mit auf deine Reise."
+
+msgid "You got the WORLD MAP!"
+msgstr "Du bekommst: WELTKARTE!"
+
+msgid "Pick it in your bag to put it on SELECT. Then press SELECT to look at it."
+msgstr "Wähle sie in der Tasche aus, um sie auf SELECT zu legen. Drück dann SELECT, um sie anzusehen."
+
+msgid "Say goodbye to your teacher, who has a present for you."
+msgstr "Verabschiede dich im Klassenzimmer. Dort wartet ein Geschenk auf dich."
+
+msgid "PAWNFIELD"
+msgstr "PAWNFIELD"
+
+msgid "ROUTE 1"
+msgstr "ROUTE 1"
+
+msgid "ROOKFORD"
+msgstr "ROOKFORD"
+
+msgid "ROUTE 2"
+msgstr "ROUTE 2"
+
+msgid "BISHOPS BAY"
+msgstr "BISHOPS BAY"
+
+msgid "ROUTE 3"
+msgstr "ROUTE 3"
+
+msgid "KNIGHTHOLM"
+msgstr "KNIGHTHOLM"

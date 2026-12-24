@@ -9,6 +9,11 @@
 [ext_resource type="Resource" path="res://src/school/classes/chemistry.tres" id="chemistry"]
 [ext_resource type="Resource" path="res://src/school/classes/geography.tres" id="geography"]
 [ext_resource type="Resource" path="res://src/school/classes/biology.tres" id="biology"]
+[ext_resource type="Resource" path="res://src/items/world_map.tres" id="world_map"]
+
+[sub_resource type="Resource" id="Gift"]
+script = ExtResource("dialogue")
+pages = Array[String](["You beat Vera? I am so proud! Take this for your journey.", "You got the WORLD MAP!", "Pick it in your bag to put it on SELECT. Then press SELECT to look at it."])
 
 [sub_resource type="Resource" id="Yes"]
 script = ExtResource("choice")
@@ -34,3 +39,6 @@ image = ExtResource("image")
 dialogue = SubResource("First")
 later_dialogue = SubResource("Later")
 later_step = &"class_passed"
+gift = ExtResource("world_map")
+gift_step = &"beat_vera"
+gift_dialogue = SubResource("Gift")

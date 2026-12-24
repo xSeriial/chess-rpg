@@ -89,6 +89,9 @@ Use PNG with a transparent background, few colours and no smoothing.
 | `ui/touch_round_buttons.png` | 48x48 | 24x24 buttons. Columns: A, B. Rows: free, pressed |
 | `ui/touch_flat_buttons.png` | 192x32 | 48x16 buttons. Columns: L, R, Start, Select. Rows: free, pressed |
 | `ui/battle_background.png` | 240x160 | Full screen. The board covers 128x128 pixels from (8, 16) |
+| `ui/world_map_background.png` | 240x160 | Full screen. The name of the place covers the top 32 pixels |
+| `ui/world_map_icons.png` | 48x32 | 16x16 parts of the world map. Columns: city, route across, route down. Rows: known, unknown |
+| `ui/world_map_marker.png` | 16x16 | Blinks on the world map where the player is |
 | `ui/title_background.png` | 240x160 | Full screen |
 | `ui/title_logo.png` | 160x32 | Game name |
 

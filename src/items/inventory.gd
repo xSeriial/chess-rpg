@@ -12,6 +12,9 @@ var money := 0:
 	set(value):
 		money = clampi(value, 0, MAX_MONEY)
 
+## The item on the Select button. Empty if there is none.
+var select_item := &""
+
 var _counts: Dictionary[StringName, int] = {}
 var _used: Dictionary[Cosmetic.Kind, Cosmetic] = {}
 
@@ -51,12 +54,17 @@ func toggle(cosmetic: Cosmetic) -> void:
 	look_changed.emit()
 
 
+## Puts an item on the Select button in place of the one before, or takes it off.
+func toggle_select(item: SelectItem) -> void:
+	select_item = &"" if select_item == item.id() else item.id()
+
+
 func to_data() -> Dictionary:
 	var counts := {}
 	for id in _counts:
 		counts[String(id)] = _counts[id]
 	var used_ids := _used.values().map(func(item: Cosmetic) -> String: return item.id())
-	return {"money": money, "items": counts, "used": used_ids}
+	return {"money": money, "items": counts, "used": used_ids, "select": String(select_item)}
 
 
 ## Values that are missing or wrong are left out. Items this version does not know are kept.
@@ -75,6 +83,9 @@ static func from_data(data: Dictionary) -> Inventory:
 			var cosmetic := (Item.find(id) if id is String else null) as Cosmetic
 			if cosmetic and inventory.count(id) > 0:
 				inventory._used[cosmetic.kind] = cosmetic
+	var select: Variant = data.get("select")
+	if select is String and Item.find(select) is SelectItem and inventory.count(select) > 0:
+		inventory.select_item = select
 	return inventory
 
 

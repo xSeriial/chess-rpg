@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="WorldPlace" format=3]
+
+[ext_resource type="Script" path="res://src/world_map/world_place.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+name = "KNIGHTHOLM"
+look = 0
+cells = Array[Vector2i]([Vector2i(9, 3)])
+maps = Array[String](["knightholm", "knightholm_arena"])
+steps = Array[StringName]([&"beat_astrid", &"beat_birk", &"beat_solveig"])

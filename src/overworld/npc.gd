@@ -69,13 +69,22 @@ func leave() -> void:
 	hide()
 
 
-func interact(player_facing: Vector2i, progress: StoryProgress, _inventory: Inventory) -> Dialogue:
+func interact(player_facing: Vector2i, progress: StoryProgress, inventory: Inventory) -> Dialogue:
 	_sprite.face(-player_facing)
+	if _has_gift(progress, inventory):
+		inventory.add(data.gift.id())
+		return data.gift_dialogue
 	if data.last_dialogue and progress.is_complete(data.last_step):
 		return data.last_dialogue
 	if data.later_dialogue and progress.is_complete(data.later_step):
 		return data.later_dialogue
 	return data.dialogue
+
+
+func _has_gift(progress: StoryProgress, inventory: Inventory) -> bool:
+	if data.gift == null or inventory.count(data.gift.id()) > 0:
+		return false
+	return progress.is_complete(data.gift_step)
 
 
 func _has_to_leave(progress: StoryProgress) -> bool:

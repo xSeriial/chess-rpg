@@ -6,6 +6,8 @@ signal changed
 
 const CLASS_STEP := &"class_passed"
 const MATCH_STEP := &"match_played"
+## Steps with the name of a map remember that the player has been there.
+const VISITED := "visited_"
 ## These have to be completed again on the next day.
 const DAILY_STEPS: Array[StringName] = [CLASS_STEP, MATCH_STEP]
 
@@ -21,6 +23,16 @@ func complete(step: StringName) -> void:
 
 func is_complete(step: StringName) -> bool:
 	return step in _completed
+
+
+## map is the name of the map file without its folder.
+func visit(map: String) -> void:
+	if not has_visited(map):
+		complete(VISITED + map)
+
+
+func has_visited(map: String) -> bool:
+	return is_complete(VISITED + map)
 
 
 func start_next_day() -> void:

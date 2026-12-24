@@ -3,7 +3,7 @@ extends RefCounted
 ## Finds the texts of the game that the player reads, for the tests of the translations.
 
 ## Strings in resources that are data and not text.
-const DATA: Array[String] = ["fen", "moves", "first_map", "target_map"]
+const DATA: Array[String] = ["fen", "moves", "first_map", "target_map", "maps"]
 ## Texts in constants. The last ones stand in the small panel next to the board.
 const LISTS: Array = [
 	[TitleScreen.CONTINUE, TitleScreen.NEW_GAME, TitleScreen.LANGUAGE],

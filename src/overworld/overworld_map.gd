@@ -7,6 +7,8 @@ extends Node2D
 signal door_entered(door: Door)
 ## The player pressed Start.
 signal menu_requested
+## The player pressed Select.
+signal select_requested
 ## The player agreed to a game of chess and the dialogue is over.
 signal battle_requested(choice: DialogueChoice)
 ## The player asked for a lesson or puzzle and the dialogue is over.
@@ -49,6 +51,7 @@ func _ready() -> void:
 	_player.stepped.connect(_on_player_stepped)
 	_player.bumped.connect(_on_player_bumped)
 	_player.menu_requested.connect(menu_requested.emit)
+	_player.select_requested.connect(select_requested.emit)
 	progress.changed.connect(_show_everyone_present)
 	_show_everyone_present()
 	inventory.look_changed.connect(_dress_player)
