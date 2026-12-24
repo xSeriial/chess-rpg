@@ -1,6 +1,6 @@
 class_name OverworldMap
 extends Node2D
-## A map made of tile layers with a player, a dialogue box, NPCs, signs and doors.
+## A map made of tile layers with a player, a dialogue box, buildings, NPCs, signs and doors.
 ## Everyone starts where the scene puts them.
 
 ## The player stepped on a door.
@@ -37,8 +37,8 @@ func leave_door(door_name: StringName) -> void:
 	_player.enter(door.cell() + direction, is_blocked, direction)
 
 
-## Blocked are cells without any tile, with a solid tile on any layer, or with an NPC or sign.
-## Doors are free, also on a solid tile.
+## Blocked are cells without any tile, with a solid tile on any layer, or with a building, NPC or
+## sign. Doors are free, also on a solid tile or a building.
 func is_blocked(cell: Vector2i) -> bool:
 	if _find_interactable(cell):
 		return true
@@ -46,6 +46,9 @@ func is_blocked(cell: Vector2i) -> bool:
 		return false
 	var has_tile := false
 	for child in get_children():
+		var building := child as Building
+		if building and building.cells().has_point(cell):
+			return true
 		var layer := child as TileMapLayer
 		var tile := layer.get_cell_tile_data(cell) if layer else null
 		if tile == null:
