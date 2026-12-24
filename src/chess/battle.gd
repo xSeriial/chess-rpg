@@ -18,6 +18,7 @@ const ANALYST: ChessOpponent = preload("res://src/chess/opponents/analyst.tres")
 
 @export var won: Dialogue
 @export var lost: Dialogue
+@export var opponent_gave_up: Dialogue
 @export var gave_up: Dialogue
 @export var stalemate: Dialogue
 @export var insufficient_material: Dialogue
@@ -43,6 +44,7 @@ var _input: BoardInput
 var _move: ChessMove
 var _ticks := 0
 var _is_over := false
+var _has_opponent_given_up := false
 var _is_weakness_told := false
 var _is_opponent_distracted := false
 ## The item whose move is shown on the board until the player moves.
@@ -142,6 +144,11 @@ func _next_turn() -> void:
 		_talk(line)
 	elif game.board.turn == _player_side:
 		_state = State.CHOOSING
+	elif _does_opponent_give_up():
+		_has_opponent_given_up = true
+		_is_over = true
+		_status.text = _status_text()
+		_talk(opponent_gave_up)
 	else:
 		_state = State.THINKING
 		_think(game, opponent.distracted() if _is_opponent_distracted else opponent)
@@ -213,6 +220,11 @@ func _show_move(move: ChessMove) -> void:
 	_next_turn()
 
 
+func _does_opponent_give_up() -> bool:
+	var chance := opponent.resign_chance(game, ChessPiece.opponent(_player_side))
+	return _engine.random.randf_range(0, 100) < chance
+
+
 ## True until the opponent has said that the player hit a weakness.
 func _is_weakness_new() -> bool:
 	if _is_weakness_told or opponent.weakness_text.is_empty():
@@ -222,6 +234,8 @@ func _is_weakness_new() -> bool:
 
 ## At most 9 characters per line.
 func _status_text() -> String:
+	if _has_opponent_given_up:
+		return tr("YOU WON")
 	if game.result == ChessGame.Result.CHECKMATE:
 		return tr("CHECKMATE")
 	if game.result != ChessGame.Result.ONGOING:
@@ -246,6 +260,8 @@ func _result_text() -> Dialogue:
 
 
 func _has_player_won() -> bool:
+	if _has_opponent_given_up:
+		return true
 	return game.result == ChessGame.Result.CHECKMATE and game.winner() == _player_side
 
 

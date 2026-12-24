@@ -44,6 +44,7 @@ The game uses its own engine, written in GDScript on top of the rules in `src/ch
 - The tiers are fixed points. A trainer can have its own file with values in between, so the game gets harder step by step. The best friend is far below the beginner.
 - Openings are files in `src/chess/openings/`. Each belongs to white or black. An opponent plays its own ones, and walks into those it is weak against when the player uses them. After such an opening it says a line and plays worse for the rest of the game.
 - The player gets white or black at random, unless the opponent has a fixed colour. As black, the player sees the board turned around.
+- An opponent who is far behind may give up before a move. The chance is almost zero for a missing bishop or knight, and grows with every further piece.
 - It runs on every platform without native builds.
 - It can play as weakly as a beginner, make human-like mistakes and be weak against certain openings.
 - It will not reach the strength of Stockfish. If it gets too slow or too weak, its slow parts can move to native code.

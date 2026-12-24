@@ -14,6 +14,8 @@ enum Result {
 
 ## Fifty moves of each side.
 const MAX_QUIET_MOVES := 100
+## A capture, and the answer to it.
+const LEAD_MOVES := 2
 
 var board: ChessBoard
 var result := Result.ONGOING
@@ -49,6 +51,17 @@ func take_back() -> bool:
 ## Moves of both sides.
 func move_count() -> int:
 	return _past.size()
+
+
+## How many hundredths of a pawn one side is ahead. Takes the worst of the last positions, so
+## that an exchange that is not over yet does not count. 0 at the start of a game.
+func lead(side: ChessPiece.Side) -> int:
+	if _past.size() < LEAD_MOVES:
+		return 0
+	var least := ChessEvaluation.material(board, side)
+	for position: ChessBoard in _past.slice(-LEAD_MOVES):
+		least = mini(least, ChessEvaluation.material(position, side))
+	return maxi(least, 0)
 
 
 ## Only useful after checkmate.

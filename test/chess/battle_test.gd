@@ -37,12 +37,14 @@ func _start_game(
 func _tier(tier: String, colour: ChessOpponent.Colour) -> ChessOpponent:
 	var opponent: ChessOpponent = load("res://src/chess/opponents/%s.tres" % tier).duplicate()
 	opponent.colour = colour
+	opponent.max_resign_chance = 0
 	return opponent
 
 
 func _opponent() -> ChessOpponent:
 	var opponent := ChessOpponent.new()
 	opponent.colour = ChessOpponent.Colour.BLACK
+	opponent.max_resign_chance = 0
 	return opponent
 
 
