@@ -23,7 +23,8 @@
 [ext_resource type="Script" path="res://src/dialogue/dialogue_choice.gd" id="choice"]
 [ext_resource type="Resource" path="res://src/chess/puzzles/town_school_side.tres" id="town_school_side"]
 [ext_resource type="Resource" path="res://src/chess/puzzles/town_pond.tres" id="town_pond"]
-[ext_resource type="Script" path="res://src/items/reward.gd" id="reward"]
+[ext_resource type="Resource" path="res://src/items/rewards/puzzle_1_move.tres" id="reward_1"]
+[ext_resource type="Resource" path="res://src/items/rewards/puzzle_2_moves.tres" id="reward_2"]
 [ext_resource type="PackedScene" path="res://src/overworld/gate.tscn" id="gate"]
 [ext_resource type="Resource" path="res://src/items/scout_letter.tres" id="letter"]
 
@@ -57,18 +58,12 @@ pages = Array[String](["The door is locked."])
 script = ExtResource("dialogue")
 pages = Array[String](["The school is still closed."])
 
-[sub_resource type="Resource" id="SchoolPuzzleReward"]
-script = ExtResource("reward")
-min_money = 50
-max_money = 150
-cosmetic_chance = 25
-
 [sub_resource type="Resource" id="SchoolPuzzleYes"]
 script = ExtResource("choice")
 label = "YES"
 lesson = ExtResource("town_school_side")
 win_step = &"solved_town_school_side"
-reward = SubResource("SchoolPuzzleReward")
+reward = ExtResource("reward_1")
 
 [sub_resource type="Resource" id="SchoolPuzzleNo"]
 script = ExtResource("choice")
@@ -83,18 +78,12 @@ choices = Array[ExtResource("choice")]([SubResource("SchoolPuzzleYes"), SubResou
 script = ExtResource("dialogue")
 pages = Array[String](["You have already solved this puzzle."])
 
-[sub_resource type="Resource" id="PondPuzzleReward"]
-script = ExtResource("reward")
-min_money = 50
-max_money = 150
-cosmetic_chance = 25
-
 [sub_resource type="Resource" id="PondPuzzleYes"]
 script = ExtResource("choice")
 label = "YES"
 lesson = ExtResource("town_pond")
 win_step = &"solved_town_pond"
-reward = SubResource("PondPuzzleReward")
+reward = ExtResource("reward_2")
 
 [sub_resource type="Resource" id="PondPuzzleNo"]
 script = ExtResource("choice")

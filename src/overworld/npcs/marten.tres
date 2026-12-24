@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/characters/arena_player.png" id="image"]
 [ext_resource type="Script" path="res://src/dialogue/dialogue.gd" id="dialogue"]
 [ext_resource type="Script" path="res://src/dialogue/dialogue_choice.gd" id="choice"]
-[ext_resource type="Script" path="res://src/items/reward.gd" id="reward"]
+[ext_resource type="Resource" path="res://src/items/rewards/rookford_arena.tres" id="reward"]
 [ext_resource type="Resource" path="res://src/chess/opponents/marten.tres" id="opponent"]
 
 [sub_resource type="Resource" id="Hello"]
@@ -23,19 +23,13 @@ pages = Array[String](["MARTEN: You walked right past my rooks..."])
 script = ExtResource("dialogue")
 pages = Array[String](["MARTEN: My rooks still stand. Try again!"])
 
-[sub_resource type="Resource" id="Reward"]
-script = ExtResource("reward")
-min_money = 250
-max_money = 380
-cosmetic_chance = 30
-
 [sub_resource type="Resource" id="Challenge"]
 script = ExtResource("choice")
 opponent = ExtResource("opponent")
 won = SubResource("Won")
 not_won = SubResource("NotWon")
 win_step = &"beat_marten"
-reward = SubResource("Reward")
+reward = ExtResource("reward")
 
 [resource]
 script = ExtResource("trainer")

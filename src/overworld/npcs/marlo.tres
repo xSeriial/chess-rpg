@@ -17,8 +17,8 @@ pages = Array[String](["MARLO: I did not lose? I have to tell everyone!"])
 
 [sub_resource type="Resource" id="Reward"]
 script = ExtResource("reward")
-min_money = 40
-max_money = 80
+min_money = 10
+max_money = 20
 cosmetic_chance = 10
 
 [sub_resource type="Resource" id="Yes"]

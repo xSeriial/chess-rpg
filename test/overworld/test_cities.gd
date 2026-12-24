@@ -189,6 +189,23 @@ func test_leaders_walk_into_these_openings() -> void:
 			assert_true(leader.is_weakened(game, own_side), opening.title)
 
 
+## The coins depend on the area and not on the number of the battle.
+func test_every_area_gives_more_coins_than_the_one_before() -> void:
+	var otto: NpcData = load(NPCS + "otto.tres")
+	var last := otto.dialogue.choices[0].reward
+	for area: String in TRAINERS:
+		var usual := _data(TRAINERS[area][0]).challenge.reward
+		assert_gt(usual.min_money, last.min_money, area)
+		assert_gt(usual.max_money, last.max_money, area)
+		for file: String in TRAINERS[area]:
+			var reward := _data(file).challenge.reward
+			if file in LEADERS:
+				assert_gt(reward.min_money, 2 * usual.max_money, file)
+			else:
+				assert_eq(reward, usual, file)
+		last = usual
+
+
 func _assert_way(from: String, door_name: String, to: String, back: String) -> void:
 	_load_open(from)
 	var door: Door = map.get_node(door_name)
@@ -202,8 +219,6 @@ func _assert_stronger(data: TrainerData, weaker: TrainerData, label: String) -> 
 	assert_gte(opponent.depth, weaker.challenge.opponent.depth, label)
 	assert_lt(opponent.mistake_chance, weaker.challenge.opponent.mistake_chance, label)
 	assert_lt(opponent.carelessness, weaker.challenge.opponent.carelessness, label)
-	assert_gt(data.challenge.reward.min_money, weaker.challenge.reward.min_money, label)
-	assert_gt(data.challenge.reward.max_money, weaker.challenge.reward.max_money, label)
 
 
 ## All gates of the map are open.

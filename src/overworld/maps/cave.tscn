@@ -9,7 +9,7 @@
 [ext_resource type="Script" path="res://src/dialogue/dialogue.gd" id="dialogue"]
 [ext_resource type="Resource" path="res://src/overworld/npcs/dog.tres" id="dog"]
 [ext_resource type="Script" path="res://src/dialogue/dialogue_choice.gd" id="choice"]
-[ext_resource type="Script" path="res://src/items/reward.gd" id="reward"]
+[ext_resource type="Resource" path="res://src/items/rewards/puzzle_2_moves.tres" id="reward"]
 [ext_resource type="Resource" path="res://src/chess/puzzles/cave.tres" id="puzzle"]
 [ext_resource type="Script" path="res://src/overworld/stone_puzzle.gd" id="stone_puzzle"]
 [ext_resource type="Script" path="res://src/overworld/plate.gd" id="plate"]
@@ -97,18 +97,12 @@ script = ExtResource("dialogue")
 pages = Array[String](["The statue speaks: What am I?", "I cross cities and hills, but I never move."])
 choices = Array[ExtResource("choice")]([SubResource("River"), SubResource("Road"), SubResource("Wind")])
 
-[sub_resource type="Resource" id="Reward"]
-script = ExtResource("reward")
-min_money = 50
-max_money = 150
-cosmetic_chance = 25
-
 [sub_resource type="Resource" id="PuzzleYes"]
 script = ExtResource("choice")
 label = "YES"
 lesson = ExtResource("puzzle")
 win_step = &"solved_cave_chess"
-reward = SubResource("Reward")
+reward = ExtResource("reward")
 
 [sub_resource type="Resource" id="PuzzleNo"]
 script = ExtResource("choice")

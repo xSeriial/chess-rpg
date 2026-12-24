@@ -135,7 +135,6 @@ func test_a_trainer_only_looks_ahead_and_not_through_things() -> void:
 func test_every_trainer_watches_a_free_line_and_gets_stronger() -> void:
 	_load(ROUTE)
 	var last: ChessOpponent = load("res://src/chess/opponents/vera.tres")
-	var last_reward: Reward = null
 	for trainer_name: String in ["Tilda", "Bruno", "Juna"]:
 		var trainer: Trainer = map.get_node(trainer_name)
 		var data: TrainerData = trainer.data
@@ -148,12 +147,7 @@ func test_every_trainer_watches_a_free_line_and_gets_stronger() -> void:
 		assert_lt(opponent.mistake_chance, last.mistake_chance, trainer_name)
 		assert_lt(opponent.carelessness, last.carelessness, trainer_name)
 		assert_gt(opponent.weaknesses.size(), 0, trainer_name)
-		var reward := trainer.challenge().reward
-		if last_reward:
-			assert_gt(reward.min_money, last_reward.min_money, trainer_name)
-			assert_gt(reward.max_money, last_reward.max_money, trainer_name)
 		last = opponent
-		last_reward = reward
 
 
 func test_start_during_the_last_step_opens_no_menu_in_a_challenge() -> void:

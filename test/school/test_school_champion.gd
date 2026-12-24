@@ -26,7 +26,7 @@ func test_a_win_brings_the_scout_for_good() -> void:
 	_play_against("Vera", true)
 	assert_true(_map().progress.is_complete(STEP))
 	assert_eq(_map().inventory.count(&"scout_letter"), 1)
-	assert_between(_map().inventory.money, 300, 500)
+	assert_between(_map().inventory.money, 80, 120)
 	var money := _map().inventory.money
 	_assert_after_the_win()
 	_go_to(&"Exit", "classroom")

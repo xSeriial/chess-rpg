@@ -25,7 +25,7 @@ This is the most important requirement: it must look and feel like a GBA RPG.
 - **Shop:** sells surprise packs, battle items and three random cosmetics that change every day. Higher rarities cost more. The first shop is in Pawnfield.
 
 ## Items
-- **Coins:** won games give a random number of coins, and stronger opponents give more. Each puzzle gives coins once. Losses cost nothing.
+- **Coins:** won games give a random number of coins. All trainers of an area give the same, later areas give more, and arena leaders give the most. Each puzzle gives coins once, and more if it takes more moves. Losses cost nothing.
 - **Bag:** in the start menu. It shows the coins and items. Items are files in `src/items/`.
 - **Surprise packs:** give a random new cosmetic when the player opens them in the bag.
 - **Key items:** open doors and new regions, and are earned at certain points of the story. The first one is the letter of the talent scout, earned with the win against Vera.

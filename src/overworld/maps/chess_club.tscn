@@ -17,20 +17,14 @@
 [ext_resource type="Script" path="res://src/dialogue/dialogue_choice.gd" id="choice"]
 [ext_resource type="Resource" path="res://src/chess/puzzles/chess_club.tres" id="chess_club"]
 [ext_resource type="Script" path="res://src/dialogue/dialogue.gd" id="dialogue"]
-[ext_resource type="Script" path="res://src/items/reward.gd" id="reward"]
-
-[sub_resource type="Resource" id="PuzzleReward"]
-script = ExtResource("reward")
-min_money = 50
-max_money = 150
-cosmetic_chance = 25
+[ext_resource type="Resource" path="res://src/items/rewards/puzzle_2_moves.tres" id="reward"]
 
 [sub_resource type="Resource" id="PuzzleYes"]
 script = ExtResource("choice")
 label = "YES"
 lesson = ExtResource("chess_club")
 win_step = &"solved_chess_club"
-reward = SubResource("PuzzleReward")
+reward = ExtResource("reward")
 
 [sub_resource type="Resource" id="PuzzleNo"]
 script = ExtResource("choice")

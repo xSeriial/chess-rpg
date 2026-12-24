@@ -26,8 +26,8 @@ pages = Array[String](["TORVA: A strong tower does not fall at the first try. Co
 
 [sub_resource type="Resource" id="Reward"]
 script = ExtResource("reward")
-min_money = 600
-max_money = 900
+min_money = 200
+max_money = 300
 item = ExtResource("badge")
 cosmetic_chance = 100
 

@@ -66,6 +66,7 @@ func test_every_puzzle_is_correct() -> void:
 
 func test_every_puzzle_is_on_a_map_and_can_be_reached() -> void:
 	var placed: Array[LessonPlan] = []
+	var rewards: Dictionary[int, Reward] = {}
 	for map_file: String in ["home_town", "classroom", "chess_club", "cave"]:
 		var map: OverworldMap = load(MAPS_DIR + map_file + ".tscn").instantiate()
 		add_child_autofree(map)
@@ -80,7 +81,10 @@ func test_every_puzzle_is_on_a_map_and_can_be_reached() -> void:
 			placed.append(choice.lesson)
 			assert_ne(choice.win_step, &"")
 			assert_false((board.get_node("SolvedMark") as Sprite2D).visible, "not solved yet")
-			assert_gt(choice.reward.min_money, 0)
+			var moves := ((choice.lesson as PuzzleChallenge).puzzle.solution().size() + 1) / 2
+			if moves not in rewards:
+				rewards[moves] = choice.reward
+			assert_eq(choice.reward, rewards[moves], "the same for equal puzzles")
 			assert_eq(board.interact(Vector2i.UP, map.progress, map.inventory), board.dialogue)
 			map.progress.complete(choice.win_step)
 			assert_eq(
@@ -90,6 +94,8 @@ func test_every_puzzle_is_on_a_map_and_can_be_reached() -> void:
 			var is_free := func(side: Vector2i) -> bool:
 				return not map.is_blocked(board.cell() + side)
 			assert_true(Player.SHEET_ROWS.any(is_free), board.name)
+	assert_gt(rewards[1].min_money, 0)
+	assert_gt(rewards[2].min_money, rewards[1].max_money, "harder puzzles give more")
 	for file in DirAccess.get_files_at(PUZZLES_DIR):
 		assert_eq(placed.count(load(PUZZLES_DIR + file)), 1, file)
 
