@@ -1792,3 +1792,51 @@ msgstr "Dein Gegenüber gibt auf. Du hast die Partie gewonnen!"
 
 msgid "YOU WON"
 msgstr "GEWONNEN"
+
+msgid "Oh no, my queen!"
+msgstr "Oh nein, meine Dame!"
+
+msgid "My queen! How did I miss that?"
+msgstr "Meine Dame! Wie konnte ich das übersehen?"
+
+msgid "Hey, that was my rook!"
+msgstr "He, das war mein Turm!"
+
+msgid "My rook! I did not see that."
+msgstr "Mein Turm! Das habe ich nicht gesehen."
+
+msgid "Oops, my bishop!"
+msgstr "Ups, mein Läufer!"
+
+msgid "My poor bishop!"
+msgstr "Mein armer Läufer!"
+
+msgid "Oh no, my knight!"
+msgstr "Oh nein, mein Springer!"
+
+msgid "Come back, my knight!"
+msgstr "Komm zurück, mein Springer!"
+
+msgid "Your queen is mine!"
+msgstr "Deine Dame gehört mir!"
+
+msgid "Did you forget your queen?"
+msgstr "Hast du deine Dame vergessen?"
+
+msgid "Thanks for the rook!"
+msgstr "Danke für den Turm!"
+
+msgid "One rook less for you!"
+msgstr "Ein Turm weniger für dich!"
+
+msgid "I will take that bishop!"
+msgstr "Den Läufer nehme ich!"
+
+msgid "Your bishop was all alone."
+msgstr "Dein Läufer war ganz allein."
+
+msgid "Got your knight!"
+msgstr "Dein Springer ist weg!"
+
+msgid "That knight jumped too far."
+msgstr "Der Springer ist zu weit gesprungen."

@@ -1792,3 +1792,51 @@ msgstr "Tu rival se rinde. ¡Has ganado la partida!"
 
 msgid "YOU WON"
 msgstr "VICTORIA"
+
+msgid "Oh no, my queen!"
+msgstr "¡Oh no, mi dama!"
+
+msgid "My queen! How did I miss that?"
+msgstr "¡Mi dama! ¿Cómo no lo he visto?"
+
+msgid "Hey, that was my rook!"
+msgstr "¡Eh, esa era mi torre!"
+
+msgid "My rook! I did not see that."
+msgstr "¡Mi torre! No lo he visto venir."
+
+msgid "Oops, my bishop!"
+msgstr "¡Uy, mi alfil!"
+
+msgid "My poor bishop!"
+msgstr "¡Mi pobre alfil!"
+
+msgid "Oh no, my knight!"
+msgstr "¡Oh no, mi caballo!"
+
+msgid "Come back, my knight!"
+msgstr "¡Vuelve, caballo mío!"
+
+msgid "Your queen is mine!"
+msgstr "¡Tu dama es mía!"
+
+msgid "Did you forget your queen?"
+msgstr "¿Te has olvidado de tu dama?"
+
+msgid "Thanks for the rook!"
+msgstr "¡Gracias por la torre!"
+
+msgid "One rook less for you!"
+msgstr "¡Una torre menos para ti!"
+
+msgid "I will take that bishop!"
+msgstr "¡Me quedo con ese alfil!"
+
+msgid "Your bishop was all alone."
+msgstr "Tu alfil estaba muy solo."
+
+msgid "Got your knight!"
+msgstr "¡Tu caballo es mío!"
+
+msgid "That knight jumped too far."
+msgstr "Ese caballo saltó demasiado lejos."

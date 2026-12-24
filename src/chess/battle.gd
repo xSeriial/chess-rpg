@@ -47,6 +47,8 @@ var _is_over := false
 var _has_opponent_given_up := false
 var _is_weakness_told := false
 var _is_opponent_distracted := false
+## What the opponent wants to say about the last move.
+var _comment := ""
 ## The item whose move is shown on the board until the player moves.
 var _shown: BattleItem
 var _engine := ChessEngine.new()
@@ -127,6 +129,7 @@ func _start_move(move: ChessMove) -> void:
 
 func _on_slid() -> void:
 	game.play(_move)
+	_comment = opponent.comment(game, ChessPiece.opponent(_player_side), _engine.random)
 	_next_turn()
 
 
@@ -139,9 +142,11 @@ func _next_turn() -> void:
 		_ticks = ENDING_TICKS
 	elif _is_weakness_new():
 		_is_weakness_told = true
-		var line := Dialogue.new()
-		line.pages = [opponent.weakness_text]
-		_talk(line)
+		_say(opponent.weakness_text)
+	elif _comment:
+		var line := _comment
+		_comment = ""
+		_say(line)
 	elif game.board.turn == _player_side:
 		_state = State.CHOOSING
 	elif _does_opponent_give_up():
@@ -263,6 +268,12 @@ func _has_player_won() -> bool:
 	if _has_opponent_given_up:
 		return true
 	return game.result == ChessGame.Result.CHECKMATE and game.winner() == _player_side
+
+
+func _say(line: String) -> void:
+	var dialogue := Dialogue.new()
+	dialogue.pages = [line]
+	_talk(dialogue)
 
 
 func _talk(dialogue: Dialogue) -> void:
