@@ -62,7 +62,10 @@ func test_every_theme_sheet_is_in_the_tile_set() -> void:
 		sheets.append(source.texture.resource_path)
 		assert_eq(source.texture_region_size, Vector2i(16, 16))
 		var size := source.get_atlas_grid_size()
-		assert_eq(source.get_tiles_count(), size.x * size.y, "tiles of " + sheets[-1])
+		var frames := 0
+		for tile in source.get_tiles_count():
+			frames += source.get_tile_animation_frames_count(source.get_tile_id(tile))
+		assert_eq(frames, size.x * size.y, "tiles and animation frames of " + sheets[-1])
 	for file in DirAccess.get_files_at(THEME_DIR):
 		if file.get_extension() == "png":
 			assert_has(sheets, THEME_DIR + file)

@@ -7,6 +7,8 @@ Use PNG with a transparent background, few colours and no smoothing.
 |---|---|---|
 | `tiles/overworld.png` | 128x16 | 16x16 tiles: grass, path, water, tree, house wall, roof, door, floor |
 | `tiles/indoor.png` | 128x16 | 16x16 tiles: floor, rug, wall, window, table, shelf, bed, plant |
+| `tiles/water.png` | 256x80 | 4 frames side by side, each a block of 4x5 tiles. See [Water](#water) |
+| `tiles/wind_grass.png` | 64x16 | 4 frames of one grass tile that sways in the wind |
 | `characters/player.png` | 48x128 | 16x32 frames. Columns: stand, step left, step right. Rows: down, up, left, right |
 | `characters/npc.png` | 48x128 | Same as the player |
 | `objects/sign.png` | 16x16 | A sign the player can read |
@@ -30,6 +32,20 @@ Each theme has its own tile sheet in `tiles/`, and a map can use several of them
 1. Add `tiles/<theme>.png` with 16x16 tiles, a row in the table above and a placeholder in the generator.
 2. Open `src/overworld/tiles.tres` in Godot, add the sheet as an atlas source and create its tiles.
 3. Tick the custom data `solid` for tiles that block the player.
+4. For animated tiles, put the frames side by side and set up the animation of the tile.
+
+## Water
+Every frame has the same 4x5 block of tiles. The shore is on these sides:
+
+| | Column 1 | Column 2 | Column 3 | Column 4 |
+|---|---|---|---|---|
+| Row 1 | top, left | top | top, right | top, left, right |
+| Row 2 | left | open water | right | left, right |
+| Row 3 | bottom, left | bottom | bottom, right | bottom, left, right |
+| Row 4 | top, bottom, left | top, bottom | top, bottom, right | all four |
+| Row 5 | only the top left corner | only the top right corner | only the bottom left corner | only the bottom right corner |
+
+Paint it in Godot with the terrain `water` in the tab "Terrains". The shores are placed automatically. Lakes of any size and straight rivers work. Where a river bends or joins other water, make it at least 2 tiles wide, because there is no tile for narrower turns. Transparent shores show the layer below.
 
 ## Add an NPC
 1. Add `characters/<name>.png` in the layout of the player, a row in the table above and a placeholder in the generator.
