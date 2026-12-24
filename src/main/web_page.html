@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<!-- The page of the web build. Godot fills in the parts that start with a dollar sign. -->
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+	<title>$GODOT_PROJECT_NAME</title>
+	<style>
+		html, body, #canvas {
+			margin: 0;
+			padding: 0;
+			border: 0;
+		}
+
+		body {
+			background: #000;
+			color: #f8f8f0;
+			font-family: monospace;
+			overflow: hidden;
+			touch-action: none;
+			user-select: none;
+			-webkit-user-select: none;
+			-webkit-touch-callout: none;
+		}
+
+		#canvas {
+			display: block;
+			outline: none;
+		}
+
+		#status {
+			position: absolute;
+			inset: 0;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			padding: 16px;
+			text-align: center;
+		}
+	</style>
+	$GODOT_HEAD_INCLUDE
+</head>
+<body>
+	<canvas id="canvas"></canvas>
+	<div id="status">
+		<noscript>The game needs JavaScript.</noscript>
+	</div>
+	<script src="$GODOT_URL"></script>
+	<script>
+		const config = $GODOT_CONFIG;
+		const RELOADED = 'chess-rpg-reloaded';
+		const status = document.getElementById('status');
+
+		// Threads need two headers that GitHub Pages does not send. The service worker adds them,
+		// but only when the page is loaded again after the worker is ready.
+		async function reloadWithServiceWorker() {
+			await navigator.serviceWorker.register(config.serviceWorker);
+			await navigator.serviceWorker.ready;
+			sessionStorage.setItem(RELOADED, 'yes');
+			location.reload();
+		}
+
+		async function start() {
+			status.textContent = 'LOADING';
+			const missing = Engine.getMissingFeatures({ threads: $GODOT_THREADS_ENABLED });
+			if (missing.length > 0) {
+				if ('serviceWorker' in navigator && !sessionStorage.getItem(RELOADED)) {
+					await reloadWithServiceWorker();
+					return;
+				}
+				// Reloading by hand tries again.
+				sessionStorage.removeItem(RELOADED);
+				throw new Error(`This browser cannot run the game. Missing: ${missing.join(', ')}`);
+			}
+			sessionStorage.removeItem(RELOADED);
+			await new Engine(config).startGame({
+				onProgress(loaded, total) {
+					if (total > 0) {
+						status.textContent = `LOADING ${Math.floor(loaded / total * 100)}%`;
+					}
+				},
+			});
+			status.remove();
+		}
+
+		start().catch((error) => {
+			console.error(error);
+			status.textContent = error.message || error;
+		});
+	</script>
+</body>
+</html>

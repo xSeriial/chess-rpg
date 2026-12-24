@@ -34,6 +34,7 @@ gdformat <file>                           # format
 tools/next_issue.py                       # the issue to work on next
 tools/screenshot.sh <scene> <out.png>     # render a scene at 240x160
 tools/generate_placeholders.py            # create missing placeholder art
+tools/build_web.sh                        # export the web version to build/web/
 python3 -m unittest discover -s tools/tests   # tests for hooks and policy
 ```
 After each edit of a script, scene or `project.godot`, a hook formats, lints and tests it. While you write a test before its code, failures are expected.
