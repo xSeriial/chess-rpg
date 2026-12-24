@@ -71,8 +71,6 @@ func finish_battle(choice: DialogueChoice, player_won: bool) -> void:
 
 
 func wake_up() -> void:
-	if morning == null:
-		return
 	var dialogue := Dialogue.new()
 	for page in morning.pages:
 		dialogue.pages.append(page.format({"day": progress.day}))
