@@ -50,6 +50,18 @@ func test_a_class_ends_after_three_right_answers() -> void:
 	assert_eq(_text(), TextPager.paginate(TEACHER.later_dialogue.pages)[0])
 
 
+func test_the_subject_is_picked_at_random() -> void:
+	var subjects := {}
+	for i in 30:
+		load_map("res://src/overworld/maps/classroom.tscn")
+		_box = map.get_node("DialogueBox")
+		_box.chosen.emit(TEACHER.dialogue.choices[0])
+		_press(&"button_a")
+		subjects[_text()] = true
+		map.free()
+	assert_gt(subjects.size(), 1)
+
+
 func test_a_wrong_answer_asks_again() -> void:
 	_talk_until_the_choice()
 	_press(&"button_a")

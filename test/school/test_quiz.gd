@@ -44,6 +44,13 @@ func test_the_right_answer_is_not_always_at_the_same_place() -> void:
 	assert_eq(places.size(), 3)
 
 
+func test_the_questions_are_picked_at_random() -> void:
+	var asked := {}
+	for i in 30:
+		asked[Quiz.new(_class(5), _random).start().pages[-1]] = true
+	assert_eq(asked.size(), 5)
+
+
 func test_a_quiz_does_not_change_the_class() -> void:
 	var school_class := _class(3)
 	var quiz := Quiz.new(school_class, _random)
