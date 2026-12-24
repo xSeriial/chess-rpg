@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" path="res://assets/tiles/rookford.png" id="rookford"]
 [ext_resource type="Texture2D" path="res://assets/tiles/arena.png" id="arena"]
 [ext_resource type="Texture2D" path="res://assets/tiles/bay.png" id="bay"]
+[ext_resource type="Texture2D" path="res://assets/tiles/snow.png" id="snow"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8jp6p"]
 resource_name = "overworld"
@@ -384,6 +385,23 @@ texture = ExtResource("bay")
 7:0/0 = 0
 7:0/0/custom_data_0 = true
 
+[sub_resource type="TileSetAtlasSource" id="snow"]
+resource_name = "snow"
+texture = ExtResource("snow")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+2:0/0/custom_data_0 = true
+3:0/0 = 0
+4:0/0 = 0
+4:0/0/custom_data_0 = true
+5:0/0 = 0
+5:0/0/custom_data_0 = true
+6:0/0 = 0
+6:0/0/custom_data_0 = true
+7:0/0 = 0
+7:0/0/custom_data_0 = true
+
 [resource]
 terrain_set_0/mode = 0
 terrain_set_0/terrain_0/name = "water"
@@ -397,3 +415,4 @@ sources/3 = SubResource("TileSetAtlasSource_7nouw")
 sources/4 = SubResource("rookford")
 sources/5 = SubResource("arena")
 sources/6 = SubResource("bay")
+sources/7 = SubResource("snow")

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="OpeningLesson" format=3]
+
+[ext_resource type="Script" path="res://src/chess/opening_lesson.gd" id="1"]
+[ext_resource type="Resource" path="res://src/chess/openings/english_opening.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+opening = ExtResource("2")
+comments = Array[String](["We begin on the side, and our pawn looks at the centre from there.", "Black takes the centre with the king's pawn.", "Our knight watches the square d5.", "Black's knight comes out.", "Our other knight attacks the pawn on e5.", "Black protects it with a knight.", "We make room for our bishop. From g2 it will look at the centre too."])
+tip = "Put your bishop on g2 and castle."

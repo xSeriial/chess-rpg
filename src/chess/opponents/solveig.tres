@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ChessOpponent" format=3]
+
+[ext_resource type="Script" path="res://src/chess/opponent.gd" id="1"]
+[ext_resource type="Script" path="res://src/chess/opening.gd" id="2"]
+[ext_resource type="Resource" path="res://src/chess/openings/english_opening.tres" id="english_opening"]
+[ext_resource type="Resource" path="res://src/chess/openings/kings_indian_defence.tres" id="kings_indian_defence"]
+
+[resource]
+script = ExtResource("1")
+depth = 4
+mistake_chance = 1
+carelessness = 8
+min_thinking_msec = 500
+max_thinking_msec = 5000
+weaknesses = Array[ExtResource("2")]([ExtResource("english_opening"), ExtResource("kings_indian_defence")])
+weakness_text = "You come from the side? Nobody does that here!"

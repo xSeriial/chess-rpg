@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="NpcData" format=3]
+
+[ext_resource type="Script" path="res://src/overworld/npc_data.gd" id="npc"]
+[ext_resource type="Texture2D" path="res://assets/characters/opening_teacher.png" id="image"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue.gd" id="dialogue"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue_choice.gd" id="choice"]
+[ext_resource type="Resource" path="res://src/chess/lessons/english_opening.tres" id="english_opening"]
+[ext_resource type="Resource" path="res://src/chess/lessons/kings_indian_defence.tres" id="kings_indian_defence"]
+
+[sub_resource type="Resource" id="english_opening_choice"]
+script = ExtResource("choice")
+label = "ENGLISH OPENING"
+lesson = ExtResource("english_opening")
+
+[sub_resource type="Resource" id="kings_indian_defence_choice"]
+script = ExtResource("choice")
+label = "KING'S INDIAN DEFENCE"
+lesson = ExtResource("kings_indian_defence")
+
+[sub_resource type="Resource" id="later"]
+script = ExtResource("choice")
+label = "NOT NOW"
+
+[sub_resource type="Resource" id="Dialogue"]
+script = ExtResource("dialogue")
+pages = Array[String](["Solveig knows every usual move. So come from the side!", "Which opening do you want to learn?"])
+choices = Array[ExtResource("choice")]([SubResource("english_opening_choice"), SubResource("kings_indian_defence_choice"), SubResource("later")])
+
+[resource]
+script = ExtResource("npc")
+image = ExtResource("image")
+dialogue = SubResource("Dialogue")

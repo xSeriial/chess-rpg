@@ -14,7 +14,7 @@ pages = Array[String](["MARISOL: Welcome to my bay! I am Marisol, and my bishops
 
 [sub_resource type="Resource" id="Later"]
 script = ExtResource("dialogue")
-pages = Array[String](["MARISOL: May the wind always be behind your pieces!"])
+pages = Array[String](["MARISOL: Your badge opens the gate in the north. May the wind always be behind your pieces!"])
 
 [sub_resource type="Resource" id="Won"]
 script = ExtResource("dialogue")

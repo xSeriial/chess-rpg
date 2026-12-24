@@ -17,7 +17,7 @@ This is the most important requirement: it must look and feel like a GBA RPG.
 ## World
 - **Trainers:** many difficulty levels. The first ones are very easy, later ones get harder step by step.
   On routes they challenge the player on sight. After a loss the player can go on, and come back for another game.
-- **Arenas:** extra hard leaders. Each is weak to certain openings, one for each colour, which the player can learn shortly before the arena. A win gives a badge. The first arena is in Rookford. Its leader Torva is weak to the Scotch Game and the Scandinavian Defence. The second one is in Bishops Bay, where Marisol is weak to the King's Gambit and the Slav Defence.
+- **Arenas:** extra hard leaders. Each is weak to certain openings, one for each colour, which the player can learn shortly before the arena. A win gives a badge. The first arena is in Rookford. Its leader Torva is weak to the Scotch Game and the Scandinavian Defence. The second one is in Bishops Bay, where Marisol is weak to the King's Gambit and the Slav Defence. The third one is in Knightholm, where Solveig is weak to the English Opening and the King's Indian Defence.
 - **Teachers:** people around the map who teach openings and strategies. All teachers of openings look the same, so the player knows them at once.
 - **School:** the fixed place to learn mating patterns and other basics.
 - **Puzzles:** challenges that give money or random items.
@@ -52,7 +52,7 @@ The game uses its own engine, written in GDScript on top of the rules in `src/ch
 1. **Small town.** The player's best friend tells them about a game called chess and plays against them. The friend is really bad, which motivates the player to get into it. The friend is called Pip. The story goes on after the first win against Pip.
 2. **School days.** Each day has one class, such as maths or chemistry. Answering 3 simple questions passes it. Then comes the chess club, where the player freely learns openings or plays other students. There is one match per day. After it the player can go to bed, which starts the next day.
 3. **Discovery.** This repeats until the player beats Vera, the best player in school. A talent scout notices, and the world opens up.
-4. **Journey.** Trainers, cities and arenas. The letter of the scout opens the gate in the east of Pawnfield, which leads to Route 1 and the city Rookford. Each badge opens the gate to the next route. Route 2 leads to Bishops Bay, a harbour with its own shop.
+4. **Journey.** Trainers, cities and arenas. The letter of the scout opens the gate in the east of Pawnfield, which leads to Route 1 and the city Rookford. Each badge opens the gate to the next route. Route 2 leads to Bishops Bay, a harbour with its own shop. Route 3 leads into the snow, to Knightholm.
 5. **Championship.** The final competition against the best chess player.
 
 ## Saving
