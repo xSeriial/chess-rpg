@@ -21,6 +21,21 @@ func test_is_the_main_scene() -> void:
 	assert_eq(ProjectSettings.get_setting("application/run/main_scene"), SCENE)
 
 
+func test_uses_the_stored_language_on_the_title_screen() -> void:
+	const PATH := "user://test_main_settings.cfg"
+	GameLanguage.new(PATH).choose("de")
+	TranslationServer.set_locale("en")
+	var main: Main = load(SCENE).instantiate()
+	main.save_file = SaveFile.new("user://no_save.json")
+	main.language = GameLanguage.new(PATH)
+	add_child_autofree(main)
+	assert_eq(TranslationServer.get_locale(), "de")
+	var title: TitleScreen = main.get_node("Picture/Screen/TitleScreen")
+	assert_eq(title.language, main.language)
+	TranslationServer.set_locale("en")
+	DirAccess.remove_absolute(PATH)
+
+
 func test_the_picture_has_gba_size_and_crisp_pixels() -> void:
 	assert_eq(_screen.size, Vector2i(240, 160))
 	assert_eq(

@@ -4,12 +4,12 @@ extends RefCounted
 
 ## Strings in resources that are data and not text.
 const DATA: Array[String] = ["fen", "moves", "first_map"]
-## Texts in constants.
+## Texts in constants. The last ones stand in the small panel next to the board.
 const LISTS: Array = [
 	[TitleScreen.CONTINUE, TitleScreen.NEW_GAME, TitleScreen.LANGUAGE],
 	StartMenu.ENTRIES,
 	ChessBattle.PROMOTION_LABELS,
-	[ChessBattle.THINKING_TEXT],
+	[ChessBattle.THINKING_TEXT, "PUZZLE"],
 ]
 
 ## Where each text is used: the name of the property, or "code".
