@@ -15,6 +15,14 @@ const COVERING_ALPHA := 0.5
 @export var round_buttons: Texture2D
 @export var flat_buttons: Texture2D
 
+## Can be replaced before arrange() is called.
+var settings := TouchSettings.new()
+## While true, a TouchEditor uses the touches.
+var is_editing := false:
+	set(value):
+		is_editing = value
+		_release_all()
+
 var _layout: TouchLayout
 ## The button each finger went down on. It stays the same until the finger is lifted.
 var _buttons: Dictionary[int, StringName] = {}
@@ -28,7 +36,16 @@ func _ready() -> void:
 
 func arrange(window: Vector2i, picture: Rect2i) -> void:
 	_release_all()
-	_layout = TouchLayout.new(window, picture)
+	_layout = TouchLayout.new(window, picture, settings)
+	show_layout()
+
+
+func layout() -> TouchLayout:
+	return _layout
+
+
+## Call this after a change of the layout.
+func show_layout() -> void:
 	# The picture stays visible below the buttons.
 	modulate.a = COVERING_ALPHA if _layout.covers_picture else 1.0
 	queue_redraw()
@@ -41,6 +58,8 @@ func _notification(what: int) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if is_editing:
+		return
 	if event is InputEventScreenTouch:
 		_touch(event as InputEventScreenTouch)
 	elif event is InputEventScreenDrag:
@@ -121,4 +140,5 @@ func _draw() -> void:
 
 func _draw_frame(sheet: Texture2D, frame: Vector2i, button: StringName) -> void:
 	var rect := _layout.rects[button]
-	draw_texture_rect_region(sheet, rect, Rect2(frame * rect.size, rect.size))
+	var size := TouchLayout.SIZES[button]
+	draw_texture_rect_region(sheet, rect, Rect2(frame * size, size))

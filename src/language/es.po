@@ -1927,3 +1927,18 @@ msgstr "L"
 
 msgid "R"
 msgstr "R"
+
+msgid "TOUCH BUTTONS"
+msgstr "BOTONES TÁCTILES"
+
+msgid "Move the touch buttons\nor change their size."
+msgstr "Mueve los botones o\ncambia su tamaño."
+
+msgid "DRAG: MOVE\nTAP: SIZE"
+msgstr "DESLIZA: MOVER\nTOCA: TAMAÑO"
+
+msgid "RESET"
+msgstr "RESTABLECER"
+
+msgid "DONE"
+msgstr "LISTO"

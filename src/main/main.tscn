@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://src/ui/touch_editor.tscn" id="touch_editor"]
 [ext_resource type="Script" path="res://src/main/main.gd" id="1"]
 [ext_resource type="PackedScene" path="res://src/ui/title_screen.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://src/ui/touch_controls.tscn" id="3"]
@@ -20,5 +21,7 @@ size = Vector2i(240, 160)
 render_target_update_mode = 4
 
 [node name="TitleScreen" parent="Picture/Screen" instance=ExtResource("2")]
+
+[node name="TouchEditor" parent="." instance=ExtResource("touch_editor")]
 
 [node name="TouchControls" parent="." instance=ExtResource("3")]

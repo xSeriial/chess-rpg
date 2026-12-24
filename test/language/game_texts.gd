@@ -8,7 +8,7 @@ const DATA: Array[String] = ["fen", "moves", "first_map", "target_map", "maps"]
 const LISTS: Array = [
 	[TitleScreen.CONTINUE, TitleScreen.NEW_GAME, TitleScreen.LANGUAGE],
 	StartMenu.ENTRIES,
-	[ButtonScreen.RESET],
+	[ButtonScreen.RESET, ButtonScreen.TOUCH],
 	ChessBattle.PROMOTION_LABELS,
 	[ChessBattle.THINKING_TEXT, "PUZZLE"],
 ]
