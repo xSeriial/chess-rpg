@@ -1,6 +1,7 @@
 class_name ChessLesson
 extends CanvasLayer
-## A teacher plays an opening move by move. Then the player repeats the moves of their side.
+## A teacher plays an example move by move. Then the player repeats the moves of their side, and
+## solves the exercises.
 
 ## The lesson is over or was stopped.
 signal finished
@@ -10,22 +11,28 @@ enum State { TALKING, WAITING, SLIDING, CHOOSING }
 ## A short break before the teacher moves a piece.
 const WAITING_TICKS := 20
 
-## {opening} stands for the name of the opening in all texts.
+## {topic} stands for the name of the opening or pattern in all texts.
 @export var intro: Dialogue
 @export var your_turn: Dialogue
 @export var wrong_move: Dialogue
+@export var solved: Dialogue
+@export var exercise: Dialogue
 @export var done: Dialogue
 ## The last choice stops the lesson.
 @export var stop: Dialogue
 
 ## Must be set before the lesson enters the tree.
-var lesson: OpeningLesson
+var lesson: LessonPlan
 
 var _state := State.TALKING
 var _game: ChessGame
-var _moves: Array[ChessMove] = []
+var _puzzle: ChessPuzzle
+## Round 0 is the example, in round 1 the player repeats it, and then come the exercises.
+var _round := 0
+var _side: ChessPiece.Side
+var _move: ChessMove
 var _index := 0
-var _is_repeating := false
+var _is_praised := false
 var _is_over := false
 var _ticks := 0
 var _input: BoardInput
@@ -40,12 +47,10 @@ var _interrupted: Dialogue
 
 func _ready() -> void:
 	set_physics_process(false)
-	for text in lesson.opening.moves.split(" "):
-		_moves.append(ChessMove.from_uci(text))
 	_view.slid.connect(_on_slid)
 	_box.chosen.connect(_on_chosen)
 	_box.finished.connect(_on_dialogue_finished)
-	_start_game()
+	_start_round(0)
 	_talk(intro)
 
 
@@ -53,7 +58,7 @@ func _physics_process(_delta: float) -> void:
 	_ticks -= 1
 	if _ticks == 0:
 		set_physics_process(false)
-		_play_next_move()
+		_play(_puzzle.solution()[_index])
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -65,26 +70,24 @@ func _unhandled_input(event: InputEvent) -> void:
 		_input.handle(event)
 
 
-func _start_game() -> void:
+func _start_round(number: int) -> void:
+	_round = number
 	_index = 0
-	_game = ChessGame.new()
+	_is_praised = false
+	_puzzle = lesson.example() if number < 2 else lesson.exercises[number - 2]
+	_side = lesson.side() if number < 2 else _puzzle.side()
+	_game = _puzzle.start()
 	_view.board = _game.board
-	_input = BoardInput.new(_view, _game, lesson.opening.side)
+	_input = BoardInput.new(_view, _game, _side)
 	_input.move_chosen.connect(_on_move_chosen)
 	_input.pick(ChessBoard.NO_SQUARE)
 
 
 ## Goes on after a text or a move.
 func _next_turn() -> void:
-	if _index == _moves.size():
-		if _is_repeating:
-			_is_over = true
-			_talk(done, [lesson.tip])
-		else:
-			_is_repeating = true
-			_start_game()
-			_talk(your_turn)
-	elif _is_repeating and _game.board.turn == lesson.opening.side:
+	if _index == _puzzle.solution().size():
+		_end_round()
+	elif _round > 0 and _game.board.turn == _side:
 		_state = State.CHOOSING
 		_status.text = "YOUR TURN"
 	else:
@@ -94,8 +97,21 @@ func _next_turn() -> void:
 		set_physics_process(true)
 
 
-func _play_next_move() -> void:
-	var move := _moves[_index]
+## The last position stays on the board until the player has read the text.
+func _end_round() -> void:
+	if _round == lesson.exercises.size() + 1:
+		_is_over = true
+		_talk(done, [lesson.tip])
+	elif _round > 0 and not _is_praised:
+		_is_praised = true
+		_talk(solved)
+	else:
+		_start_round(_round + 1)
+		_talk(your_turn if _round == 1 else exercise)
+
+
+func _play(move: ChessMove) -> void:
+	_move = move
 	_state = State.SLIDING
 	_input.last_move = [move.from, move.to]
 	_input.pick(ChessBoard.NO_SQUARE)
@@ -103,10 +119,10 @@ func _play_next_move() -> void:
 
 
 func _on_slid() -> void:
-	_game.play(_moves[_index])
+	_game.play(_move)
 	_view.board = _game.board
 	_index += 1
-	if _is_repeating:
+	if _round > 0:
 		_next_turn()
 		return
 	var comment := Dialogue.new()
@@ -115,12 +131,12 @@ func _on_slid() -> void:
 
 
 func _on_move_chosen(move: ChessMove) -> void:
-	var right_move := _moves[_index]
-	if move.equals(right_move):
-		_play_next_move()
+	if _puzzle.is_right(_game, _index, move):
+		_play(move)
 		return
-	_view.cursor = right_move.from
-	_input.pick(right_move.from)
+	var right_piece := _puzzle.solution()[_index].from
+	_view.cursor = right_piece
+	_input.pick(right_piece)
 	_talk(wrong_move)
 
 
@@ -134,7 +150,7 @@ func _ask_to_stop() -> void:
 
 func _talk(dialogue: Dialogue, more_pages: Array[String] = []) -> void:
 	_state = State.TALKING
-	_dialogue = dialogue.filled({"opening": lesson.opening.title})
+	_dialogue = dialogue.filled({"topic": lesson.topic()})
 	_dialogue.pages.append_array(more_pages)
 	_box.open(_dialogue)
 

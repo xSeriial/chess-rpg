@@ -10,7 +10,7 @@ signal menu_requested
 ## The player agreed to a game of chess and the dialogue is over.
 signal battle_requested(choice: DialogueChoice)
 ## The player asked for a lesson and the dialogue is over.
-signal lesson_requested(lesson: OpeningLesson)
+signal lesson_requested(lesson: LessonPlan)
 ## The player went to bed and the dialogue is over.
 signal sleep_requested
 
@@ -27,7 +27,7 @@ var progress := StoryProgress.new()
 ## Set when a battle follows the dialogue.
 var _battle_choice: DialogueChoice
 ## Set when a lesson follows the dialogue.
-var _lesson: OpeningLesson
+var _lesson: LessonPlan
 ## Set when the player goes to bed after the dialogue.
 var _is_sleepy := false
 ## Set while a teacher asks questions.

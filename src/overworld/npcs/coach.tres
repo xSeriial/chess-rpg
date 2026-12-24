@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="NpcData" format=3]
+
+[ext_resource type="Script" path="res://src/overworld/npc_data.gd" id="npc"]
+[ext_resource type="Texture2D" path="res://assets/characters/coach.png" id="image"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue.gd" id="dialogue"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue_choice.gd" id="choice"]
+[ext_resource type="Resource" path="res://src/chess/patterns/back_rank_mate.tres" id="back_rank_mate"]
+[ext_resource type="Resource" path="res://src/chess/patterns/ladder_mate.tres" id="ladder_mate"]
+[ext_resource type="Resource" path="res://src/chess/patterns/smothered_mate.tres" id="smothered_mate"]
+[ext_resource type="Resource" path="res://src/chess/patterns/scholars_mate.tres" id="scholars_mate"]
+
+[sub_resource type="Resource" id="back_rank_mate_choice"]
+script = ExtResource("choice")
+label = "BACK RANK MATE"
+lesson = ExtResource("back_rank_mate")
+
+[sub_resource type="Resource" id="ladder_mate_choice"]
+script = ExtResource("choice")
+label = "LADDER MATE"
+lesson = ExtResource("ladder_mate")
+
+[sub_resource type="Resource" id="smothered_mate_choice"]
+script = ExtResource("choice")
+label = "SMOTHERED MATE"
+lesson = ExtResource("smothered_mate")
+
+[sub_resource type="Resource" id="scholars_mate_choice"]
+script = ExtResource("choice")
+label = "SCHOLAR'S MATE"
+lesson = ExtResource("scholars_mate")
+
+[sub_resource type="Resource" id="later"]
+script = ExtResource("choice")
+label = "NOT NOW"
+
+[sub_resource type="Resource" id="Dialogue"]
+script = ExtResource("dialogue")
+pages = Array[String](["I am the coach. A game is only won with checkmate!", "Which checkmate do you want to practise?"])
+choices = Array[ExtResource("choice")]([SubResource("back_rank_mate_choice"), SubResource("ladder_mate_choice"), SubResource("smothered_mate_choice"), SubResource("scholars_mate_choice"), SubResource("later")])
+
+[resource]
+script = ExtResource("npc")
+image = ExtResource("image")
+dialogue = SubResource("Dialogue")

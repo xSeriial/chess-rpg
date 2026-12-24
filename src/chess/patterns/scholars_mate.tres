@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="PatternLesson" format=3]
+
+[ext_resource type="Script" path="res://src/chess/pattern_lesson.gd" id="lesson"]
+[ext_resource type="Script" path="res://src/chess/puzzle.gd" id="puzzle"]
+
+[sub_resource type="Resource" id="Shown"]
+script = ExtResource("puzzle")
+fen = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+moves = "e2e4 e7e5 d1h5 b8c6 f1c4 g8f6 h5f7"
+
+[sub_resource type="Resource" id="Exercise1"]
+script = ExtResource("puzzle")
+fen = "r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 4 4"
+moves = "f3f7"
+
+[sub_resource type="Resource" id="Exercise2"]
+script = ExtResource("puzzle")
+fen = "5rk1/5p1p/5PpQ/8/8/8/5PPP/6K1 w - - 0 1"
+moves = "h6g7"
+
+[resource]
+script = ExtResource("lesson")
+title = "Scholar's Mate"
+shown = SubResource("Shown")
+comments = Array[String](["We open the way for the queen and the bishop.", "Black does the same.", "The queen comes out and looks at f7.", "Black protects the pawn on e5.", "Now the bishop looks at f7 too!", "Black attacks the queen, but does not see the danger.", "The queen takes on f7, and the bishop protects her. Checkmate!"])
+tip = "Good players know how to stop this. Always look at who attacks f7 or f2!"
+exercises = Array[ExtResource("puzzle")]([SubResource("Exercise1"), SubResource("Exercise2")])

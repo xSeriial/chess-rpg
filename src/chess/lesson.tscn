@@ -13,19 +13,27 @@
 
 [sub_resource type="Resource" id="intro"]
 script = ExtResource("3")
-pages = Array[String](["This is the {opening}. Watch closely!"])
+pages = Array[String](["This is the {topic}. Watch closely!"])
 
 [sub_resource type="Resource" id="your_turn"]
 script = ExtResource("3")
-pages = Array[String](["Now it is your turn. Play the {opening}!"])
+pages = Array[String](["Now it is your turn. Play the {topic}!"])
 
 [sub_resource type="Resource" id="wrong_move"]
 script = ExtResource("3")
-pages = Array[String](["Not that one. I will show you which piece has to move."])
+pages = Array[String](["Not that one. I will show you the right piece."])
+
+[sub_resource type="Resource" id="solved"]
+script = ExtResource("3")
+pages = Array[String](["Very good!"])
+
+[sub_resource type="Resource" id="exercise"]
+script = ExtResource("3")
+pages = Array[String](["Here is another position. Can you find the {topic}?"])
 
 [sub_resource type="Resource" id="done"]
 script = ExtResource("3")
-pages = Array[String](["Perfect! Now you know the {opening}."])
+pages = Array[String](["Perfect! Now you know the {topic}."])
 
 [sub_resource type="Resource" id="no"]
 script = ExtResource("4")
@@ -46,6 +54,8 @@ script = ExtResource("1")
 intro = SubResource("intro")
 your_turn = SubResource("your_turn")
 wrong_move = SubResource("wrong_move")
+solved = SubResource("solved")
+exercise = SubResource("exercise")
 done = SubResource("done")
 stop = SubResource("stop")
 
