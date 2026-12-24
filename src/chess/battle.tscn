@@ -21,6 +21,10 @@ pages = Array[String](["Checkmate! You won the game!"])
 script = ExtResource("3")
 pages = Array[String](["Checkmate! You lost the game."])
 
+[sub_resource type="Resource" id="opponent_gave_up"]
+script = ExtResource("3")
+pages = Array[String](["Your opponent gives up. You won the game!"])
+
 [sub_resource type="Resource" id="gave_up"]
 script = ExtResource("3")
 pages = Array[String](["You gave up and lost the game."])
@@ -77,6 +81,7 @@ layer = 5
 script = ExtResource("1")
 won = SubResource("won")
 lost = SubResource("lost")
+opponent_gave_up = SubResource("opponent_gave_up")
 gave_up = SubResource("gave_up")
 stalemate = SubResource("stalemate")
 insufficient_material = SubResource("insufficient_material")

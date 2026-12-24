@@ -37,6 +37,15 @@ static func evaluate(board: ChessBoard) -> int:
 	return score if board.turn == ChessPiece.Side.WHITE else -score
 
 
+## The pieces of one side minus those of the other, wherever they stand.
+static func material(board: ChessBoard, side: ChessPiece.Side) -> int:
+	var score := 0
+	for piece in board.pieces():
+		var value := VALUES[piece % ChessBoard.BLACK_PIECE]
+		score += value if piece < ChessBoard.BLACK_PIECE else -value
+	return score if side == ChessPiece.Side.WHITE else -score
+
+
 static func _make_scores() -> PackedInt32Array:
 	var scores := PackedInt32Array()
 	scores.resize(2 * ChessBoard.BLACK_PIECE * 64)

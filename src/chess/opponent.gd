@@ -10,6 +10,11 @@ const WEAK_MAX_DEPTH := 2
 const WEAK_MISTAKE_CHANCE := 25
 const WEAK_CARELESSNESS := 50
 
+## Nobody gives up for this many hundredths of a pawn. Slightly less than a knight.
+const ACCEPTED_LOSS := 300
+## Behind by this much more, the chance to give up is 1 percent. Twice as much means 4 percent.
+const RESIGN_SCALE := 200.0
+
 @export var colour := Colour.RANDOM
 ## Moves of both sides to look ahead. Captures are always followed to their end.
 @export_range(1, 6) var depth := 1
@@ -22,12 +27,21 @@ const WEAK_CARELESSNESS := 50
 ## How much worse than the best move a move may look and still be played, in hundredths
 ## of a pawn. From about 900 on, nearly every move will do.
 @export_range(0, 1000) var carelessness := 0
+## The limit of resign_chance(). With 0 the opponent plays every game to its end.
+@export_range(0, 100) var max_resign_chance := 30
 ## Played as long as the game follows them, each one only with its own side.
 @export var openings: Array[ChessOpening] = []
 ## Walks into these openings when the player uses them, and plays worse for the rest of the game.
 @export var weaknesses: Array[ChessOpening] = []
 ## Said once per game when the player completes such an opening. Nothing if it is empty.
 @export_multiline var weakness_text := ""
+
+
+## How likely the opponent gives up before this move, in percent. Almost never when only a bishop
+## or knight is missing, and faster and faster with everything else.
+func resign_chance(game: ChessGame, own_side: ChessPiece.Side) -> float:
+	var behind := game.lead(ChessPiece.opponent(own_side)) - ACCEPTED_LOSS
+	return minf(pow(maxi(behind, 0) / RESIGN_SCALE, 2), max_resign_chance)
 
 
 func pick_side(random: RandomNumberGenerator) -> ChessPiece.Side:
