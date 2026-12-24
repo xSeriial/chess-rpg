@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = os.path.realpath(os.path.join(os.path.dirname(__file__), "..", ".."))
 HOOKS = os.path.join(ROOT, ".claude", "hooks")
@@ -76,6 +77,28 @@ class PolicyTest(unittest.TestCase):
 
 
 class GuardBashTest(unittest.TestCase):
+    MERGES = (
+        "gh pr merge 3 --squash",
+        "gh api -X PUT repos/o/r/pulls/3/merge -f merge_method=squash",
+        "gh api -X PUT repos/o/r/pulls/3/ccr/auto_merge",
+        "gh api repos/o/r/merges -f base=main -f head=x",
+        "curl -X PUT https://api.github.com/repos/o/r/pulls/3/merge",
+        "gh api -X PUT \\\n  repos/o/r/pulls/3/merge",
+        "gh api -X PUT repos/o/r/pulls/$PR/merge",
+        "gh -R o/r pr merge 3",
+        "gh pr --repo o/r merge 3",
+        "gh api --method=PUT repos/o/r/pulls/3/merge",
+        "curl -sX PUT https://api.github.com/repos/o/r/pulls/3/merge",
+        "gh api -XPUT repos/o/r/pulls/3/merge",
+        "curl -d '{}' https://api.github.com/repos/o/r/merges",
+    )
+
+    def test_merging_depends_on_the_switch(self):
+        for allowed in (False, True):
+            with mock.patch.object(guard_bash, "merge_allowed", return_value=allowed):
+                for command in self.MERGES:
+                    self.assertEqual(guard_bash.check_command(command) is None, allowed, command)
+
     def test_blocked(self):
         for command in (
             "git push origin main",
@@ -88,21 +111,12 @@ class GuardBashTest(unittest.TestCase):
             "git push --no-verify",
             "git config core.hooksPath /dev/null",
             "git -c core.hooksPath=/dev/null commit -m x",
-            "gh pr merge 3 --squash",
-            "gh api -X PUT repos/o/r/pulls/3/merge -f merge_method=squash",
-            "gh api -X PUT repos/o/r/pulls/3/ccr/auto_merge",
-            "gh api repos/o/r/merges -f base=main -f head=x",
             "gh api -X PATCH repos/o/r/git/refs/heads/main -f sha=1",
-            "curl -X PUT https://api.github.com/repos/o/r/pulls/3/merge",
             "bash -c 'git push origin main'",
             "true\ngit push origin main",
             "git config --unset core.hooksPath",
             "git config unset core.hooksPath",
             "git push origin \\\n  main",
-            "gh api -X PUT \\\n  repos/o/r/pulls/3/merge",
-            "gh api -X PUT repos/o/r/pulls/$PR/merge",
-            "gh -R o/r pr merge 3",
-            "gh pr --repo o/r merge 3",
             "git commit -nF -",
             "git commit -anm x",
             "if true; then git push origin main; fi",
@@ -114,10 +128,6 @@ class GuardBashTest(unittest.TestCase):
             "sed -i s/false/true/ .claude/workflow.json",
             "echo '{}' > .claude/workflow.json",
             "cp /tmp/x .claude/workflow.json",
-            "gh api --method=PUT repos/o/r/pulls/3/merge",
-            "curl -sX PUT https://api.github.com/repos/o/r/pulls/3/merge",
-            "gh api -XPUT repos/o/r/pulls/3/merge",
-            "curl -d '{}' https://api.github.com/repos/o/r/merges",
         ):
             self.assertIsNotNone(guard_bash.check_command(command), command)
 
@@ -184,6 +194,11 @@ class HookProcessTest(unittest.TestCase):
     def edit(self, path):
         return self.hook("guard_edit.py", "Write", file_path=os.path.join(self.repo, path))
 
+    def set_merge_switch(self, allowed):
+        """In the copy. The tests must pass with either setting of the real file."""
+        with open(os.path.join(self.repo, ".claude", "workflow.json"), "w", encoding="utf-8") as file:
+            json.dump({"allow_agent_merge": allowed}, file)
+
     def test_edit_needs_issue_branch(self):
         self.assertEqual(self.edit("src/new/a.gd"), "deny")
         self.switch("claude/foo", issue_open=False)
@@ -197,11 +212,11 @@ class HookProcessTest(unittest.TestCase):
     def test_merge_switch(self):
         self.switch("feat/1-x")
         self.assertEqual(self.edit(".claude/workflow.json"), "ask")
+        self.set_merge_switch(False)
         merge = {"command": "gh pr merge 1"}
         self.assertEqual(self.hook("guard_bash.py", "Bash", **merge), "deny")
         self.assertEqual(self.hook("guard_bash.py", "mcp__github__merge_pull_request"), "deny")
-        with open(os.path.join(self.repo, ".claude", "workflow.json"), "w", encoding="utf-8") as file:
-            json.dump({"allow_agent_merge": True}, file)
+        self.set_merge_switch(True)
         self.assertEqual(self.hook("guard_bash.py", "Bash", **merge), "allow")
 
 
