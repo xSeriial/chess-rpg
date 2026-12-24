@@ -1,6 +1,6 @@
 ---
 name: work-tasks
-description: Take the next GitHub issue through code, review and pull request, then stop. Continues unfinished work first. Use when the user asks to work on the tasks, on the next task, or to continue.
+description: Take the next GitHub issue through code, review and pull request, then stop. Continues unfinished work first. Never merges. Use when the user asks to work on the next task, or to continue. For several tasks without stops use loop-tasks.
 ---
 
 One session handles one task, so each task starts with a fresh context. GitHub and git hold the state, not your memory.
@@ -20,6 +20,6 @@ One session handles one task, so each task starts with a fresh context. GitHub a
 5. **Continue an open pull request.** Look at its CI, comments and conflicts once.
    - Something to fix? Fix it with new commits, review and push as in `finish-issue`, update title and body if the change grew, and stop.
    - CI still running? Tell the user and stop.
-   - All green? Read `allow_agent_merge` in `.claude/workflow.json`. `false`: never merge, ask the user to do it and stop. `true`: squash merge it and stop.
+   - All green? Never merge, whatever `.claude/workflow.json` says. Ask the user to do it and stop.
 
 Apart from splitting, do not add new issues on your own. Suggest them to the user.

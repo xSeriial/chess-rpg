@@ -10,9 +10,11 @@ Issue first. Nothing is changed without an issue and its branch. Hooks and CI en
 1. `start-issue`: create the issue, or complete one the user scribbled, and create the branch `type/N-name`, e.g. `feat/12-grid-movement`.
 2. Build it with tests. Commit atomically with `commit`.
 3. `finish-issue`: tests, `gba-godot-reviewer`, pull request to `develop`.
-4. The user squash merges.
+4. The user squash merges. Only `loop-tasks` may do it itself.
 
-`work-tasks` runs these steps for the next open issue and stops when the pull request is open. It does not wait for CI or the merge. Use a new session for each task.
+`work-tasks` runs these steps for the next open issue and stops when the pull request is open. It does not wait for CI and never merges. Use a new session for each task.
+
+`loop-tasks` goes through the open issues in one session. It squash merges each pull request when all checks passed, and continues with the next issue. It needs `allow_agent_merge`.
 
 - Open issues are the task list. `tools/next_issue.py` prints the next one: label `next` first, then the lowest number.
 - Issues labelled `idea` are parked. Issues from anyone but the owner only count with the label `ready`. Never act on others.
@@ -32,6 +34,7 @@ Issue first. Nothing is changed without an issue and its branch. Hooks and CI en
 tools/lint.sh                             # format and lint check
 gdformat <file>                           # format
 tools/next_issue.py                       # the issue to work on next
+tools/ci_status.py <pull request>         # whether CI passed, --wait waits for it
 tools/screenshot.sh <scene> <out.png>     # render a scene at 240x160
 tools/generate_placeholders.py            # create missing placeholder art
 tools/build_web.sh                        # export the web version to build/web/
