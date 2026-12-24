@@ -58,12 +58,13 @@ func finish_battle(choice: DialogueChoice, player_won: bool) -> void:
 
 
 ## Blocked are cells without any tile, with a solid tile on any layer, or with a building, NPC or
-## sign. Doors are free, also on a solid tile or a building.
+## sign. Open doors are free, also on a solid tile or a building.
 func is_blocked(cell: Vector2i) -> bool:
 	if _find_interactable(cell):
 		return true
-	if _find_door(cell):
-		return false
+	var door := _find_door(cell)
+	if door:
+		return door.is_locked(progress)
 	var has_tile := false
 	for child in get_children():
 		var building := child as Building
@@ -105,6 +106,10 @@ func _on_player_interacted(cell: Vector2i, facing: Vector2i) -> void:
 	var interactable := _find_interactable(cell)
 	if interactable:
 		_talk(interactable.interact(facing, progress))
+		return
+	var door := _find_door(cell)
+	if door and door.is_locked(progress) and door.locked_dialogue:
+		_talk(door.locked_dialogue)
 
 
 func _talk(dialogue: Dialogue) -> void:
