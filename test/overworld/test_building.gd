@@ -32,6 +32,11 @@ func test_a_partly_covered_cell_blocks() -> void:
 	_assert_blocks(Rect2i(10, 10, 3, 3))
 
 
+func test_blocks_nothing_without_an_image() -> void:
+	_building.texture = null
+	assert_false(map.is_blocked(CELL))
+
+
 func test_a_saved_offset_does_not_outlive_a_new_image() -> void:
 	var building := Building.new()
 	building.texture = _image(16, 48)

@@ -14,8 +14,10 @@ func _ready() -> void:
 	_stand_on_cell()
 
 
-## The cells below the image.
+## The cells below the image. None without an image.
 func cells() -> Rect2i:
+	if texture == null:
+		return Rect2i()
 	var size := Vector2i((texture.get_size() / GridWalker.TILE_SIZE).ceil())
 	var bottom_left := Vector2i(position) / GridWalker.TILE_SIZE
 	return Rect2i(bottom_left + Vector2i(0, 1 - size.y), size)
