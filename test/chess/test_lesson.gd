@@ -1,4 +1,4 @@
-extends BattleTest
+extends LessonTest
 ## Lessons about openings, played with real button presses.
 
 const LESSONS_DIR := "res://src/chess/lessons/"
@@ -6,11 +6,9 @@ const OPENINGS_DIR := "res://src/chess/openings/"
 const NPCS_DIR := "res://src/overworld/npcs/"
 const SHEET := "res://assets/characters/opening_teacher.png"
 
-var _lesson: ChessLesson
-
 
 func test_the_teacher_shows_every_move_with_a_comment() -> void:
-	_start_lesson("french_defence")
+	_start_lesson(LESSONS_DIR + "french_defence")
 	assert_eq(_lesson_status(), "WATCH")
 	assert_eq(_view.bottom_side, ChessPiece.Side.BLACK)
 	assert_string_contains(" ".join(_page(0).split("\n")), "French Defence")
@@ -27,7 +25,7 @@ func test_the_teacher_shows_every_move_with_a_comment() -> void:
 
 
 func test_the_player_repeats_only_their_own_moves() -> void:
-	_start_lesson("french_defence")
+	_start_lesson(LESSONS_DIR + "french_defence")
 	_watch()
 	assert_true(ChessBoard.from_fen().is_same_position(_view.board), "from the start")
 	for i in 6:
@@ -47,7 +45,7 @@ func test_the_player_repeats_only_their_own_moves() -> void:
 
 
 func test_a_wrong_move_is_not_played_and_shows_the_right_piece() -> void:
-	_start_lesson("italian_game")
+	_start_lesson(LESSONS_DIR + "italian_game")
 	_watch()
 	_press_on("d2")
 	_press_on("d4")
@@ -62,7 +60,7 @@ func test_a_wrong_move_is_not_played_and_shows_the_right_piece() -> void:
 
 
 func test_start_stops_the_lesson_after_a_question() -> void:
-	_start_lesson("italian_game")
+	_start_lesson(LESSONS_DIR + "italian_game")
 	_press(&"button_start")
 	_read_until_the_choice()
 	_press(&"button_a")
@@ -83,7 +81,7 @@ func test_start_stops_the_lesson_after_a_question() -> void:
 
 
 func test_start_works_while_the_player_repeats() -> void:
-	_start_lesson("italian_game")
+	_start_lesson(LESSONS_DIR + "italian_game")
 	_watch()
 	_press(&"button_start")
 	_read_until_the_choice()
@@ -98,10 +96,10 @@ func test_every_opening_has_a_lesson_with_a_teacher() -> void:
 	for file in DirAccess.get_files_at(NPCS_DIR):
 		var data: NpcData = load(NPCS_DIR + file)
 		for choice in data.dialogue.choices:
-			if choice.lesson:
+			if choice.lesson is OpeningLesson:
 				taught.append(choice.lesson)
 				assert_eq(data.image.resource_path, SHEET, file + " looks like all teachers")
-				assert_eq(choice.label, choice.lesson.opening.title.to_upper())
+				assert_eq(choice.label, choice.lesson.topic().to_upper())
 	for file in DirAccess.get_files_at(OPENINGS_DIR):
 		var lesson: OpeningLesson = load(LESSONS_DIR + file)
 		assert_not_null(lesson, file)
@@ -110,58 +108,3 @@ func test_every_opening_has_a_lesson_with_a_teacher() -> void:
 		assert_does_not_have(lesson.comments, "")
 		assert_ne(lesson.tip, "")
 		assert_has(taught, lesson, file + " is taught by somebody")
-
-
-func _start_lesson(file: String) -> void:
-	_lesson = load("res://src/chess/lesson.tscn").instantiate()
-	_lesson.lesson = load(LESSONS_DIR + file + ".tres")
-	add_child_autofree(_lesson)
-	watch_signals(_lesson)
-	_view = _lesson.get_node("Board")
-	_box = _lesson.get_node("DialogueBox")
-
-
-## Skips to the point where the player repeats the moves.
-func _watch() -> void:
-	_close_text()
-	for i in _lesson.lesson.comments.size():
-		_let_the_teacher_move()
-		_close_text()
-	_close_text()
-
-
-func _let_the_teacher_move() -> void:
-	assert_false(_box.visible)
-	simulate(_lesson, ChessLesson.WAITING_TICKS, 0.0, true)
-	simulate(_lesson, SLIDE, 0.0, true)
-
-
-func _close_text() -> void:
-	assert_true(_box.visible)
-	var dialogue := _box._dialogue
-	for i in 20:
-		# The next text may open at once.
-		if _box.visible and _box._dialogue == dialogue:
-			_press(&"button_a")
-
-
-func _read_until_the_choice() -> void:
-	var choices: Control = _box.get_node("Choices")
-	for i in 10:
-		if not choices.visible:
-			_press(&"button_a")
-	assert_true(choices.visible)
-
-
-## The text of a page of the open dialogue.
-func _page(page: int) -> String:
-	assert_true(_box.visible)
-	return _box._pages[page]
-
-
-func _uci(index: int) -> String:
-	return _lesson.lesson.opening.moves.split(" ")[index]
-
-
-func _lesson_status() -> String:
-	return (_lesson.get_node("Status/Text") as Label).text

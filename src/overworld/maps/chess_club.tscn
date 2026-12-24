@@ -12,6 +12,7 @@
 [ext_resource type="Resource" path="res://src/overworld/npcs/vera.tres" id="vera"]
 [ext_resource type="Resource" path="res://src/overworld/npcs/scout.tres" id="scout"]
 [ext_resource type="Resource" path="res://src/overworld/npcs/club_opening_teacher.tres" id="opening_teacher"]
+[ext_resource type="Resource" path="res://src/overworld/npcs/coach.tres" id="coach"]
 
 [node name="ChessClub" type="Node2D"]
 script = ExtResource("map")
@@ -59,5 +60,9 @@ exit_facing = 1
 [node name="OpeningTeacher" parent="." instance=ExtResource("npc")]
 position = Vector2(128, 32)
 data = ExtResource("opening_teacher")
+
+[node name="Coach" parent="." instance=ExtResource("npc")]
+position = Vector2(32, 32)
+data = ExtResource("coach")
 
 [node name="DialogueBox" parent="." instance=ExtResource("box")]

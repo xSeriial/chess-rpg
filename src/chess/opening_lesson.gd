@@ -1,9 +1,19 @@
 class_name OpeningLesson
-extends Resource
-## What a teacher says about an opening. The files are in lessons/.
+extends LessonPlan
+## A lesson about an opening. The files are in lessons/.
 
 @export var opening: ChessOpening
-## One text for every move of the opening.
-@export_multiline var comments: Array[String] = []
-## Said after the player repeated the opening.
-@export_multiline var tip := ""
+
+
+func topic() -> String:
+	return opening.title
+
+
+func example() -> ChessPuzzle:
+	var puzzle := ChessPuzzle.new()
+	puzzle.moves = opening.moves
+	return puzzle
+
+
+func side() -> ChessPiece.Side:
+	return opening.side

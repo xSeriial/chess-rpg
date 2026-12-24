@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="PatternLesson" format=3]
+
+[ext_resource type="Script" path="res://src/chess/pattern_lesson.gd" id="lesson"]
+[ext_resource type="Script" path="res://src/chess/puzzle.gd" id="puzzle"]
+
+[sub_resource type="Resource" id="Shown"]
+script = ExtResource("puzzle")
+fen = "6rk/6pp/8/4N3/8/8/8/6K1 w - - 0 1"
+moves = "e5f7"
+
+[sub_resource type="Resource" id="Exercise1"]
+script = ExtResource("puzzle")
+fen = "r5rk/6pp/8/6N1/8/8/6PP/6K1 w - - 0 1"
+moves = "g5f7"
+
+[sub_resource type="Resource" id="Exercise2"]
+script = ExtResource("puzzle")
+fen = "5r1k/6pp/7N/8/8/1Q6/6PP/6K1 w - - 0 1"
+moves = "b3g8 f8g8 h6f7"
+
+[resource]
+script = ExtResource("lesson")
+title = "Smothered Mate"
+shown = SubResource("Shown")
+comments = Array[String](["Only a knight can do this. The king is smothered by its own pieces!"])
+tip = "Sometimes you can give up your queen to lock the king in."
+exercises = Array[ExtResource("puzzle")]([SubResource("Exercise1"), SubResource("Exercise2")])

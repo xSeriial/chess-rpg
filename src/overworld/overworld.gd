@@ -64,10 +64,10 @@ func _on_battle_finished(player_won: bool, battle: ChessBattle, choice: Dialogue
 	_map.finish_battle(choice, player_won)
 
 
-func _on_lesson_requested(opening_lesson: OpeningLesson) -> void:
+func _on_lesson_requested(plan: LessonPlan) -> void:
 	await _cover_map()
 	var lesson: ChessLesson = LESSON.instantiate()
-	lesson.lesson = opening_lesson
+	lesson.lesson = plan
 	lesson.finished.connect(_close_screen.bind(lesson))
 	_open_screen(lesson)
 
