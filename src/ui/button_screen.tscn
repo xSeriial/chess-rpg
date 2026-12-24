@@ -5,7 +5,7 @@
 
 [node name="ButtonScreen" instance=ExtResource("1")]
 script = ExtResource("2")
-press_text = "Press a key or a gamepad\nbutton for {button}."
+press_text = "New button for {button}?\nESCAPE: CANCEL"
 change_text = "A: CHANGE\nB: BACK"
 reset_text = "Use the buttons of a new\ngame again."
 

@@ -1907,8 +1907,8 @@ msgstr "START"
 msgid "SELECT"
 msgstr "SELECT"
 
-msgid "Press a key or a gamepad\nbutton for {button}."
-msgstr "Pulsa una tecla o botón\ndel mando: {button}"
+msgid "New button for {button}?\nESCAPE: CANCEL"
+msgstr "¿Nuevo botón: {button}?\nESCAPE: CANCELAR"
 
 msgid "A: CHANGE\nB: BACK"
 msgstr "A: CAMBIAR\nB: VOLVER"

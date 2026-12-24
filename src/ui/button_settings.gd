@@ -63,6 +63,8 @@ func assign(button: StringName, event: InputEvent) -> bool:
 
 ## Goes back to the buttons of a new game.
 func reset() -> void:
+	for button in LABELS:
+		_release(button)
 	InputMap.load_from_project_settings()
 	_store()
 
@@ -104,6 +106,7 @@ func _code(section: String, button: StringName) -> int:
 
 
 func _set_code(section: String, button: StringName, code: int) -> void:
+	_release(button)
 	InputMap.action_erase_event(button, _event_of(section, button))
 	var event: InputEvent
 	if section == KEYS:
@@ -117,6 +120,11 @@ func _set_code(section: String, button: StringName, code: int) -> void:
 	# Every keyboard and gamepad.
 	event.device = -1
 	InputMap.action_add_event(button, event)
+
+
+## Without this, a button whose key is changed while it is down would stay pressed for ever.
+func _release(button: StringName) -> void:
+	Input.action_release(button)
 
 
 func _store() -> void:
