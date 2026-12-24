@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="SchoolClass" format=3]
+
+[ext_resource type="Script" path="res://src/school/school_class.gd" id="class"]
+[ext_resource type="Script" path="res://src/school/quiz_question.gd" id="question"]
+
+[sub_resource type="Resource" id="Q1"]
+script = ExtResource("question")
+text = "Which is the largest ocean?"
+right_answer = "PACIFIC"
+wrong_answers = Array[String](["ATLANTIC", "INDIAN"])
+
+[sub_resource type="Resource" id="Q2"]
+script = ExtResource("question")
+text = "Where do you find the South Pole?"
+right_answer = "ANTARCTICA"
+wrong_answers = Array[String](["AFRICA", "EUROPE"])
+
+[sub_resource type="Resource" id="Q3"]
+script = ExtResource("question")
+text = "What does a compass needle point to?"
+right_answer = "NORTH"
+wrong_answers = Array[String](["WEST", "THE SUN"])
+
+[sub_resource type="Resource" id="Q4"]
+script = ExtResource("question")
+text = "What is the capital of France?"
+right_answer = "PARIS"
+wrong_answers = Array[String](["ROME", "MADRID"])
+
+[sub_resource type="Resource" id="Q5"]
+script = ExtResource("question")
+text = "On which continent is Egypt?"
+right_answer = "AFRICA"
+wrong_answers = Array[String](["EUROPE", "SOUTH AMERICA"])
+
+[sub_resource type="Resource" id="Q6"]
+script = ExtResource("question")
+text = "What comes out of a volcano?"
+right_answer = "LAVA"
+wrong_answers = Array[String](["SAND", "SNOW"])
+
+[resource]
+script = ExtResource("class")
+subject = "GEOGRAPHY"
+questions = Array[ExtResource("question")]([SubResource("Q1"), SubResource("Q2"), SubResource("Q3"), SubResource("Q4"), SubResource("Q5"), SubResource("Q6")])

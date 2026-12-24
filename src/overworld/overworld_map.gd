@@ -20,6 +20,9 @@ var progress := StoryProgress.new()
 
 ## Set when a battle follows the dialogue.
 var _battle_choice: DialogueChoice
+## Set while a teacher asks questions.
+var _quiz: Quiz
+var _random := RandomNumberGenerator.new()
 
 @onready var _player: Player = $Player
 @onready var _dialogue_box: DialogueBox = $DialogueBox
@@ -118,7 +121,15 @@ func _talk(dialogue: Dialogue) -> void:
 
 
 func _on_choice_chosen(choice: DialogueChoice) -> void:
-	if choice.opponent:
+	if _quiz:
+		_dialogue_box.open(_quiz.answer(choice))
+		if _quiz.is_passed():
+			_quiz = null
+			progress.complete(Quiz.PASSED_STEP)
+	elif choice.classes:
+		_quiz = Quiz.new(choice.classes[_random.randi() % choice.classes.size()], _random)
+		_dialogue_box.open(_quiz.start())
+	elif choice.opponent:
 		_battle_choice = choice
 
 

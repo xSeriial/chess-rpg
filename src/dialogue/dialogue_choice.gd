@@ -15,3 +15,5 @@ extends Resource
 @export var not_won: Dialogue
 ## The step of the story that a win completes.
 @export var win_step: StringName
+## A teacher asks questions from one of these classes, picked at random.
+@export var classes: Array[SchoolClass] = []
