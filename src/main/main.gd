@@ -12,7 +12,7 @@ const OVERWORLD: PackedScene = preload("res://src/overworld/overworld.tscn")
 
 
 func _ready() -> void:
-	_title.start_pressed.connect(_on_start_pressed)
+	_title.start_pressed.connect(_on_start_pressed, CONNECT_ONE_SHOT)
 	get_window().size_changed.connect(_on_size_changed)
 	_on_size_changed()
 

@@ -43,6 +43,13 @@ func test_the_picture_is_in_the_middle_on_whole_pixels() -> void:
 	assert_eq(picture.position, Vector2(50, 16))
 
 
+func test_pressing_start_twice_begins_one_game() -> void:
+	var title: TitleScreen = _screen.get_node("TitleScreen")
+	title.start_pressed.emit()
+	title.start_pressed.emit()
+	assert_eq(_screen.get_child_count(), 2, "the title screen is freed later")
+
+
 func test_touch_works_from_the_title_to_the_battle() -> void:
 	(_main.get_node("TouchControls") as TouchControls).show()
 	_tap(&"button_start")
