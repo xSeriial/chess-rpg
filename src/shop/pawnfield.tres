@@ -3,7 +3,12 @@
 [ext_resource type="Script" path="res://src/shop/shop_stock.gd" id="stock"]
 [ext_resource type="Script" path="res://src/items/item.gd" id="item"]
 [ext_resource type="Resource" path="res://src/items/surprise_pack.tres" id="surprise_pack"]
+[ext_resource type="Resource" path="res://src/items/drawback.tres" id="drawback"]
+[ext_resource type="Resource" path="res://src/items/hint.tres" id="hint"]
+[ext_resource type="Resource" path="res://src/items/spyglass.tres" id="spyglass"]
+[ext_resource type="Resource" path="res://src/items/smelly_cheese.tres" id="smelly_cheese"]
+[ext_resource type="Resource" path="res://src/items/lucky_coin.tres" id="lucky_coin"]
 
 [resource]
 script = ExtResource("stock")
-always = Array[ExtResource("item")]([ExtResource("surprise_pack")])
+always = Array[ExtResource("item")]([ExtResource("surprise_pack"), ExtResource("drawback"), ExtResource("hint"), ExtResource("spyglass"), ExtResource("smelly_cheese"), ExtResource("lucky_coin")])

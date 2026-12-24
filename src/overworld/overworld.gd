@@ -99,8 +99,9 @@ func _on_battle_requested(choice: DialogueChoice) -> void:
 
 
 func _on_battle_finished(player_won: bool, battle: ChessBattle, choice: DialogueChoice) -> void:
+	var money_factor := battle.money_factor
 	await _close_screen(battle)
-	_map.finish_battle(choice, player_won)
+	_map.finish_battle(choice, player_won, money_factor)
 
 
 func _on_lesson_requested(choice: DialogueChoice) -> void:

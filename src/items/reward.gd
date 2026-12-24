@@ -13,10 +13,11 @@ const ITEM_TEXT: Dialogue = preload("res://src/items/texts/got_item.tres")
 @export_range(0, 100) var cosmetic_chance := 0
 
 
-## Puts the reward into the inventory. Returns the pages that tell the player about it.
-func give(inventory: Inventory, random: RandomNumberGenerator) -> Array[String]:
+## Puts the reward into the inventory, with money_factor times the coins. Returns the pages that
+## tell the player about it.
+func give(inventory: Inventory, random: RandomNumberGenerator, money_factor := 1) -> Array[String]:
 	var pages: Array[String] = []
-	var money := random.randi_range(min_money, max_money)
+	var money := random.randi_range(min_money, max_money) * money_factor
 	if money > 0:
 		inventory.money += money
 		pages.append_array(MONEY_TEXT.filled({"money": money}).pages)

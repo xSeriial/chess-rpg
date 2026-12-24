@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3]
+
+[ext_resource type="Script" path="res://src/items/battle_item.gd" id="item"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue.gd" id="dialogue"]
+
+[sub_resource type="Resource" id="Used"]
+script = ExtResource("dialogue")
+pages = Array[String](["If you win this game, you get twice the coins!"])
+
+[sub_resource type="Resource" id="Useless"]
+script = ExtResource("dialogue")
+pages = Array[String](["One lucky coin is enough for this game."])
+
+[resource]
+script = ExtResource("item")
+effect = 4
+used = SubResource("Used")
+useless = SubResource("Useless")
+name = "LUCKY COIN"
+type = "BATTLE ITEM"
+description = "A win gives double coins."
+price = 80

@@ -20,7 +20,7 @@ This is the most important requirement: it must look and feel like a GBA RPG.
 - **Teachers:** people around the map who teach openings and strategies. All teachers of openings look the same, so the player knows them at once.
 - **School:** the fixed place to learn mating patterns and other basics.
 - **Puzzles:** challenges that give money or random items.
-- **Shop:** sells surprise packs and three random cosmetics that change every day. Higher rarities cost more. The first shop is in Pawnfield.
+- **Shop:** sells surprise packs, battle items and three random cosmetics that change every day. Higher rarities cost more. The first shop is in Pawnfield.
 
 ## Items
 - **Coins:** won games give a random number of coins, and stronger opponents give more. Each puzzle gives coins once. Losses cost nothing.
@@ -28,8 +28,12 @@ This is the most important requirement: it must look and feel like a GBA RPG.
 - **Surprise packs:** give a random new cosmetic when the player opens them in the bag.
 - **Key items:** open doors and new regions, and are earned at certain points of the story. The first one is the letter of the talent scout, earned with the win against Vera.
 - **Cosmetics:** chess pieces, board styles and clothing accessories in different rarities. They only change the look. Wins and puzzles give one at random, stronger opponents more often. The player never gets one twice and uses them in the bag, one of each kind.
-- **Hints:** give an engine recommendation during a game.
-- **Drawbacks:** can be applied after making a bad move.
+- **Battle items:** help in games, but not in lessons and puzzles. Start opens the menu with them. An item that cannot help is not used up.
+  - **Drawback:** takes back the last move of the player and the answer to it.
+  - **Hint:** the engine shows the best move.
+  - **Spyglass:** shows the biggest threat, which is the best move of the opponent if it were their turn.
+  - **Smelly cheese:** the opponent plays its next move carelessly.
+  - **Lucky coin:** a win gives twice the coins.
 
 ## Chess engine
 The game uses its own engine, written in GDScript on top of the rules in `src/chess/`. It plays the opponents and gives the hints.
@@ -52,6 +56,3 @@ The game uses its own engine, written in GDScript on top of the rules in `src/ch
 
 ## Saving
 The player saves in the start menu, and there is one saved game. Saves of old versions must keep working while the story and the world grow. The rules for this are in [SAVES.md](SAVES.md).
-
-## Open questions
-- What exactly does a drawback do: take back the move, or give the opponent a handicap?

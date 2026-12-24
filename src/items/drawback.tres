@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3]
+
+[ext_resource type="Script" path="res://src/items/battle_item.gd" id="item"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue.gd" id="dialogue"]
+
+[sub_resource type="Resource" id="Used"]
+script = ExtResource("dialogue")
+pages = Array[String](["You take back your last move."])
+
+[sub_resource type="Resource" id="Useless"]
+script = ExtResource("dialogue")
+pages = Array[String](["There is no move to take back."])
+
+[resource]
+script = ExtResource("item")
+effect = 0
+used = SubResource("Used")
+useless = SubResource("Useless")
+name = "DRAWBACK"
+type = "BATTLE ITEM"
+description = "Takes back your last move."
+price = 150

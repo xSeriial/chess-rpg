@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" path="res://assets/pieces/classic.png" id="9"]
 [ext_resource type="Texture2D" path="res://assets/ui/board_markers.png" id="10"]
 [ext_resource type="Texture2D" path="res://assets/ui/text_box.png" id="11"]
+[ext_resource type="PackedScene" path="res://src/ui/battle_bag.tscn" id="12"]
 
 [sub_resource type="Resource" id="won"]
 script = ExtResource("3")
@@ -53,6 +54,24 @@ script = ExtResource("3")
 pages = Array[String](["Do you want to give up?"])
 choices = Array[ExtResource("4")]([SubResource("no"), SubResource("yes")])
 
+[sub_resource type="Resource" id="items"]
+script = ExtResource("4")
+label = "ITEMS"
+
+[sub_resource type="Resource" id="ask_give_up"]
+script = ExtResource("4")
+label = "GIVE UP"
+next = SubResource("give_up")
+
+[sub_resource type="Resource" id="back"]
+script = ExtResource("4")
+label = "BACK"
+
+[sub_resource type="Resource" id="menu"]
+script = ExtResource("3")
+pages = Array[String](["What do you want to do?"])
+choices = Array[ExtResource("4")]([SubResource("items"), SubResource("ask_give_up"), SubResource("back")])
+
 [node name="ChessBattle" type="CanvasLayer"]
 layer = 5
 script = ExtResource("1")
@@ -63,6 +82,7 @@ stalemate = SubResource("stalemate")
 insufficient_material = SubResource("insufficient_material")
 threefold_repetition = SubResource("threefold_repetition")
 fifty_move_rule = SubResource("fifty_move_rule")
+menu = SubResource("menu")
 give_up = SubResource("give_up")
 
 [node name="Background" type="TextureRect" parent="."]
@@ -104,3 +124,6 @@ offset_top = 64.0
 
 [node name="DialogueBox" parent="." instance=ExtResource("5")]
 layer = 6
+
+[node name="BattleBag" parent="." instance=ExtResource("12")]
+layer = 7

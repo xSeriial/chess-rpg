@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3]
+
+[ext_resource type="Script" path="res://src/items/battle_item.gd" id="item"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue.gd" id="dialogue"]
+
+[sub_resource type="Resource" id="Used"]
+script = ExtResource("dialogue")
+pages = Array[String](["What a smell! Your opponent cannot think for one move."])
+
+[sub_resource type="Resource" id="Useless"]
+script = ExtResource("dialogue")
+pages = Array[String](["More cheese would not change anything."])
+
+[resource]
+script = ExtResource("item")
+effect = 3
+used = SubResource("Used")
+useless = SubResource("Useless")
+name = "SMELLY CHEESE"
+type = "BATTLE ITEM"
+description = "Makes your rival careless."
+price = 120

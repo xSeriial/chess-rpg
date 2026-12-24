@@ -81,6 +81,20 @@ func test_games_and_lessons_show_the_cosmetics() -> void:
 		simulate(_overworld.get_node("Fade"), Fade.STEPS * 2, 0.0, true)
 
 
+func test_a_lucky_coin_counts_for_the_win() -> void:
+	var game := DialogueChoice.new()
+	game.opponent = BEGINNER
+	game.reward = Reward.new()
+	game.reward.min_money = 5
+	game.reward.max_money = 5
+	_map.battle_requested.emit(game)
+	simulate(_wipe, WIPE * 2, 0.0, true)
+	_battle().money_factor = 2
+	_battle().finished.emit(true)
+	simulate(_overworld.get_node("Fade"), Fade.STEPS * 2, 0.0, true)
+	assert_eq(_map.inventory.money, 10)
+
+
 func test_a_lesson_covers_the_map_until_it_is_over() -> void:
 	var choice := DialogueChoice.new()
 	choice.lesson = load("res://src/chess/lessons/italian_game.tres")

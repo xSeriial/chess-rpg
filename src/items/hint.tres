@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3]
+
+[ext_resource type="Script" path="res://src/items/battle_item.gd" id="item"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue.gd" id="dialogue"]
+
+[sub_resource type="Resource" id="Useless"]
+script = ExtResource("dialogue")
+pages = Array[String](["You already see the best move."])
+
+[resource]
+script = ExtResource("item")
+effect = 1
+useless = SubResource("Useless")
+status = "BEST MOVE"
+name = "HINT"
+type = "BATTLE ITEM"
+description = "Shows the best move."
+price = 100
