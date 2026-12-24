@@ -6,6 +6,12 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
 	<title>$GODOT_PROJECT_NAME</title>
 	<style>
+		/* tools/build_web.sh puts the font next to the page. */
+		@font-face {
+			font-family: "Press Start 2P";
+			src: url("press_start_2p.ttf");
+		}
+
 		html, body, #canvas {
 			margin: 0;
 			padding: 0;
@@ -15,7 +21,7 @@
 		body {
 			background: #000;
 			color: #f8f8f0;
-			font-family: monospace;
+			font: 16px/2 "Press Start 2P", monospace;
 			overflow: hidden;
 			touch-action: none;
 			user-select: none;
