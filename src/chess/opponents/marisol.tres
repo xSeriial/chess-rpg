@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ChessOpponent" format=3]
+
+[ext_resource type="Script" path="res://src/chess/opponent.gd" id="1"]
+[ext_resource type="Script" path="res://src/chess/opening.gd" id="2"]
+[ext_resource type="Resource" path="res://src/chess/openings/kings_gambit.tres" id="kings_gambit"]
+[ext_resource type="Resource" path="res://src/chess/openings/slav_defence.tres" id="slav_defence"]
+
+[resource]
+script = ExtResource("1")
+depth = 3
+mistake_chance = 2
+carelessness = 15
+min_thinking_msec = 500
+max_thinking_msec = 4000
+weaknesses = Array[ExtResource("2")]([ExtResource("kings_gambit"), ExtResource("slav_defence")])
+weakness_text = "A storm! How did you know?"
