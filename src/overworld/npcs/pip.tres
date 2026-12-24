@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="NpcData" format=3]
+
+[ext_resource type="Script" path="res://src/overworld/npc_data.gd" id="npc"]
+[ext_resource type="Texture2D" path="res://assets/characters/friend.png" id="image"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue.gd" id="dialogue"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue_choice.gd" id="choice"]
+[ext_resource type="Resource" path="res://src/story/pip/play_choice.tres" id="play"]
+[ext_resource type="Resource" path="res://src/story/pip/rules_choice.tres" id="rules"]
+[ext_resource type="Resource" path="res://src/story/pip/later_choice.tres" id="later"]
+
+[sub_resource type="Resource" id="First"]
+script = ExtResource("dialogue")
+pages = Array[String](["PIP: Ready for a game of chess? I will go easy on you!"])
+choices = Array[ExtResource("choice")]([ExtResource("play"), ExtResource("rules"), ExtResource("later")])
+
+[sub_resource type="Resource" id="Later"]
+script = ExtResource("dialogue")
+pages = Array[String](["PIP: I still cannot believe that you beat me! Shall we play again?"])
+choices = Array[ExtResource("choice")]([ExtResource("play"), ExtResource("rules"), ExtResource("later")])
+
+[resource]
+script = ExtResource("npc")
+image = ExtResource("image")
+dialogue = SubResource("First")
+later_dialogue = SubResource("Later")
+later_step = &"beat_pip"
