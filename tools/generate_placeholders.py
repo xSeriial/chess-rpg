@@ -118,6 +118,23 @@ def sign():
     return image
 
 
+def building(columns, rows, label, roof):
+    """The upper half is the roof with a label. The door is in the middle of the bottom row."""
+    width, height = columns * TILE, rows * TILE
+    image = new(width, height, "#c8a078")
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((0, 0, width - 1, height - 1), outline=INK)
+    draw.rectangle((0, 0, width - 1, height // 2 - 1), fill=roof, outline=INK)
+    text(image, ((width - 8 * len(label)) // 2, height // 4 - 4), label, PAPER)
+    door = columns // 2
+    for column in range(1, columns - 1, 2):
+        if column != door:
+            x, y = column * TILE, height - TILE
+            draw.rectangle((x + 3, y - 6, x + 12, y + 5), fill="#5098e0", outline=INK)
+    draw.rectangle((door * TILE + 1, height - TILE, door * TILE + 14, height - 1), fill="#805030", outline=INK)
+    return image
+
+
 def chess_pieces():
     image = new(6 * TILE, 2 * TILE)
     draw = ImageDraw.Draw(image)
@@ -224,6 +241,11 @@ PLACEHOLDERS = {
     "characters/player.png": lambda: character("#d05848"),
     "characters/npc.png": lambda: character("#5868b0"),
     "objects/sign.png": sign,
+    "buildings/player_house.png": lambda: building(5, 4, "HOME", "#d05848"),
+    "buildings/friend_house.png": lambda: building(5, 4, "FRIEND", "#308040"),
+    "buildings/town_house_1.png": lambda: building(5, 4, "HOUSE1", "#5868b0"),
+    "buildings/town_house_2.png": lambda: building(5, 4, "HOUSE2", "#805030"),
+    "buildings/school.png": lambda: building(9, 5, "SCHOOL", "#585870"),
     "pieces/classic.png": chess_pieces,
     "boards/classic.png": chess_board,
     "ui/text_box.png": text_box,

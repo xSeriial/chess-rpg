@@ -12,6 +12,11 @@ Use PNG with a transparent background, few colours and no smoothing.
 | `characters/player.png` | 80x128 | 16x32 frames. Columns: stand, step left, step right, 2 idle frames. Rows: down, up, left, right |
 | `characters/npc.png` | 80x128 | Same as the player |
 | `objects/sign.png` | 16x16 | A sign the player can read |
+| `buildings/player_house.png` | 80x64 | The player's house. See [Buildings](#buildings) |
+| `buildings/friend_house.png` | 80x64 | The best friend's house |
+| `buildings/town_house_1.png` | 80x64 | House in the home town |
+| `buildings/town_house_2.png` | 80x64 | House in the home town |
+| `buildings/school.png` | 144x80 | The school |
 | `pieces/classic.png` | 96x32 | 16x16 pieces: king, queen, rook, bishop, knight, pawn. Rows: white, black |
 | `boards/classic.png` | 32x16 | 16x16 squares: light, dark |
 | `ui/text_box.png` | 24x24 | Frame in 8x8 parts. Corners stay, edges and middle stretch |
@@ -50,13 +55,25 @@ Paint it in Godot with the terrain `water` in the tab "Terrains". The shores are
 ## Idle frames
 All columns after the first 3 of a character sheet are idle frames. They play one after the other while the character stands still, and then it stands again. Any number works, also none: a sheet with 48 pixels in width has no idle animation.
 
+## Buildings
+Every building is one image of its own, so each house can look different. The door is part of the image, in the middle tile of the bottom row.
+
+**Change a building:** overwrite its file. Transparent parts show the ground below.
+
+**Use another size:** the image may have any size, best in whole 16x16 tiles. The bottom left corner stays in place, and the building blocks all cells the image covers. If the door is in another place now, move its node on the map: a `Door`, or a `Sign` without an image when the door is locked. Make sure the building does not cover a path or a person.
+
+**Add a building:**
+1. Add `buildings/<name>.png`, a row in the table above and a placeholder in the generator.
+2. Add a `Sprite2D` with the script `src/overworld/building.gd` directly under the map, above the player in the scene tree, and set its texture. Its position is the bottom left cell.
+3. Put a door on the cell of the painted door, see [Add a door](#add-a-door).
+
 ## Add an NPC
 1. Add `characters/<name>.png` in the layout of the player, a row in the table above and a placeholder in the generator.
 2. Create an `NpcData` resource in `src/overworld/npcs/`. Set its image and dialogue.
 3. Put `src/overworld/npc.tscn` directly under the map and set its data and the way it looks at the start.
 
 ## Add a door
-1. Paint the door tile. Add a `Marker2D` with the script `src/overworld/door.gd` directly under the map, on the cell of the tile.
+1. Paint the door tile, or use the door of a building. Add a `Marker2D` with the script `src/overworld/door.gd` directly under the map, on that cell.
 2. Do the same on the other map.
 3. Set the target map and the name of the target door on both, and the direction the player comes out in.
 
