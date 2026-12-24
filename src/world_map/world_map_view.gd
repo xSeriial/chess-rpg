@@ -34,6 +34,8 @@ func marker_cell() -> Vector2i:
 
 
 func _physics_process(_delta: float) -> void:
+	if not is_visible_in_tree():
+		return
 	_ticks += 1
 	if _ticks % BLINK_TICKS == 0:
 		queue_redraw()

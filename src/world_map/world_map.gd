@@ -22,10 +22,10 @@ func open(map: String, progress: StoryProgress) -> void:
 	show()
 
 
-## Whoever has been to a place knows the ones before too. Old saves remember only the last one.
+## Whoever has been to a place knows the ones before too.
 func _count_known(progress: StoryProgress) -> int:
 	for i in range(places.size() - 1, -1, -1):
-		if places[i].maps.any(progress.has_visited):
+		if places[i].is_visited(progress):
 			return i + 1
 	return 0
 

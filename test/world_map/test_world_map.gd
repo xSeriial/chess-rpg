@@ -108,6 +108,35 @@ func test_everything_up_to_the_furthest_place_is_known() -> void:
 	assert_eq(view._known, _world_map.places.size())
 
 
+func test_old_saves_know_the_places_of_their_story() -> void:
+	var view: WorldMapView = _world_map.get_node("View")
+	for case: Array in [
+		[["beat_vera", "opened_town_gate"], 1],
+		[["opened_town_gate", "beat_bruno"], 2],
+		[["opened_town_gate", "solved_cave_stones"], 2],
+		[["beat_torva", "opened_rookford_gate"], 3],
+		[["opened_rookford_gate", "beat_pip_route_2"], 4],
+		[["opened_rookford_gate", "opened_bay_gate"], 5],
+		[["opened_bay_gate", "beat_pip_route_3"], 6],
+		[["opened_bay_gate", "beat_solveig"], 7],
+	]:
+		var progress := StoryProgress.new()
+		progress.visit("home_town")
+		for step: String in case[0]:
+			progress.complete(step)
+		_world_map.open("home_town", progress)
+		assert_eq(view._known, case[1], str(case[0]))
+
+
+## Otherwise a place would show up too early.
+func test_every_step_belongs_to_one_place() -> void:
+	var seen: Array[StringName] = []
+	for place in _world_map.places:
+		for step in place.steps:
+			assert_does_not_have(seen, step)
+			seen.append(step)
+
+
 func test_the_overworld_remembers_visited_maps() -> void:
 	assert_true(_map().progress.has_visited("route_1"))
 	assert_false(_map().progress.has_visited("rookford"))

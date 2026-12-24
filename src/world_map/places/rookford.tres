@@ -8,3 +8,4 @@ name = "ROOKFORD"
 look = 0
 cells = Array[Vector2i]([Vector2i(5, 7)])
 maps = Array[String](["rookford", "rookford_arena"])
+steps = Array[StringName]([&"beat_marten", &"beat_selma", &"beat_torva", &"opened_rookford_gate"])

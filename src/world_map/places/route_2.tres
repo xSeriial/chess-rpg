@@ -8,3 +8,4 @@ name = "ROUTE 2"
 look = 1
 cells = Array[Vector2i]([Vector2i(6, 7), Vector2i(7, 7), Vector2i(8, 7)])
 maps = Array[String](["route_2"])
+steps = Array[StringName]([&"beat_fenna", &"beat_kaja", &"beat_ole", &"beat_pip_route_2"])
