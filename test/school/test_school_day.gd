@@ -91,7 +91,9 @@ func test_sleeping_starts_the_next_day() -> void:
 	assert_eq(progress.day, 2)
 	simulate(_fade(), Fade.STEPS, 0.0, true)
 	assert_true(_map().can_process())
-	assert_string_contains(_text(), "Day 2")
+	var morning := _map().morning.pages[0]
+	assert_string_contains(morning, "{day}")
+	assert_eq(_text(), morning.replace("{day}", "2"))
 	_close_text()
 	assert_false(progress.is_complete(StoryProgress.CLASS_STEP))
 	assert_false(_talk(), "not tired in the morning")

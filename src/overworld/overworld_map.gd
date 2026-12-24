@@ -16,6 +16,8 @@ const SOLID := "solid"
 
 ## Opens by itself when a new game starts on this map.
 @export var intro: Dialogue
+## Opens when the player wakes up on this map. {day} stands for the number of the day.
+@export var morning: Dialogue
 
 ## Must be set before the map enters the tree if it should outlive the map.
 var progress := StoryProgress.new()
@@ -68,7 +70,8 @@ func finish_battle(choice: DialogueChoice, player_won: bool) -> void:
 
 func wake_up() -> void:
 	var dialogue := Dialogue.new()
-	dialogue.pages = ["Day %d. Time for school!" % progress.day]
+	for page in morning.pages:
+		dialogue.pages.append(page.format({"day": progress.day}))
 	_talk(dialogue)
 
 
