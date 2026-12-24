@@ -29,6 +29,7 @@ This is the most important requirement: it must look and feel like a GBA RPG.
 - **Bag:** in the start menu. It shows the coins and items. Items are files in `src/items/`.
 - **Surprise packs:** give a random new cosmetic when the player opens them in the bag.
 - **Key items:** open doors and new regions, and are earned at certain points of the story. The first one is the letter of the talent scout, earned with the win against Vera.
+- **World map:** a present of the teacher after the win against Vera. In the bag the player puts it on Select, which opens it. Cities are squares and routes are lines, and unknown places are grey. The places are files in `src/world_map/places/`.
 - **Cosmetics:** chess pieces, board styles and clothing accessories in different rarities. They only change the look. Wins and puzzles give one at random, stronger opponents more often. The player never gets one twice and uses them in the bag, one of each kind.
 - **Battle items:** help in games, but not in lessons and puzzles. Start opens the menu with them. An item that cannot help is not used up.
   - **Drawback:** takes back the last move of the player and the answer to it.

@@ -6,7 +6,7 @@
 
 [sub_resource type="Resource" id="Text"]
 script = ExtResource("dialogue")
-pages = Array[String](["SCOUT: You have a rare talent. Your journey starts here!", "Show my letter at the gate in the east of the town.", "Beat the trainers and arenas in every city, and one day you can become champion."])
+pages = Array[String](["SCOUT: You have a rare talent. Your journey starts here!", "Say goodbye to your teacher, who has a present for you.", "Show my letter at the gate in the east of the town.", "Beat the trainers and arenas in every city, and one day you can become champion."])
 
 [resource]
 script = ExtResource("npc")

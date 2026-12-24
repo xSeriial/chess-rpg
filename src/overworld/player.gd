@@ -1,7 +1,7 @@
 class_name Player
 extends Node2D
 ## The player on a map. Walks with the D-pad, runs while B is held and interacts with A.
-## Start asks for the menu.
+## Start asks for the menu, and Select for the item on it.
 
 ## A was pressed while the player faces this cell.
 signal interacted(cell: Vector2i, facing: Vector2i)
@@ -13,6 +13,8 @@ signal stepped(cell: Vector2i)
 signal bumped(cell: Vector2i, facing: Vector2i)
 ## Start was pressed. During a step, this waits until the step is over.
 signal menu_requested
+## Select was pressed. Waits for the end of the step as well.
+signal select_requested
 
 const DIRECTIONS: Dictionary[StringName, Vector2i] = {
 	&"pad_down": Vector2i.DOWN,
@@ -23,14 +25,15 @@ const DIRECTIONS: Dictionary[StringName, Vector2i] = {
 ## Rows of the character sheet from top to bottom.
 const SHEET_ROWS: Array[Vector2i] = [Vector2i.DOWN, Vector2i.UP, Vector2i.LEFT, Vector2i.RIGHT]
 
-## While true, the player stands still and ignores A and Start.
+## While true, the player stands still and ignores the buttons.
 var is_busy := false:
 	set(value):
 		is_busy = value
-		_wants_menu = false
+		_request = &""
 
 var _walker: GridWalker
-var _wants_menu := false
+## The signal to send when the player stands on a tile.
+var _request := &""
 ## Held directions, the newest one first.
 var _held: Array[Vector2i] = []
 
@@ -80,9 +83,10 @@ func _physics_process(_delta: float) -> void:
 	if _walker == null:
 		return
 	var was_on_tile := _walker.is_on_tile()
-	if _wants_menu and was_on_tile:
-		_wants_menu = false
-		menu_requested.emit()
+	if _request and was_on_tile:
+		var request := _request
+		_request = &""
+		emit_signal(request)
 		return
 	var direction := Vector2i.ZERO if is_busy else _read_direction()
 	_walker.tick(direction, Input.is_action_pressed(&"button_b"))
@@ -103,8 +107,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if is_busy or _walker == null:
 		return
 	if Input.is_action_just_pressed_by_event(&"button_start", event):
-		_wants_menu = true
-	elif not _walker.is_on_tile() or _wants_menu:
+		_request = &"menu_requested"
+	elif Input.is_action_just_pressed_by_event(&"button_select", event):
+		_request = &"select_requested"
+	elif not _walker.is_on_tile() or _request:
 		return
 	elif Input.is_action_just_pressed_by_event(&"button_a", event):
 		get_viewport().set_input_as_handled()

@@ -30,6 +30,7 @@ var _is_own_save := false
 @onready var _start_menu: StartMenu = $StartMenu
 @onready var _bag: Bag = $Bag
 @onready var _shop: Shop = $Shop
+@onready var _world_map: WorldMap = $WorldMap
 
 
 func _ready() -> void:
@@ -38,6 +39,7 @@ func _ready() -> void:
 	_start_menu.bag_chosen.connect(_on_bag_chosen)
 	_bag.closed.connect(_start_menu.open)
 	_shop.closed.connect(_continue_map)
+	_world_map.closed.connect(_continue_map)
 	if save:
 		_continue_game()
 	else:
@@ -67,12 +69,14 @@ func _show_map(path: String) -> void:
 	_map.inventory = _inventory
 	_map.door_entered.connect(_on_door_entered)
 	_map.menu_requested.connect(_on_menu_requested)
+	_map.select_requested.connect(_on_select_requested)
 	_map.battle_requested.connect(_on_battle_requested)
 	_map.lesson_requested.connect(_on_lesson_requested)
 	_map.shop_requested.connect(_on_shop_requested)
 	_map.sleep_requested.connect(_on_sleep_requested)
 	_map.save_requested.connect(_save_game)
 	add_child(_map)
+	_progress.visit(_map_name())
 
 
 func _on_door_entered(door: Door) -> void:
@@ -160,6 +164,17 @@ func _on_menu_requested() -> void:
 	_start_menu.open()
 
 
+## The world map is the only item for Select so far.
+func _on_select_requested() -> void:
+	if _inventory.select_item:
+		_map.process_mode = Node.PROCESS_MODE_DISABLED
+		_world_map.open(_map_name(), _progress)
+
+
+func _map_name() -> String:
+	return _map.scene_file_path.get_file().get_basename()
+
+
 func _on_shop_requested(stock: ShopStock) -> void:
 	_map.process_mode = Node.PROCESS_MODE_DISABLED
 	_shop.open(stock.items(_progress.day), _inventory)
@@ -183,7 +198,7 @@ func _on_save_chosen() -> void:
 
 func _save_game() -> void:
 	var new_save := SaveGame.new()
-	new_save.map = _map.scene_file_path.get_file().get_basename()
+	new_save.map = _map_name()
 	new_save.cell = _map.player_cell()
 	new_save.facing = _map.player_facing()
 	new_save.progress = _progress
