@@ -2,8 +2,6 @@ class_name Trainer
 extends Npc
 ## Challenges the player on sight. Whoever did not lose waits for the player to come back.
 
-signal arrived
-
 const SURPRISED_TICKS := 30
 
 ## How many cells the trainer looks ahead. With 0 the trainer waits until the player talks.
@@ -12,8 +10,6 @@ const SURPRISED_TICKS := 30
 ## False after a game, so that the player can go on after a loss.
 var _is_watching := true
 var _surprised_ticks := 0
-var _way := Vector2i.ZERO
-var _walker: GridWalker
 
 @onready var _exclamation: Sprite2D = $Exclamation
 
@@ -41,9 +37,13 @@ func sees(target: Vector2i, progress: StoryProgress, is_blocked: Callable) -> bo
 
 ## Walks up to the player and emits arrived in front of them.
 func approach(target: Vector2i) -> void:
-	_way = target - Player.SHEET_ROWS[start_facing]
-	_walker = GridWalker.new(cell(), func(_cell: Vector2i) -> bool: return false)
-	_walker.facing = Player.SHEET_ROWS[start_facing]
+	var direction := Player.SHEET_ROWS[start_facing]
+	var way: Array[Vector2i] = []
+	var next := cell() + direction
+	while next != target:
+		way.append(next)
+		next += direction
+	walk(way)
 	_surprised_ticks = SURPRISED_TICKS
 	_exclamation.show()
 
@@ -54,18 +54,8 @@ func interact(player_facing: Vector2i, progress: StoryProgress, inventory: Inven
 
 
 func _physics_process(delta: float) -> void:
-	if _walker == null:
-		super(delta)
-		return
 	if _surprised_ticks > 0:
 		_surprised_ticks -= 1
 		return
 	_exclamation.hide()
-	if _walker.is_on_tile() and _walker.cell == _way:
-		_walker = null
-		_sprite.walk(0)
-		arrived.emit()
-		return
-	_walker.tick(_walker.facing, false)
-	_sprite.walk(_walker.stride())
-	position = _walker.pixel_position()
+	super(delta)

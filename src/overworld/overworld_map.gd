@@ -290,3 +290,22 @@ func _on_dialogue_finished() -> void:
 	_after_dialogue = Callable()
 	if action.is_valid():
 		action.call()
+	else:
+		_see_off()
+
+
+## Everyone whose time on this map is over walks to their door.
+func _see_off() -> void:
+	for child in get_children():
+		var npc := child as Npc
+		if npc and npc.wants_to_leave(progress):
+			_player.is_busy = true
+			var door: Door = get_node(NodePath(npc.leave_door))
+			npc.walk(GridPath.find(npc.cell(), door.cell(), _is_blocked_or_player))
+			await npc.arrived
+			npc.leave()
+			_player.is_busy = false
+
+
+func _is_blocked_or_player(cell: Vector2i) -> bool:
+	return cell == _player.cell() or is_blocked(cell)
