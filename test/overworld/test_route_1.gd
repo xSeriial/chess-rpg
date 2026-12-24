@@ -80,6 +80,7 @@ func test_a_trainer_sees_the_player_and_starts_a_game() -> void:
 	assert_eq(_player.cell(), IN_SIGHT, "the player waits")
 	assert_false(exclamation.visible)
 	assert_eq(tilda.cell(), IN_SIGHT + Vector2i.UP)
+	assert_eq(_player.facing(), Vector2i.UP, "face to face")
 	assert_eq(_box._dialogue, tilda.data.dialogue)
 	assert_signal_not_emitted(map, "battle_requested")
 	_close_text()

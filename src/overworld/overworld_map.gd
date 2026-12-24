@@ -170,7 +170,8 @@ func _on_player_stepped(cell: Vector2i) -> void:
 			_player.is_busy = true
 			trainer.approach(cell)
 			await trainer.arrived
-			_talk_to(trainer, -Player.SHEET_ROWS[trainer.start_facing])
+			_player.turn(-Player.SHEET_ROWS[trainer.start_facing])
+			_talk_to(trainer, _player.facing())
 			return
 
 

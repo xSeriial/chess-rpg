@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="NpcData" format=3]
+
+[ext_resource type="Script" path="res://src/overworld/npc_data.gd" id="npc"]
+[ext_resource type="Texture2D" path="res://assets/characters/opening_teacher.png" id="image"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue.gd" id="dialogue"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue_choice.gd" id="choice"]
+[ext_resource type="Resource" path="res://src/chess/lessons/scotch_game.tres" id="scotch_game"]
+[ext_resource type="Resource" path="res://src/chess/lessons/scandinavian_defence.tres" id="scandinavian_defence"]
+
+[sub_resource type="Resource" id="scotch_game_choice"]
+script = ExtResource("choice")
+label = "SCOTCH GAME"
+lesson = ExtResource("scotch_game")
+
+[sub_resource type="Resource" id="scandinavian_defence_choice"]
+script = ExtResource("choice")
+label = "SCANDINAVIAN DEFENCE"
+lesson = ExtResource("scandinavian_defence")
+
+[sub_resource type="Resource" id="later"]
+script = ExtResource("choice")
+label = "NOT NOW"
+
+[sub_resource type="Resource" id="Dialogue"]
+script = ExtResource("dialogue")
+pages = Array[String](["Do you want to challenge Torva? Then open the centre early! I teach an opening for each colour.", "Which one do you want to learn?"])
+choices = Array[ExtResource("choice")]([SubResource("scotch_game_choice"), SubResource("scandinavian_defence_choice"), SubResource("later")])
+
+[resource]
+script = ExtResource("npc")
+image = ExtResource("image")
+dialogue = SubResource("Dialogue")

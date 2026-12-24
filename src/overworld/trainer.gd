@@ -6,8 +6,8 @@ signal arrived
 
 const SURPRISED_TICKS := 30
 
-## How many cells the trainer looks ahead.
-@export_range(1, 8) var sight := 4
+## How many cells the trainer looks ahead. With 0 the trainer waits until the player talks.
+@export_range(0, 8) var sight := 4
 
 ## False after a game, so that the player can go on after a loss.
 var _is_watching := true

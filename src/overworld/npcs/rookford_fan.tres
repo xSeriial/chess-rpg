@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="NpcData" format=3]
+
+[ext_resource type="Script" path="res://src/overworld/npc_data.gd" id="npc"]
+[ext_resource type="Texture2D" path="res://assets/characters/npc.png" id="image"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue.gd" id="dialogue"]
+
+[sub_resource type="Resource" id="Text"]
+script = ExtResource("dialogue")
+pages = Array[String](["I watch every game in the arena. Torva never loses, except in open positions!"])
+
+[resource]
+script = ExtResource("npc")
+image = ExtResource("image")
+dialogue = SubResource("Text")

@@ -13,7 +13,7 @@ pages = Array[String](["JUNA: Stop! Only good players may go on from here. Show 
 
 [sub_resource type="Resource" id="Later"]
 script = ExtResource("dialogue")
-pages = Array[String](["JUNA: The next city has an arena. Its leader is really strong!"])
+pages = Array[String](["JUNA: Rookford is just ahead, and it has an arena. Its leader is really strong!"])
 
 [sub_resource type="Resource" id="Won"]
 script = ExtResource("dialogue")
