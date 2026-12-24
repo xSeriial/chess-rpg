@@ -17,7 +17,7 @@ pages = Array[String](["PIP: What a game! You are still one step ahead of me.", 
 
 [sub_resource type="Resource" id="NotWon"]
 script = ExtResource("dialogue")
-pages = Array[String](["PIP: I won! I really won! Do not worry, you get another try."])
+pages = Array[String](["PIP: You did not beat me this time! Do not worry, you get another try."])
 
 [sub_resource type="Resource" id="Challenge"]
 script = ExtResource("choice")

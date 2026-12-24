@@ -300,6 +300,9 @@ func _see_off() -> void:
 		var npc := child as Npc
 		if npc and npc.wants_to_leave(progress):
 			_player.is_busy = true
+			if _companion:
+				# It may be in the way.
+				_companion.hide_behind_player()
 			var door: Door = get_node(NodePath(npc.leave_door))
 			npc.walk(GridPath.find(npc.cell(), door.cell(), _is_blocked_or_player))
 			await npc.arrived

@@ -79,4 +79,4 @@ func interact(player_facing: Vector2i, progress: StoryProgress, _inventory: Inve
 
 
 func _has_to_leave(progress: StoryProgress) -> bool:
-	return leave_step and progress.is_complete(leave_step)
+	return not leave_step.is_empty() and progress.is_complete(leave_step)

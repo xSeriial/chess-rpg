@@ -1775,8 +1775,8 @@ msgstr "PIP: Was für eine Partie! Du bist mir immer noch einen Schritt voraus."
 msgid "I am going home to warm up. Visit me when you want a real game!"
 msgstr "Ich gehe nach Hause und wärme mich auf. Besuch mich, wenn du eine echte Partie willst!"
 
-msgid "PIP: I won! I really won! Do not worry, you get another try."
-msgstr "PIP: Gewonnen! Ich habe wirklich gewonnen! Keine Sorge, du darfst es noch mal versuchen."
+msgid "PIP: You did not beat me this time! Do not worry, you get another try."
+msgstr "PIP: Diesmal hast du mich nicht geschlagen! Keine Sorge, du darfst es noch mal versuchen."
 
 msgid "PIP: Come in, it is warm here! Shall we play a real game?"
 msgstr "PIP: Komm rein, hier ist es warm! Spielen wir eine echte Partie?"
