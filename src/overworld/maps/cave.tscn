@@ -1,0 +1,215 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://src/overworld/overworld_map.gd" id="map"]
+[ext_resource type="TileSet" path="res://src/overworld/tiles.tres" id="tiles"]
+[ext_resource type="PackedScene" path="res://src/overworld/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://src/dialogue/dialogue_box.tscn" id="box"]
+[ext_resource type="Script" path="res://src/overworld/door.gd" id="door"]
+[ext_resource type="PackedScene" path="res://src/overworld/sign.tscn" id="sign"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue.gd" id="dialogue"]
+[ext_resource type="Resource" path="res://src/overworld/npcs/dog.tres" id="dog"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue_choice.gd" id="choice"]
+[ext_resource type="Script" path="res://src/items/reward.gd" id="reward"]
+[ext_resource type="Resource" path="res://src/chess/puzzles/cave.tres" id="puzzle"]
+[ext_resource type="Script" path="res://src/overworld/stone_puzzle.gd" id="stone_puzzle"]
+[ext_resource type="Script" path="res://src/overworld/plate.gd" id="plate"]
+[ext_resource type="Texture2D" path="res://assets/objects/plate.png" id="plate_image"]
+[ext_resource type="PackedScene" path="res://src/overworld/boulder.tscn" id="boulder"]
+[ext_resource type="PackedScene" path="res://src/overworld/gate.tscn" id="gate"]
+[ext_resource type="PackedScene" path="res://src/overworld/statue.tscn" id="statue"]
+[ext_resource type="PackedScene" path="res://src/overworld/puzzle_board.tscn" id="puzzle_board"]
+[ext_resource type="PackedScene" path="res://src/overworld/lost_dog.tscn" id="lost_dog"]
+
+[sub_resource type="Resource" id="Gate1"]
+script = ExtResource("dialogue")
+pages = Array[String](["The gate has no lock. Three plates on the floor are as big as the stones."])
+
+[sub_resource type="Resource" id="Gate2"]
+script = ExtResource("dialogue")
+pages = Array[String](["The gate has no lock. The statue next to it seems to watch you."])
+
+[sub_resource type="Resource" id="Gate3"]
+script = ExtResource("dialogue")
+pages = Array[String](["The gate has no lock. There is a chess board next to it."])
+
+[sub_resource type="Resource" id="Hint"]
+script = ExtResource("dialogue")
+pages = Array[String](["Stuck? Leave the cave, and the stones go back to their places."])
+
+[sub_resource type="Resource" id="StonesSolved"]
+script = ExtResource("dialogue")
+pages = Array[String](["Click! All three plates are down. The gate opens!"])
+
+[sub_resource type="Resource" id="Wrong"]
+script = ExtResource("dialogue")
+pages = Array[String](["Wrong. The statue says nothing more."])
+
+[sub_resource type="Resource" id="RiddleSolved"]
+script = ExtResource("dialogue")
+pages = Array[String](["Right! You think well. The gate opens!"])
+
+[sub_resource type="Resource" id="Silent"]
+script = ExtResource("dialogue")
+pages = Array[String](["The statue is silent, but it seems to smile."])
+
+[sub_resource type="Resource" id="PuzzleSolved"]
+script = ExtResource("dialogue")
+pages = Array[String](["You have already solved this puzzle."])
+
+[sub_resource type="Resource" id="Hole"]
+script = ExtResource("choice")
+label = "A HOLE"
+next = SubResource("RiddleSolved")
+win_step = &"solved_cave_riddles"
+
+[sub_resource type="Resource" id="Hill"]
+script = ExtResource("choice")
+label = "A HILL"
+next = SubResource("Wrong")
+
+[sub_resource type="Resource" id="Candle"]
+script = ExtResource("choice")
+label = "A CANDLE"
+next = SubResource("Wrong")
+
+[sub_resource type="Resource" id="Riddle2"]
+script = ExtResource("dialogue")
+pages = Array[String](["Right! And what am I now?", "The more you take from me, the bigger I get."])
+choices = Array[ExtResource("choice")]([SubResource("Hill"), SubResource("Candle"), SubResource("Hole")])
+
+[sub_resource type="Resource" id="Road"]
+script = ExtResource("choice")
+label = "A ROAD"
+next = SubResource("Riddle2")
+
+[sub_resource type="Resource" id="River"]
+script = ExtResource("choice")
+label = "A RIVER"
+next = SubResource("Wrong")
+
+[sub_resource type="Resource" id="Wind"]
+script = ExtResource("choice")
+label = "THE WIND"
+next = SubResource("Wrong")
+
+[sub_resource type="Resource" id="Riddle1"]
+script = ExtResource("dialogue")
+pages = Array[String](["The statue speaks: What am I?", "I cross cities and hills, but I never move."])
+choices = Array[ExtResource("choice")]([SubResource("River"), SubResource("Road"), SubResource("Wind")])
+
+[sub_resource type="Resource" id="Reward"]
+script = ExtResource("reward")
+min_money = 50
+max_money = 150
+cosmetic_chance = 25
+
+[sub_resource type="Resource" id="PuzzleYes"]
+script = ExtResource("choice")
+label = "YES"
+lesson = ExtResource("puzzle")
+win_step = &"solved_cave_chess"
+reward = SubResource("Reward")
+
+[sub_resource type="Resource" id="PuzzleNo"]
+script = ExtResource("choice")
+label = "NO"
+
+[sub_resource type="Resource" id="Puzzle"]
+script = ExtResource("dialogue")
+pages = Array[String](["A chess board with a puzzle on it. Do you want to try?"])
+choices = Array[ExtResource("choice")]([SubResource("PuzzleYes"), SubResource("PuzzleNo")])
+
+[node name="Cave" type="Node2D"]
+script = ExtResource("map")
+
+[node name="Ground" type="TileMapLayer" parent="."]
+z_index = -2
+tile_map_data = PackedByteArray("AAAAAAAACAABAAAAAAABAAAACAAAAAAAAAACAAAACAAAAAAAAAADAAAACAAAAAAAAAAEAAAACAAAAAAAAAAFAAAACAAAAAAAAAAGAAAACAAAAAAAAAAHAAAACAAAAAAAAAAIAAAACAAAAAAAAAAJAAAACAABAAAAAAAKAAAACAAAAAAAAAAAAAEACAAAAAAAAAABAAEACAAAAAAAAAACAAEACAAAAAAAAAADAAEACAAAAAAAAAAEAAEACAAAAAAAAAAFAAEACAAAAAAAAAAGAAEACAAAAAAAAAAHAAEACAABAAAAAAAIAAEACAAAAAAAAAAJAAEACAAAAAAAAAAKAAEACAAAAAAAAAAAAAIACAAAAAAAAAABAAIACAAAAAAAAAACAAIACAAAAAAAAAADAAIACAAAAAAAAAAEAAIACAAAAAAAAAAFAAIACAABAAAAAAAGAAIACAAAAAAAAAAHAAIACAAAAAAAAAAIAAIACAAAAAAAAAAJAAIACAAAAAAAAAAKAAIACAAAAAAAAAAAAAMACAAAAAAAAAABAAMACAAAAAAAAAACAAMACAAAAAAAAAADAAMACAABAAAAAAAEAAMACAAAAAAAAAAFAAMACAAAAAAAAAAGAAMACAAAAAAAAAAHAAMACAAAAAAAAAAIAAMACAAAAAAAAAAJAAMACAAAAAAAAAAKAAMACAAAAAAAAAAAAAQACAAAAAAAAAABAAQACAABAAAAAAACAAQACAAAAAAAAAADAAQACAAAAAAAAAAEAAQACAAAAAAAAAAFAAQACAAAAAAAAAAGAAQACAAAAAAAAAAHAAQACAAAAAAAAAAIAAQACAAAAAAAAAAJAAQACAAAAAAAAAAKAAQACAABAAAAAAAAAAUACAAAAAAAAAABAAUACAAAAAAAAAACAAUACAAAAAAAAAADAAUACAAAAAAAAAAEAAUACAAAAAAAAAAFAAUACAAAAAAAAAAGAAUACAAAAAAAAAAHAAUACAAAAAAAAAAIAAUACAABAAAAAAAJAAUACAAAAAAAAAAKAAUACAAAAAAAAAAAAAYACAAAAAAAAAABAAYACAAAAAAAAAACAAYACAAAAAAAAAADAAYACAAAAAAAAAAEAAYACAAAAAAAAAAFAAYACAAAAAAAAAAGAAYACAABAAAAAAAHAAYACAAAAAAAAAAIAAYACAAAAAAAAAAJAAYACAAAAAAAAAAKAAYACAAAAAAAAAAAAAcACAAAAAAAAAABAAcACAAAAAAAAAACAAcACAAAAAAAAAADAAcACAAAAAAAAAAEAAcACAABAAAAAAAFAAcACAAAAAAAAAAGAAcACAAAAAAAAAAHAAcACAAAAAAAAAAIAAcACAAAAAAAAAAJAAcACAAAAAAAAAAKAAcACAAAAAAAAAAAAAgACAAAAAAAAAABAAgACAAAAAAAAAACAAgACAABAAAAAAADAAgACAAAAAAAAAAEAAgACAAAAAAAAAAFAAgACAAAAAAAAAAGAAgACAAAAAAAAAAHAAgACAAAAAAAAAAIAAgACAAAAAAAAAAJAAgACAAAAAAAAAAKAAgACAAAAAAAAAAAAAkACAABAAAAAAABAAkACAAAAAAAAAACAAkACAAAAAAAAAADAAkACAAAAAAAAAAEAAkACAAAAAAAAAAFAAkACAAAAAAAAAAGAAkACAAAAAAAAAAHAAkACAAAAAAAAAAIAAkACAAAAAAAAAAJAAkACAABAAAAAAAKAAkACAAAAAAAAAAAAAoACAAAAAAAAAABAAoACAAAAAAAAAACAAoACAAAAAAAAAADAAoACAAAAAAAAAAEAAoACAAAAAAAAAAFAAoACAAAAAAAAAAGAAoACAAAAAAAAAAHAAoACAABAAAAAAAIAAoACAAAAAAAAAAJAAoACAAAAAAAAAAKAAoACAAAAAAAAAAAAAsACAAAAAAAAAABAAsACAAAAAAAAAACAAsACAAAAAAAAAADAAsACAAAAAAAAAAEAAsACAAAAAAAAAAFAAsACAABAAAAAAAGAAsACAAAAAAAAAAHAAsACAAAAAAAAAAIAAsACAAAAAAAAAAJAAsACAAAAAAAAAAKAAsACAAAAAAAAAAAAAwACAAAAAAAAAABAAwACAAAAAAAAAACAAwACAAAAAAAAAADAAwACAABAAAAAAAEAAwACAAAAAAAAAAFAAwACAAAAAAAAAAGAAwACAAAAAAAAAAHAAwACAAAAAAAAAAIAAwACAAAAAAAAAAJAAwACAAAAAAAAAAKAAwACAAAAAAAAAAAAA0ACAAAAAAAAAABAA0ACAABAAAAAAACAA0ACAAAAAAAAAADAA0ACAAAAAAAAAAEAA0ACAAAAAAAAAAFAA0ACAAAAAAAAAAGAA0ACAAAAAAAAAAHAA0ACAAAAAAAAAAIAA0ACAAAAAAAAAAJAA0ACAAAAAAAAAAKAA0ACAABAAAAAAAAAA4ACAAAAAAAAAABAA4ACAAAAAAAAAACAA4ACAAAAAAAAAADAA4ACAAAAAAAAAAEAA4ACAAAAAAAAAAFAA4ACAAAAAAAAAAGAA4ACAAAAAAAAAAHAA4ACAAAAAAAAAAIAA4ACAABAAAAAAAJAA4ACAAAAAAAAAAKAA4ACAAAAAAAAAAAAA8ACAAAAAAAAAABAA8ACAAAAAAAAAACAA8ACAAAAAAAAAADAA8ACAAAAAAAAAAEAA8ACAAAAAAAAAAFAA8ACAAAAAAAAAAGAA8ACAABAAAAAAAHAA8ACAAAAAAAAAAIAA8ACAAAAAAAAAAJAA8ACAAAAAAAAAAKAA8ACAAAAAAAAAAAABAACAAAAAAAAAABABAACAAAAAAAAAACABAACAAAAAAAAAADABAACAAAAAAAAAAEABAACAABAAAAAAAFABAACAAAAAAAAAAGABAACAAAAAAAAAAHABAACAAAAAAAAAAIABAACAAAAAAAAAAJABAACAAAAAAAAAAKABAACAAAAAAAAAAAABEACAAAAAAAAAABABEACAAAAAAAAAACABEACAABAAAAAAADABEACAAAAAAAAAAEABEACAAAAAAAAAAFABEACAAAAAAAAAAGABEACAAAAAAAAAAHABEACAAAAAAAAAAIABEACAAAAAAAAAAJABEACAAAAAAAAAAKABEACAAAAAAAAAAFABIACAAAAAAAAAA=")
+tile_set = ExtResource("tiles")
+
+[node name="Objects" type="TileMapLayer" parent="."]
+z_index = -2
+tile_map_data = PackedByteArray("AAAAAAAACAACAAAAAAABAAAACAACAAAAAAACAAAACAACAAAAAAADAAAACAACAAAAAAAEAAAACAACAAAAAAAFAAAACAACAAAAAAAGAAAACAACAAAAAAAHAAAACAACAAAAAAAIAAAACAACAAAAAAAJAAAACAACAAAAAAAKAAAACAACAAAAAAAAAAEACAACAAAAAAABAAEACAAEAAAAAAAJAAEACAAEAAAAAAAKAAEACAACAAAAAAAAAAIACAACAAAAAAAKAAIACAACAAAAAAAAAAMACAACAAAAAAABAAMACAACAAAAAAACAAMACAACAAAAAAADAAMACAACAAAAAAAEAAMACAACAAAAAAAGAAMACAACAAAAAAAHAAMACAACAAAAAAAIAAMACAACAAAAAAAJAAMACAACAAAAAAAKAAMACAACAAAAAAAAAAQACAACAAAAAAABAAQACAAHAAAAAAAKAAQACAACAAAAAAAAAAUACAACAAAAAAAKAAUACAACAAAAAAAAAAYACAACAAAAAAAJAAYACAAHAAAAAAAKAAYACAACAAAAAAAAAAcACAACAAAAAAABAAcACAACAAAAAAACAAcACAACAAAAAAADAAcACAACAAAAAAAEAAcACAACAAAAAAAGAAcACAACAAAAAAAHAAcACAACAAAAAAAIAAcACAACAAAAAAAJAAcACAACAAAAAAAKAAcACAACAAAAAAAAAAgACAACAAAAAAAKAAgACAACAAAAAAAAAAkACAACAAAAAAAKAAkACAACAAAAAAAAAAoACAACAAAAAAABAAoACAAEAAAAAAAJAAoACAAEAAAAAAAKAAoACAACAAAAAAAAAAsACAACAAAAAAABAAsACAACAAAAAAACAAsACAACAAAAAAADAAsACAACAAAAAAAEAAsACAACAAAAAAAGAAsACAACAAAAAAAHAAsACAACAAAAAAAIAAsACAACAAAAAAAJAAsACAACAAAAAAAKAAsACAACAAAAAAAAAAwACAACAAAAAAABAAwACAADAAAAAAACAAwACAADAAAAAAADAAwACAADAAAAAAAIAAwACAADAAAAAAAKAAwACAACAAAAAAAAAA0ACAACAAAAAAABAA0ACAADAAAAAAAKAA0ACAACAAAAAAAAAA4ACAACAAAAAAACAA4ACAADAAAAAAAGAA4ACAADAAAAAAAIAA4ACAADAAAAAAAKAA4ACAACAAAAAAAAAA8ACAACAAAAAAAIAA8ACAADAAAAAAAKAA8ACAACAAAAAAAAABAACAACAAAAAAAHABAACAADAAAAAAAIABAACAADAAAAAAAKABAACAACAAAAAAAAABEACAACAAAAAAAKABEACAACAAAAAAA=")
+tile_set = ExtResource("tiles")
+
+[node name="Plate1" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(96, 208)
+texture = ExtResource("plate_image")
+centered = false
+script = ExtResource("plate")
+
+[node name="Plate2" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(48, 240)
+texture = ExtResource("plate_image")
+centered = false
+script = ExtResource("plate")
+
+[node name="Plate3" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(128, 272)
+texture = ExtResource("plate_image")
+centered = false
+script = ExtResource("plate")
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector2(80, 272)
+
+[node name="Exit" type="Marker2D" parent="."]
+position = Vector2(80, 288)
+script = ExtResource("door")
+target_map = "res://src/overworld/maps/route_1.tscn"
+target_door = &"CaveDoor"
+exit_facing = 1
+
+[node name="StonePuzzle" type="Node" parent="."]
+script = ExtResource("stone_puzzle")
+solved_step = &"solved_cave_stones"
+solved = SubResource("StonesSolved")
+
+[node name="Boulder1" parent="." instance=ExtResource("boulder")]
+position = Vector2(64, 208)
+
+[node name="Boulder2" parent="." instance=ExtResource("boulder")]
+position = Vector2(128, 208)
+
+[node name="Boulder3" parent="." instance=ExtResource("boulder")]
+position = Vector2(64, 240)
+
+[node name="Gate1" parent="." instance=ExtResource("gate")]
+position = Vector2(80, 176)
+open_step = &"solved_cave_stones"
+closed = SubResource("Gate1")
+
+[node name="Gate2" parent="." instance=ExtResource("gate")]
+position = Vector2(80, 112)
+open_step = &"solved_cave_riddles"
+closed = SubResource("Gate2")
+
+[node name="Gate3" parent="." instance=ExtResource("gate")]
+position = Vector2(80, 48)
+open_step = &"solved_cave_chess"
+closed = SubResource("Gate3")
+
+[node name="Statue" parent="." instance=ExtResource("statue")]
+position = Vector2(48, 144)
+dialogue = SubResource("Riddle1")
+later_dialogue = SubResource("Silent")
+later_step = &"solved_cave_riddles"
+
+[node name="Puzzle" parent="." instance=ExtResource("puzzle_board")]
+position = Vector2(48, 80)
+dialogue = SubResource("Puzzle")
+later_dialogue = SubResource("PuzzleSolved")
+later_step = &"solved_cave_chess"
+
+[node name="HintSign" parent="." instance=ExtResource("sign")]
+position = Vector2(16, 272)
+dialogue = SubResource("Hint")
+
+[node name="LostDog" parent="." instance=ExtResource("lost_dog")]
+position = Vector2(80, 16)
+data = ExtResource("dog")
+
+[node name="DialogueBox" parent="." instance=ExtResource("box")]

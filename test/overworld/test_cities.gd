@@ -7,6 +7,7 @@ const NPCS := "res://src/overworld/npcs/"
 const WAYS := [
 	["home_town", "RouteDoor", "route_1", "TownDoor"],
 	["route_1", "CityDoor", "rookford", "RouteDoor"],
+	["route_1", "CaveDoor", "cave", "Exit"],
 	["rookford", "ArenaDoor", "rookford_arena", "Exit"],
 	["rookford", "Route2Door", "route_2", "CityDoor"],
 	["route_2", "BayDoor", "bishops_bay", "RouteDoor"],

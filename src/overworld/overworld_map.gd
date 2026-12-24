@@ -19,6 +19,7 @@ signal sleep_requested
 signal save_requested
 
 const SOLID := "solid"
+const COMPANION: PackedScene = preload("res://src/overworld/companion.tscn")
 
 ## Opens by itself when a new game starts on this map.
 @export var intro: Dialogue
@@ -34,6 +35,8 @@ var _after_dialogue := Callable()
 ## Set while a teacher asks questions.
 var _quiz: Quiz
 var _random := RandomNumberGenerator.new()
+## Null until the player has rescued the dog.
+var _companion: Companion
 
 @onready var _player: Player = $Player
 @onready var _dialogue_box: DialogueBox = $DialogueBox
@@ -44,6 +47,7 @@ func _ready() -> void:
 	y_sort_enabled = true
 	_player.interacted.connect(_on_player_interacted)
 	_player.stepped.connect(_on_player_stepped)
+	_player.bumped.connect(_on_player_bumped)
 	_player.menu_requested.connect(menu_requested.emit)
 	progress.changed.connect(_show_everyone_present)
 	_show_everyone_present()
@@ -51,20 +55,25 @@ func _ready() -> void:
 	_dress_player()
 	_dialogue_box.chosen.connect(_on_choice_chosen)
 	_dialogue_box.finished.connect(_on_dialogue_finished)
-	_player.enter(Vector2i(_player.position) / GridWalker.TILE_SIZE, is_blocked)
+	for child in get_children():
+		if child is StonePuzzle:
+			(child as StonePuzzle).restore(progress)
+	_enter(Vector2i(_player.position) / GridWalker.TILE_SIZE, Vector2i.DOWN)
+	progress.changed.connect(_show_companion)
+	_show_companion()
 
 
 ## Puts the player in front of a door, as if they just came out of it.
 func leave_door(door_name: StringName) -> void:
 	var door: Door = get_node(NodePath(door_name))
 	var direction := door.exit_direction()
-	_player.enter(door.cell() + direction, is_blocked, direction)
+	_enter(door.cell() + direction, direction)
 
 
 ## Puts the player back to a saved place. Maps change, so a place that is blocked now is ignored.
 func return_player(cell: Vector2i, facing: Vector2i) -> void:
 	if not is_blocked(cell) and _find_door(cell) == null:
-		_player.enter(cell, is_blocked, facing)
+		_enter(cell, facing)
 
 
 func player_cell() -> Vector2i:
@@ -73,6 +82,26 @@ func player_cell() -> Vector2i:
 
 func player_facing() -> Vector2i:
 	return _player.facing()
+
+
+func _enter(cell: Vector2i, facing: Vector2i) -> void:
+	_player.enter(cell, is_blocked, facing)
+	if _companion:
+		_companion.hide_behind_player()
+
+
+## The dog joins the player at the place where it was found.
+func _show_companion() -> void:
+	if _companion or not progress.is_complete(Companion.RESCUED_STEP):
+		return
+	_companion = COMPANION.instantiate()
+	add_child(_companion)
+	_companion.follow(_player)
+	for child in get_children():
+		var dog := child as LostDog
+		if dog and dog.cell() == _player.cell() + _player.facing():
+			_companion.stand_at(dog.cell())
+			_companion.turn(-_player.facing())
 
 
 func start_intro() -> void:
@@ -168,6 +197,9 @@ func _on_player_stepped(cell: Vector2i) -> void:
 		var trainer := child as Trainer
 		if trainer and trainer.sees(cell, progress, is_blocked):
 			_player.is_busy = true
+			if _companion:
+				# The trainer may need its cell.
+				_companion.hide_behind_player()
 			trainer.approach(cell)
 			await trainer.arrived
 			_player.turn(-Player.SHEET_ROWS[trainer.start_facing])
@@ -175,10 +207,41 @@ func _on_player_stepped(cell: Vector2i) -> void:
 			return
 
 
+func _on_player_bumped(cell: Vector2i, direction: Vector2i) -> void:
+	var boulder := _find_interactable(cell) as Boulder
+	if boulder == null or not _can_push_to(cell + direction):
+		return
+	_player.is_busy = true
+	boulder.slide(direction)
+	await boulder.stopped
+	_player.is_busy = false
+	for child in get_children():
+		var puzzle := child as StonePuzzle
+		if puzzle and puzzle.is_solved():
+			progress.complete(puzzle.solved_step)
+			talk(puzzle.solved)
+
+
+## A boulder must not close the way out. When its puzzle is solved, it stays where it is.
+func _can_push_to(cell: Vector2i) -> bool:
+	for child in get_children():
+		var puzzle := child as StonePuzzle
+		if puzzle and progress.is_complete(puzzle.solved_step):
+			return false
+		var door := child as Door
+		if door and cell in [door.cell(), door.cell() + door.exit_direction()]:
+			return false
+	return not is_blocked(cell)
+
+
 func _on_player_interacted(cell: Vector2i, facing: Vector2i) -> void:
 	var interactable := _find_interactable(cell)
 	if interactable:
 		_talk_to(interactable, facing)
+		return
+	if _companion and _companion.visible and _companion.cell() == cell:
+		_companion.turn(-facing)
+		talk(_companion.dialogue)
 		return
 	var door := _find_door(cell)
 	if door and door.is_locked(progress) and door.locked_dialogue:
@@ -217,6 +280,8 @@ func _on_choice_chosen(choice: DialogueChoice) -> void:
 		_after_dialogue = sleep_requested.emit
 	elif choice.is_save:
 		_after_dialogue = save_requested.emit
+	elif choice.win_step:
+		progress.complete(choice.win_step)
 
 
 func _on_dialogue_finished() -> void:

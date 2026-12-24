@@ -5,8 +5,12 @@ extends Node2D
 
 ## A was pressed while the player faces this cell.
 signal interacted(cell: Vector2i, facing: Vector2i)
+## A step begins at this cell.
+signal step_started(from: Vector2i)
 ## A step to this cell is over.
 signal stepped(cell: Vector2i)
+## The player walks against this blocked cell.
+signal bumped(cell: Vector2i, facing: Vector2i)
 ## Start was pressed. During a step, this waits until the step is over.
 signal menu_requested
 
@@ -63,6 +67,15 @@ func facing() -> Vector2i:
 	return _walker.facing
 
 
+## How far the next cell is still away during a step.
+func pixels_left() -> int:
+	return _walker.pixels_left()
+
+
+func stride() -> int:
+	return _walker.stride()
+
+
 func _physics_process(_delta: float) -> void:
 	if _walker == null:
 		return
@@ -73,6 +86,8 @@ func _physics_process(_delta: float) -> void:
 		return
 	var direction := Vector2i.ZERO if is_busy else _read_direction()
 	_walker.tick(direction, Input.is_action_pressed(&"button_b"))
+	if was_on_tile and not _walker.is_on_tile():
+		step_started.emit(_walker.cell - _walker.facing)
 	if was_on_tile and _walker.is_on_tile():
 		_sprite.idle()
 	else:
@@ -80,6 +95,8 @@ func _physics_process(_delta: float) -> void:
 	_show_walker()
 	if _walker.is_on_tile() and not was_on_tile:
 		stepped.emit(_walker.cell)
+	elif _walker.is_bumping:
+		bumped.emit(_walker.faced_cell(), _walker.facing)
 
 
 func _unhandled_input(event: InputEvent) -> void:

@@ -72,6 +72,13 @@ def snow_tiles():
     )
 
 
+def cave_tiles():
+    return tile_sheet(
+        ("", "#887868"), ("P", "#80705f"), ("W", "#483c38"), ("R", "#605048"),
+        ("K", "#70c0c8"), ("M", "#688858"), ("L", "#d8d0b0"), ("S", "#584840"),
+    )
+
+
 def arena_tiles():
     return tile_sheet(
         ("", "#e8d8b8"), ("", "#a87850"), ("W", "#706890"), ("B", "#c03848"),
@@ -137,6 +144,25 @@ def character(color):
     return image
 
 
+def dog():
+    """Like a character, but only in the lower half of each frame."""
+    image = new(5 * TILE, 4 * 2 * TILE)
+    draw = ImageDraw.Draw(image)
+    for row, letter in enumerate("DULR"):
+        for frame in range(5):
+            x, y = frame * TILE, row * 2 * TILE + TILE
+            draw.rectangle((x + 2, y + 5, x + 13, y + 13), fill="#c08040", outline=INK)
+            text(image, (x + 4, y + 6), letter, PAPER)
+            # The idle frames wag the tail.
+            tail = x + (7, 7, 7, 5, 9)[frame]
+            draw.rectangle((tail, y + 2, tail + 1, y + 5), fill=INK)
+            if frame != 2:
+                draw.rectangle((x + 3, y + 14, x + 5, y + 15), fill=INK)
+            if frame != 1:
+                draw.rectangle((x + 10, y + 14, x + 12, y + 15), fill=INK)
+    return image
+
+
 def clothes(color, *parts, hidden_from_behind=False):
     """Lies over a character, with the same frames. Each part is a box inside of a frame."""
     image = new(5 * TILE, 4 * 2 * TILE)
@@ -175,6 +201,31 @@ def gate():
     for y in (2, 9):
         draw.rectangle((0, y, 15, y + 4), fill="#805030", outline=INK)
     draw.rectangle((5, 0, 10, 15), fill="#c8a078", outline=INK)
+    return image
+
+
+def boulder():
+    image = new(TILE, TILE)
+    draw = ImageDraw.Draw(image)
+    draw.ellipse((0, 0, 15, 15), fill="#a09088", outline=INK)
+    text(image, (4, 4), "O", INK)
+    return image
+
+
+def plate():
+    image = new(TILE, TILE)
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((1, 1, 14, 14), fill="#e8c040", outline=INK)
+    draw.rectangle((4, 4, 11, 11), outline=INK)
+    return image
+
+
+def statue():
+    image = new(TILE, TILE)
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((1, 11, 14, 15), fill="#707888", outline=INK)
+    draw.rectangle((3, 0, 12, 11), fill="#a8b0c0", outline=INK)
+    text(image, (4, 2), "?", INK)
     return image
 
 
@@ -307,6 +358,7 @@ PLACEHOLDERS = {
     "tiles/rookford.png": rookford_tiles,
     "tiles/bay.png": bay_tiles,
     "tiles/snow.png": snow_tiles,
+    "tiles/cave.png": cave_tiles,
     "tiles/arena.png": arena_tiles,
     "tiles/water.png": water,
     "tiles/wind_grass.png": wind_grass,
@@ -333,6 +385,11 @@ PLACEHOLDERS = {
     "characters/villager.png": lambda: character("#a86848"),
     "characters/snow_player.png": lambda: character("#7088b8"),
     "characters/snow_leader.png": lambda: character("#5828a0"),
+    "characters/nell.png": lambda: character("#e870b0"),
+    "characters/dog.png": dog,
+    "objects/boulder.png": boulder,
+    "objects/plate.png": plate,
+    "objects/statue.png": statue,
     "objects/sign.png": sign,
     "objects/puzzle_board.png": puzzle_board,
     "objects/gate.png": gate,
@@ -355,6 +412,7 @@ PLACEHOLDERS = {
     "buildings/snow_house_1.png": lambda: building(5, 5, "CABIN", "#b8c8d8"),
     "buildings/snow_house_2.png": lambda: building(4, 4, "HUT", "#88a0b8"),
     "buildings/snow_house_3.png": lambda: building(7, 4, "LODGE", "#a8b8c8"),
+    "buildings/cave_entrance.png": lambda: building(3, 3, "CAV", "#605048"),
     "pieces/classic.png": chess_pieces,
     "pieces/marble.png": lambda: chess_pieces("#e0e8f0", "#506078"),
     "pieces/forest.png": lambda: chess_pieces("#d8f0b8", "#184828"),

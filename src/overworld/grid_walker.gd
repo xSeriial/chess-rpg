@@ -12,6 +12,9 @@ const TURN_TICKS := 6
 var cell: Vector2i
 var facing := Vector2i.DOWN
 
+## True if the last tick wanted to go to a blocked tile.
+var is_bumping := false
+
 var _is_blocked: Callable
 var _speed := WALK_SPEED
 var _pixels_left := 0
@@ -28,6 +31,7 @@ func _init(start_cell: Vector2i, is_blocked: Callable) -> void:
 
 ## direction is one of the four Vector2i directions, or zero to stand still.
 func tick(direction: Vector2i, run: bool) -> void:
+	is_bumping = false
 	if _turn_ticks_left > 0:
 		_turn_ticks_left -= 1
 		return
@@ -51,6 +55,11 @@ func is_on_tile() -> bool:
 	return _pixels_left == 0
 
 
+## How far the tile is still away during a step.
+func pixels_left() -> int:
+	return _pixels_left
+
+
 ## 0 stands, 1 steps left and 2 steps right. The feet alternate with every tile.
 func stride() -> int:
 	return _foot if _pixels_left > TILE_SIZE / 2 else 0
@@ -67,6 +76,7 @@ func _begin(direction: Vector2i, run: bool) -> void:
 			_turn_ticks_left = TURN_TICKS
 			return
 	if _is_blocked.call(cell + direction):
+		is_bumping = true
 		return
 	cell += direction
 	_is_walking = true

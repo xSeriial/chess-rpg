@@ -66,7 +66,7 @@ func test_every_puzzle_is_correct() -> void:
 
 func test_every_puzzle_is_on_a_map_and_can_be_reached() -> void:
 	var placed: Array[LessonPlan] = []
-	for map_file: String in ["home_town", "classroom", "chess_club"]:
+	for map_file: String in ["home_town", "classroom", "chess_club", "cave"]:
 		var map: OverworldMap = load(MAPS_DIR + map_file + ".tscn").instantiate()
 		add_child_autofree(map)
 		map.progress.complete(STEP)
@@ -75,6 +75,8 @@ func test_every_puzzle_is_on_a_map_and_can_be_reached() -> void:
 			if board == null or board.dialogue.choices.is_empty():
 				continue
 			var choice := board.dialogue.choices[0]
+			if choice.lesson == null:
+				continue
 			placed.append(choice.lesson)
 			assert_ne(choice.win_step, &"")
 			assert_gt(choice.reward.min_money, 0)
