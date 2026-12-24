@@ -150,6 +150,51 @@ func test_every_trainer_watches_a_free_line_and_gets_stronger() -> void:
 		last = opponent
 
 
+func test_the_friend_challenges_the_player_and_walks_on_after_a_loss() -> void:
+	_load(ROUTE)
+	var pip: Trainer = map.get_node("PipRoute1")
+	watch_signals(map)
+	_player.enter(Vector2i(43, 14), map.is_blocked, Vector2i.RIGHT)
+	Input.action_press(&"pad_right")
+	simulate(_player, 16, 0.0)
+	Input.action_release(&"pad_right")
+	simulate(pip, Trainer.SURPRISED_TICKS + 60, 0.0)
+	_close_text()
+	assert_signal_emitted_with_parameters(map, "battle_requested", [pip.challenge()])
+	map.finish_battle(pip.challenge(), false)
+	_close_text()
+	assert_true(pip.visible, "waits for another game")
+	assert_false(_player.is_busy)
+	map.finish_battle(pip.challenge(), true)
+	_close_text()
+	assert_true(_player.is_busy)
+	var door: Door = map.get_node("CityDoor")
+	for i in 100:
+		simulate(pip, 1, 0.0)
+		if pip.visible:
+			assert_ne(pip.cell(), _player.cell(), "around the player")
+	assert_false(pip.visible)
+	assert_eq(pip.cell(), door.cell())
+	assert_false(_player.is_busy)
+
+	var progress := map.progress
+	map = load(ROUTE).instantiate()
+	map.progress = progress
+	add_child_autofree(map)
+	assert_false((map.get_node("PipRoute1") as Trainer).visible, "gone for good")
+
+
+func test_a_friend_who_cannot_reach_the_door_leaves_anyway() -> void:
+	_load(ROUTE)
+	var pip: Trainer = map.get_node("PipRoute1")
+	_player.enter(Vector2i(45, 14), map.is_blocked, Vector2i.LEFT)
+	map.finish_battle(pip.challenge(), true)
+	_close_text()
+	simulate(pip, 2, 0.0)
+	assert_false(pip.visible)
+	assert_false(_player.is_busy)
+
+
 func test_start_during_the_last_step_opens_no_menu_in_a_challenge() -> void:
 	_load(ROUTE)
 	watch_signals(map)

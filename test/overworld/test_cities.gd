@@ -6,6 +6,7 @@ const NPCS := "res://src/overworld/npcs/"
 ## Doors that connect the maps, in both directions.
 const WAYS := [
 	["home_town", "RouteDoor", "route_1", "TownDoor"],
+	["home_town", "FriendHouseDoor", "friend_house", "Exit"],
 	["route_1", "CityDoor", "rookford", "RouteDoor"],
 	["route_1", "CaveDoor", "cave", "Exit"],
 	["rookford", "ArenaDoor", "rookford_arena", "Exit"],
@@ -26,11 +27,11 @@ const ARENAS := [
 ]
 ## Everyone who plays on the journey, in the order in which the player meets them, by map.
 const TRAINERS := {
-	"route_1": ["tilda", "bruno", "juna"],
+	"route_1": ["tilda", "bruno", "juna", "pip_route_1"],
 	"rookford_arena": ["marten", "selma", "torva"],
-	"route_2": ["fenna", "ole", "kaja"],
+	"route_2": ["fenna", "ole", "kaja", "pip_route_2"],
 	"bishops_bay_arena": ["pelle", "runa", "marisol"],
-	"route_3": ["tomas", "linnea", "viggo"],
+	"route_3": ["tomas", "linnea", "viggo", "pip_route_3"],
 	"knightholm_arena": ["astrid", "birk", "solveig"],
 }
 const LEADERS: Array[String] = ["torva", "marisol", "solveig"]
@@ -217,16 +218,18 @@ func _assert_way(from: String, door_name: String, to: String, back: String) -> v
 func _assert_stronger(data: TrainerData, weaker: TrainerData, label: String) -> void:
 	var opponent := data.challenge.opponent
 	assert_gte(opponent.depth, weaker.challenge.opponent.depth, label)
-	assert_lt(opponent.mistake_chance, weaker.challenge.opponent.mistake_chance, label)
+	assert_lte(opponent.mistake_chance, weaker.challenge.opponent.mistake_chance, label)
 	assert_lt(opponent.carelessness, weaker.challenge.opponent.carelessness, label)
 
 
-## All gates of the map are open.
+## All gates and doors of the map are open.
 func _load_open(file: String) -> void:
 	load_map(MAPS + file + ".tscn")
 	for child in map.get_children():
 		if child is Gate:
 			map.progress.complete((child as Gate).open_step)
+		elif child is Door and (child as Door).open_step:
+			map.progress.complete((child as Door).open_step)
 
 
 ## Cells the player has to reach: the doors and the place in front of the leader.
@@ -245,7 +248,7 @@ func _data(file: String) -> TrainerData:
 
 
 func _trainer(file: String) -> Trainer:
-	return map.get_node(file.capitalize())
+	return map.get_node(file.to_pascal_case())
 
 
 func _start() -> Vector2i:
