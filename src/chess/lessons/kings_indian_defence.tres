@@ -6,5 +6,5 @@
 [resource]
 script = ExtResource("1")
 opening = ExtResource("2")
-comments = Array[String](["White's queen's pawn takes the centre.", "Our knight comes out and stops the pawn on e2 from moving two squares for now.", "White takes more space.", "We make room for our bishop.", "White's knight comes out.", "Our bishop looks through the whole centre.", "White has a big centre now. We let it happen!", "Our pawn stops White's pawns from moving on to e5."])
+comments = Array[String](["White's queen's pawn takes the centre.", "Our knight comes out and stops the pawn on e2 from moving two squares for now.", "White takes more space.", "We make room for our bishop.", "White's knight comes out.", "Our bishop looks through the whole centre.", "White has a big centre now. We let it happen!", "Our pawn guards e5 against White's pawns."])
 tip = "Castle, and then attack the centre with your pawn to e5."
