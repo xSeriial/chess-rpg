@@ -1651,3 +1651,78 @@ msgstr "¡Eso es todo! ¿Empezamos?"
 
 msgid "HOW DO PIECES MOVE?"
 msgstr "¿CÓMO SE MUEVEN LAS PIEZAS?"
+
+msgid "NELL: Listen! Somebody is barking in this cave!"
+msgstr "NELL: ¡Escucha! ¡Alguien ladra en esta cueva!"
+
+msgid "I am not strong enough for the stones in there. Can you help the poor dog?"
+msgstr "No tengo fuerza para mover las piedras de ahí dentro. ¿Puedes ayudar al pobre perro?"
+
+msgid "NELL: You did it! Look at that tail. The dog wants to stay with you!"
+msgstr "NELL: ¡Lo has conseguido! Mira cómo mueve la cola. ¡El perro quiere quedarse contigo!"
+
+msgid "The gate has no lock. Three plates on the floor are as big as the stones."
+msgstr "La puerta no tiene cerradura. Tres placas del suelo son tan grandes como las piedras."
+
+msgid "The gate has no lock. The statue next to it seems to watch you."
+msgstr "La puerta no tiene cerradura. La estatua de al lado parece mirarte."
+
+msgid "The gate has no lock. There is a chess board next to it."
+msgstr "La puerta no tiene cerradura. Al lado hay un tablero de ajedrez."
+
+msgid "A heavy stone. You can push it, but not pull it."
+msgstr "Una piedra pesada. Puedes empujarla, pero no tirar de ella."
+
+msgid "Stuck? Leave the cave, and the stones go back to their places."
+msgstr "¿No puedes seguir? Sal de la cueva y las piedras volverán a su sitio."
+
+msgid "Click! All three plates are down. The gate opens!"
+msgstr "¡Clic! Las tres placas han bajado. ¡La puerta se abre!"
+
+msgid "The statue speaks: What am I?"
+msgstr "La estatua habla: ¿Qué soy?"
+
+msgid "I cross cities and hills, but I never move."
+msgstr "Cruzo ciudades y montes, pero nunca me muevo."
+
+msgid "A ROAD"
+msgstr "UN CAMINO"
+
+msgid "A RIVER"
+msgstr "UN RÍO"
+
+msgid "THE WIND"
+msgstr "EL VIENTO"
+
+msgid "Right! And what am I now?"
+msgstr "¡Correcto! ¿Y qué soy ahora?"
+
+msgid "The more you take from me, the bigger I get."
+msgstr "Cuanto más me quitas, más grande soy."
+
+msgid "A HOLE"
+msgstr "UN AGUJERO"
+
+msgid "A HILL"
+msgstr "UNA COLINA"
+
+msgid "A CANDLE"
+msgstr "UNA VELA"
+
+msgid "Wrong. The statue says nothing more."
+msgstr "Incorrecto. La estatua no dice nada más."
+
+msgid "Right! You think well. The gate opens!"
+msgstr "¡Correcto! Piensas bien. ¡La puerta se abre!"
+
+msgid "The statue is silent, but it seems to smile."
+msgstr "La estatua calla, pero parece sonreír."
+
+msgid "The dog jumps for joy and licks your hand!"
+msgstr "¡El perro salta de alegría y te lame la mano!"
+
+msgid "It will not leave your side any more. You have a new friend!"
+msgstr "Ya no se separa de ti. ¡Tienes un nuevo amigo!"
+
+msgid "WOOF! The dog wags its tail."
+msgstr "¡GUAU! El perro mueve la cola."

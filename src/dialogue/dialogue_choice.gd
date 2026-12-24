@@ -13,7 +13,8 @@ extends Resource
 @export var won: Dialogue
 ## Said back on the map after a loss, a draw or giving up.
 @export var not_won: Dialogue
-## The step of the story that a win or a complete lesson or puzzle completes.
+## The step of the story that a win or a complete lesson or puzzle completes. Without any of them,
+## picking this choice completes it.
 @export var win_step: StringName
 ## The step of the story that any end of the game completes.
 @export var played_step: StringName

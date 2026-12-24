@@ -21,6 +21,7 @@ This is the most important requirement: it must look and feel like a GBA RPG.
 - **Teachers:** people around the map who teach openings and strategies. All teachers of openings look the same, so the player knows them at once.
 - **School:** the fixed place to learn mating patterns and other basics.
 - **Puzzles:** challenges that give money or random items.
+- **Side missions:** optional tasks away from the story. In a cave on Route 1 the player pushes stones, answers riddles and solves a chess puzzle to rescue a dog. It walks behind the player from then on.
 - **Shop:** sells surprise packs, battle items and three random cosmetics that change every day. Higher rarities cost more. The first shop is in Pawnfield.
 
 ## Items

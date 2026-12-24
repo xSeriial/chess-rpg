@@ -1651,3 +1651,78 @@ msgstr "Das ist alles! Kann es losgehen?"
 
 msgid "HOW DO PIECES MOVE?"
 msgstr "WIE ZIEHEN DIE FIGUREN?"
+
+msgid "NELL: Listen! Somebody is barking in this cave!"
+msgstr "NELL: Hör mal! In dieser Höhle bellt jemand!"
+
+msgid "I am not strong enough for the stones in there. Can you help the poor dog?"
+msgstr "Für die Steine darin habe ich nicht genug Kraft. Kannst du dem armen Hund helfen?"
+
+msgid "NELL: You did it! Look at that tail. The dog wants to stay with you!"
+msgstr "NELL: Du hast es geschafft! Sieh nur, wie er wedelt. Der Hund will bei dir bleiben!"
+
+msgid "The gate has no lock. Three plates on the floor are as big as the stones."
+msgstr "Das Tor hat kein Schloss. Drei Platten am Boden sind so groß wie die Steine."
+
+msgid "The gate has no lock. The statue next to it seems to watch you."
+msgstr "Das Tor hat kein Schloss. Die Statue daneben scheint dich anzusehen."
+
+msgid "The gate has no lock. There is a chess board next to it."
+msgstr "Das Tor hat kein Schloss. Daneben steht ein Schachbrett."
+
+msgid "A heavy stone. You can push it, but not pull it."
+msgstr "Ein schwerer Stein. Du kannst ihn schieben, aber nicht ziehen."
+
+msgid "Stuck? Leave the cave, and the stones go back to their places."
+msgstr "Kommst du nicht weiter? Verlass die Höhle, und die Steine liegen wieder an ihrem Platz."
+
+msgid "Click! All three plates are down. The gate opens!"
+msgstr "Klick! Alle drei Platten sind unten. Das Tor öffnet sich!"
+
+msgid "The statue speaks: What am I?"
+msgstr "Die Statue spricht: Was bin ich?"
+
+msgid "I cross cities and hills, but I never move."
+msgstr "Ich führe über Berg und Tal, aber ich gehe nie."
+
+msgid "A ROAD"
+msgstr "EINE STRASSE"
+
+msgid "A RIVER"
+msgstr "EIN FLUSS"
+
+msgid "THE WIND"
+msgstr "DER WIND"
+
+msgid "Right! And what am I now?"
+msgstr "Richtig! Und was bin ich jetzt?"
+
+msgid "The more you take from me, the bigger I get."
+msgstr "Nimmst du etwas von mir weg, werde ich größer."
+
+msgid "A HOLE"
+msgstr "EIN LOCH"
+
+msgid "A HILL"
+msgstr "EIN HÜGEL"
+
+msgid "A CANDLE"
+msgstr "EINE KERZE"
+
+msgid "Wrong. The statue says nothing more."
+msgstr "Falsch. Die Statue sagt nichts mehr."
+
+msgid "Right! You think well. The gate opens!"
+msgstr "Richtig! Du denkst gut. Das Tor öffnet sich!"
+
+msgid "The statue is silent, but it seems to smile."
+msgstr "Die Statue schweigt, aber sie scheint zu lächeln."
+
+msgid "The dog jumps for joy and licks your hand!"
+msgstr "Der Hund springt vor Freude und leckt dir die Hand!"
+
+msgid "It will not leave your side any more. You have a new friend!"
+msgstr "Er weicht dir nicht mehr von der Seite. Du hast einen neuen Freund!"
+
+msgid "WOOF! The dog wags its tail."
+msgstr "WUFF! Der Hund wedelt mit dem Schwanz."
