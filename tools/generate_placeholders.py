@@ -118,6 +118,15 @@ def sign():
     return image
 
 
+def puzzle_board():
+    image = new(TILE, TILE)
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((0, 2, 15, 13), fill="#805030", outline=INK)
+    draw.rectangle((2, 4, 13, 11), fill="#e8d8a8")
+    text(image, (4, 4), "?", INK)
+    return image
+
+
 def building(columns, rows, label, roof):
     """The upper half is the roof with a label. The door is in the middle of the bottom row."""
     width, height = columns * TILE, rows * TILE
@@ -248,6 +257,7 @@ PLACEHOLDERS = {
     "characters/opening_teacher.png": lambda: character("#208888"),
     "characters/coach.png": lambda: character("#c06028"),
     "objects/sign.png": sign,
+    "objects/puzzle_board.png": puzzle_board,
     "buildings/player_house.png": lambda: building(5, 4, "HOME", "#d05848"),
     "buildings/friend_house.png": lambda: building(5, 4, "FRIEND", "#308040"),
     "buildings/town_house_1.png": lambda: building(5, 4, "HOUSE1", "#5868b0"),
