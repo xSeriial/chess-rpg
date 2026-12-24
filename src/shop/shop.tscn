@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://src/ui/item_screen.tscn" id="1"]
+[ext_resource type="Script" path="res://src/shop/shop.gd" id="2"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue.gd" id="3"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue_choice.gd" id="4"]
+
+[sub_resource type="Resource" id="yes"]
+script = ExtResource("4")
+label = "YES"
+
+[sub_resource type="Resource" id="no"]
+script = ExtResource("4")
+label = "NO"
+
+[sub_resource type="Resource" id="question"]
+script = ExtResource("3")
+pages = Array[String](["Buy the {item} for {price} coins?"])
+choices = Array[ExtResource("4")]([SubResource("yes"), SubResource("no")])
+
+[sub_resource type="Resource" id="not_enough"]
+script = ExtResource("3")
+pages = Array[String](["You do not have enough coins."])
+
+[sub_resource type="Resource" id="sold_out"]
+script = ExtResource("3")
+pages = Array[String](["This is sold out."])
+
+[node name="Shop" instance=ExtResource("1")]
+script = ExtResource("2")
+buy_text = "A: BUY"
+sold_out_text = "SOLD"
+question = SubResource("question")
+not_enough = SubResource("not_enough")
+sold_out = SubResource("sold_out")
+money_text = "{money} COINS"
+
+[node name="Title" parent="Header" index="0"]
+text = "SHOP"

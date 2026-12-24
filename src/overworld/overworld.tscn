@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://src/ui/start_menu.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://src/overworld/battle_wipe.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://src/ui/bag.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://src/shop/shop.tscn" id="8"]
 [ext_resource type="Script" path="res://src/dialogue/dialogue.gd" id="5"]
 [ext_resource type="Script" path="res://src/dialogue/dialogue_choice.gd" id="6"]
 
@@ -40,6 +41,8 @@ replace_save = SubResource("replace_save")
 [node name="StartMenu" parent="." instance=ExtResource("3")]
 
 [node name="Bag" parent="." instance=ExtResource("7")]
+
+[node name="Shop" parent="." instance=ExtResource("8")]
 
 [node name="Fade" parent="." instance=ExtResource("2")]
 

@@ -22,8 +22,9 @@ func test_shows_coins_items_and_a_description() -> void:
 	_open()
 	assert_eq(_text("Header/Money"), "1250 COINS")
 	assert_eq(_text("List/Labels"), "SCOUT LETTER".rpad(25) + "x2")
-	var description := Item.find(&"scout_letter").description
-	assert_eq(_text("Description/Text").replace("\n", " "), description)
+	var letter := Item.find(&"scout_letter")
+	assert_eq(_line("Description/Text", 0).strip_edges(), letter.type)
+	assert_eq(_line("Description/Text", 1), letter.description)
 
 
 func test_an_empty_bag_says_so() -> void:
@@ -71,6 +72,28 @@ func test_a_uses_a_cosmetic_and_stops_using_it() -> void:
 	assert_false(clothes.visible)
 
 
+func test_opens_a_surprise_pack() -> void:
+	_map.inventory.add(&"surprise_pack", 2)
+	_open()
+	assert_string_contains(_line("Description/Text", 0), "A: OPEN")
+	_press(&"button_a")
+	var box: DialogueBox = _bag.get_node("DialogueBox")
+	assert_true(box.visible)
+	assert_string_contains(box._pages[0], "You got the")
+	assert_eq(_map.inventory.items().size(), 2, "one pack and one cosmetic")
+	assert_eq(_line("List/Labels", 0), "SURPRISE PACK".rpad(25) + "x1")
+	_press(&"button_b")
+	assert_true(_bag.visible, "the text is still open")
+	_close_text(box)
+
+	for cosmetic in Cosmetic.missing(_map.inventory):
+		_map.inventory.add(cosmetic.id())
+	_press(&"button_a")
+	assert_eq(box._dialogue, _bag.nothing_new)
+	assert_eq(_map.inventory.count(&"surprise_pack"), 1)
+	_close_text(box)
+
+
 func test_covers_the_whole_screen() -> void:
 	for amount in 2:
 		_open()
@@ -109,6 +132,13 @@ func _open() -> void:
 
 func _text(path: NodePath) -> String:
 	return (_bag.get_node(path) as Label).text
+
+
+func _close_text(box: DialogueBox) -> void:
+	for i in 10:
+		if box.visible:
+			_press(&"button_a")
+	assert_false(box.visible)
 
 
 func _line(path: NodePath, line: int) -> String:

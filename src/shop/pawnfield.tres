@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ShopStock" format=3]
+
+[ext_resource type="Script" path="res://src/shop/shop_stock.gd" id="stock"]
+[ext_resource type="Script" path="res://src/items/item.gd" id="item"]
+[ext_resource type="Resource" path="res://src/items/surprise_pack.tres" id="surprise_pack"]
+
+[resource]
+script = ExtResource("stock")
+always = Array[ExtResource("item")]([ExtResource("surprise_pack")])

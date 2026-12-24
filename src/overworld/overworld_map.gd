@@ -11,6 +11,8 @@ signal menu_requested
 signal battle_requested(choice: DialogueChoice)
 ## The player asked for a lesson or puzzle and the dialogue is over.
 signal lesson_requested(choice: DialogueChoice)
+## The player wants to buy something and the dialogue is over.
+signal shop_requested(stock: ShopStock)
 ## The player went to bed and the dialogue is over.
 signal sleep_requested
 ## The player agreed to save and the dialogue is over.
@@ -27,13 +29,8 @@ const SOLID := "solid"
 var progress := StoryProgress.new()
 var inventory := Inventory.new()
 
-## Set when a battle follows the dialogue.
-var _battle_choice: DialogueChoice
-## Set when a lesson or puzzle follows the dialogue.
-var _lesson_choice: DialogueChoice
-## Set when the player goes to bed after the dialogue.
-var _is_sleepy := false
-var _is_saving := false
+## What the player chose to do when the dialogue is over. Empty if there is nothing.
+var _after_dialogue := Callable()
 ## Set while a teacher asks questions.
 var _quiz: Quiz
 var _random := RandomNumberGenerator.new()
@@ -192,28 +189,20 @@ func _on_choice_chosen(choice: DialogueChoice) -> void:
 		_quiz = Quiz.new(choice.classes[_random.randi() % choice.classes.size()], _random)
 		_dialogue_box.open(_quiz.start())
 	elif choice.opponent:
-		_battle_choice = choice
+		_after_dialogue = battle_requested.emit.bind(choice)
 	elif choice.lesson:
-		_lesson_choice = choice
+		_after_dialogue = lesson_requested.emit.bind(choice)
+	elif choice.shop:
+		_after_dialogue = shop_requested.emit.bind(choice.shop)
 	elif choice.is_sleep:
-		_is_sleepy = true
+		_after_dialogue = sleep_requested.emit
 	elif choice.is_save:
-		_is_saving = true
+		_after_dialogue = save_requested.emit
 
 
 func _on_dialogue_finished() -> void:
 	_player.is_busy = false
-	if _battle_choice:
-		var choice := _battle_choice
-		_battle_choice = null
-		battle_requested.emit(choice)
-	elif _lesson_choice:
-		var choice := _lesson_choice
-		_lesson_choice = null
-		lesson_requested.emit(choice)
-	elif _is_sleepy:
-		_is_sleepy = false
-		sleep_requested.emit()
-	elif _is_saving:
-		_is_saving = false
-		save_requested.emit()
+	var action := _after_dialogue
+	_after_dialogue = Callable()
+	if action.is_valid():
+		action.call()
