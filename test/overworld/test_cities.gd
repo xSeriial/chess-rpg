@@ -19,21 +19,13 @@ const ARENAS := [
 	["rookford", "torva", &"rook_badge"],
 	["bishops_bay", "marisol", &"bishop_badge"],
 ]
-## Everyone who plays on the journey, in the order in which the player meets them.
-const TRAINERS: Array[String] = [
-	"tilda",
-	"bruno",
-	"juna",
-	"marten",
-	"selma",
-	"torva",
-	"fenna",
-	"ole",
-	"kaja",
-	"pelle",
-	"runa",
-	"marisol",
-]
+## Everyone who plays on the journey, in the order in which the player meets them, by map.
+const TRAINERS := {
+	"route_1": ["tilda", "bruno", "juna"],
+	"rookford_arena": ["marten", "selma", "torva"],
+	"route_2": ["fenna", "ole", "kaja"],
+	"bishops_bay_arena": ["pelle", "runa", "marisol"],
+}
 const LEADERS: Array[String] = ["torva", "marisol"]
 
 
@@ -114,19 +106,43 @@ func test_trainers_never_block_the_way() -> void:
 			trainer.position = home
 
 
+func test_every_trainer_is_on_the_right_map() -> void:
+	for file: String in TRAINERS:
+		load_map(MAPS + file + ".tscn")
+		var found := map.get_children().filter(func(child: Node) -> bool: return child is Trainer)
+		assert_eq(found.size(), (TRAINERS[file] as Array).size(), file)
+		for trainer_file: String in TRAINERS[file]:
+			assert_eq(_trainer(trainer_file).data, _data(trainer_file))
+
+
 func test_the_opponents_get_stronger() -> void:
-	var last: TrainerData = null
-	for file in TRAINERS:
-		var data: TrainerData = load(NPCS + file + ".tres")
-		assert_eq(data.later_step, data.challenge.win_step, file)
-		assert_eq(data.challenge.win_step, StringName("beat_" + file))
-		assert_gt(data.challenge.opponent.weaknesses.size(), 0, file)
-		# After a leader comes a new route, which starts a bit easier than the arena.
-		if last and last != load(NPCS + LEADERS[0] + ".tres"):
-			_assert_stronger(data, last, file)
-		last = data
+	var last_file := ""
+	for files: Array in TRAINERS.values():
+		for file: String in files:
+			var data := _data(file)
+			assert_eq(data.later_step, data.challenge.win_step, file)
+			assert_eq(data.challenge.win_step, StringName("beat_" + file))
+			assert_gt(data.challenge.opponent.weaknesses.size(), 0, file)
+			# After a leader comes a new route, which starts a bit easier than the arena.
+			if last_file and last_file not in LEADERS:
+				_assert_stronger(data, _data(last_file), file)
+			last_file = file
 	_assert_stronger(_data("fenna"), _data("selma"), "fenna")
 	_assert_stronger(_data("marisol"), _data("torva"), "marisol")
+
+
+func test_the_bay_shop_has_more_cosmetics() -> void:
+	var counts: Array[int] = []
+	for file: String in ["shopkeeper", "bay_shopkeeper"]:
+		var data: NpcData = load(NPCS + file + ".tres")
+		for choice in data.dialogue.choices:
+			if choice.shop:
+				var items := choice.shop.items(1)
+				counts.append(
+					items.filter(func(item: Item) -> bool: return item is Cosmetic).size()
+				)
+	assert_eq(counts.size(), 2)
+	assert_gt(counts[1], counts[0])
 
 
 func test_cities_teach_the_weaknesses_of_their_leader_for_both_colours() -> void:
@@ -150,6 +166,7 @@ func test_leaders_walk_into_these_openings() -> void:
 		for opening in leader.weaknesses:
 			var game := ChessGame.new()
 			var own_side := ChessPiece.opponent(opening.side)
+			assert_false(leader.is_weakened(game, own_side))
 			for text in opening.moves.split(" "):
 				var move := ChessMove.from_uci(text)
 				if game.board.turn == own_side:
