@@ -9,6 +9,7 @@ Use PNG with a transparent background, few colours and no smoothing.
 | `tiles/indoor.png` | 128x16 | 16x16 tiles: floor, rug, wall, window, table, shelf, bed, plant |
 | `tiles/rookford.png` | 128x16 | 16x16 tiles of Rookford: street, plaza, hedge, flowers, lamp, fence, lawn, fountain |
 | `tiles/bay.png` | 128x16 | 16x16 tiles of Bishops Bay: boardwalk, sand, palm, umbrella, crates, rope fence, dune grass, sea |
+| `tiles/snow.png` | 128x16 | 16x16 tiles of the snow: path, snow, fir, ice, rock, snowman, lantern, fence |
 | `tiles/arena.png` | 128x16 | 16x16 tiles: light floor, dark floor, wall, banner, pillar, carpet, trophies, railing |
 | `tiles/water.png` | 256x80 | 4 frames side by side, each a block of 4x5 tiles. See [Water](#water) |
 | `tiles/wind_grass.png` | 64x16 | 4 frames of one grass tile that sways in the wind |
@@ -29,6 +30,10 @@ Use PNG with a transparent background, few colours and no smoothing.
 | `characters/sailor.png` | 80x128 | A trainer. Same as the player |
 | `characters/bay_player.png` | 80x128 | Trainers in the arena of Bishops Bay. Same as the player |
 | `characters/bay_leader.png` | 80x128 | Marisol, the leader in Bishops Bay. Same as the player |
+| `characters/skier.png` | 80x128 | Trainers in the snow. Same as the player |
+| `characters/villager.png` | 80x128 | People of Knightholm. Same as the player |
+| `characters/snow_player.png` | 80x128 | Trainers in the arena of Knightholm. Same as the player |
+| `characters/snow_leader.png` | 80x128 | Solveig, the leader in Knightholm. Same as the player |
 | `characters/arena_player.png` | 80x128 | Trainers in the arena of Rookford. Same as the player |
 | `characters/arena_leader.png` | 80x128 | Torva, the leader of the arena in Rookford. Same as the player |
 | `objects/sign.png` | 16x16 | A sign the player can read |
@@ -49,6 +54,10 @@ Use PNG with a transparent background, few colours and no smoothing.
 | `buildings/bay_house_1.png` | any, now 80x64 | House in Bishops Bay |
 | `buildings/bay_house_2.png` | any, now 64x64 | House in Bishops Bay |
 | `buildings/bay_shop.png` | any, now 96x64 | The shop in Bishops Bay |
+| `buildings/snow_arena.png` | any, now 144x80 | The arena in Knightholm |
+| `buildings/snow_house_1.png` | any, now 80x80 | House in Knightholm |
+| `buildings/snow_house_2.png` | any, now 64x64 | House in Knightholm |
+| `buildings/snow_house_3.png` | any, now 112x64 | House in Knightholm |
 | `pieces/classic.png` | 96x32 | 16x16 pieces: king, queen, rook, bishop, knight, pawn. Rows: white, black |
 | `pieces/marble.png` | 96x32 | Same as the classic pieces |
 | `pieces/forest.png` | 96x32 | Same as the classic pieces |

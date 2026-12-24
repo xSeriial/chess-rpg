@@ -65,6 +65,13 @@ def bay_tiles():
     )
 
 
+def snow_tiles():
+    return tile_sheet(
+        ("P", "#a8b0c0"), ("", "#f0f4f8"), ("F", "#486878"), ("I", "#a8d8f0"),
+        ("O", "#788090"), ("M", "#d0d8e8"), ("L", "#e8a838"), ("X", "#b8d0e0"),
+    )
+
+
 def arena_tiles():
     return tile_sheet(
         ("", "#e8d8b8"), ("", "#a87850"), ("W", "#706890"), ("B", "#c03848"),
@@ -299,6 +306,7 @@ PLACEHOLDERS = {
     "tiles/indoor.png": indoor_tiles,
     "tiles/rookford.png": rookford_tiles,
     "tiles/bay.png": bay_tiles,
+    "tiles/snow.png": snow_tiles,
     "tiles/arena.png": arena_tiles,
     "tiles/water.png": water,
     "tiles/wind_grass.png": wind_grass,
@@ -321,6 +329,10 @@ PLACEHOLDERS = {
     "characters/sailor.png": lambda: character("#304890"),
     "characters/bay_player.png": lambda: character("#30a0a8"),
     "characters/bay_leader.png": lambda: character("#e87848"),
+    "characters/skier.png": lambda: character("#e84878"),
+    "characters/villager.png": lambda: character("#a86848"),
+    "characters/snow_player.png": lambda: character("#7088b8"),
+    "characters/snow_leader.png": lambda: character("#f0f0f8"),
     "objects/sign.png": sign,
     "objects/puzzle_board.png": puzzle_board,
     "objects/gate.png": gate,
@@ -339,6 +351,10 @@ PLACEHOLDERS = {
     "buildings/bay_house_1.png": lambda: building(5, 4, "HUT 1", "#e8a060"),
     "buildings/bay_house_2.png": lambda: building(4, 4, "HUT2", "#50b0a0"),
     "buildings/bay_shop.png": lambda: building(6, 4, "SHOP", "#e86858"),
+    "buildings/snow_arena.png": lambda: building(9, 5, "ARENA", "#7088b8"),
+    "buildings/snow_house_1.png": lambda: building(5, 5, "CABIN", "#b8c8d8"),
+    "buildings/snow_house_2.png": lambda: building(4, 4, "HUT", "#88a0b8"),
+    "buildings/snow_house_3.png": lambda: building(7, 4, "LODGE", "#a8b8c8"),
     "pieces/classic.png": chess_pieces,
     "pieces/marble.png": lambda: chess_pieces("#e0e8f0", "#506078"),
     "pieces/forest.png": lambda: chess_pieces("#d8f0b8", "#184828"),
