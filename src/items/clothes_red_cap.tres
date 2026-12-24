@@ -10,3 +10,4 @@ rarity = 0
 picture = ExtResource("picture")
 name = "RED CAP"
 description = "Keeps the sun away."
+price = 200

@@ -10,3 +10,4 @@ rarity = 2
 picture = ExtResource("picture")
 name = "CANDY BOARD"
 description = "Please do not lick it."
+price = 1200

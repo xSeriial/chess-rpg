@@ -10,3 +10,4 @@ rarity = 0
 picture = ExtResource("picture")
 name = "SCARF"
 description = "Warm and soft."
+price = 200

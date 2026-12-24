@@ -10,3 +10,4 @@ rarity = 2
 picture = ExtResource("picture")
 name = "FIRE AND ICE PIECES"
 description = "Never let them touch!"
+price = 1200

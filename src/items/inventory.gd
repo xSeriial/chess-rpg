@@ -16,8 +16,11 @@ var _counts: Dictionary[StringName, int] = {}
 var _used: Dictionary[Cosmetic.Kind, Cosmetic] = {}
 
 
+## A negative amount takes items away.
 func add(item: StringName, amount := 1) -> void:
 	_counts[item] = clampi(count(item) + amount, 0, MAX_COUNT)
+	if _counts[item] == 0:
+		_counts.erase(item)
 
 
 func count(item: StringName) -> int:

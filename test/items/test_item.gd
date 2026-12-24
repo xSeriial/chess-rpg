@@ -11,8 +11,8 @@ func test_every_item_fits_into_the_bag() -> void:
 		assert_not_null(item, file)
 		assert_eq(item.id(), StringName(file.get_basename()))
 		assert_between(item.name.length(), 1, 20, file)
-		assert_between(TextPager.paginate([item.description]).size(), 1, 1, file)
-		assert_ne(item.description, "", file)
+		assert_between(item.type_text().length(), 1, 18, file)
+		assert_between(item.description.length(), 1, TextPager.COLUMNS, file)
 	assert_gt(count, 0)
 
 

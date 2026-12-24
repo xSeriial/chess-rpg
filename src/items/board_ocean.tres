@@ -10,3 +10,4 @@ rarity = 1
 picture = ExtResource("picture")
 name = "OCEAN BOARD"
 description = "Waves on every square."
+price = 500

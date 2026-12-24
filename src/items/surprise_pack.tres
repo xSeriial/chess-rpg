@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SurprisePack" format=3]
+
+[ext_resource type="Script" path="res://src/items/surprise_pack.gd" id="pack"]
+[ext_resource type="Script" path="res://src/items/reward.gd" id="reward"]
+
+[sub_resource type="Resource" id="Contents"]
+script = ExtResource("reward")
+cosmetic_chance = 100
+
+[resource]
+script = ExtResource("pack")
+contents = SubResource("Contents")
+name = "SURPRISE PACK"
+type = "MYSTERY ITEM"
+description = "A new cosmetic is inside."
+price = 300
