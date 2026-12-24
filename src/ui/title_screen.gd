@@ -21,6 +21,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_list.hide()
 	elif event.is_action_pressed(&"button_start"):
 		if has_save:
+			_press_start.hide()
 			_list.open(ENTRIES)
 			_list.position = (size - _list.size).floor() / 2 + Vector2(0, 24)
 		else:
@@ -28,4 +29,4 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _on_blink_timer_timeout() -> void:
-	_press_start.visible = not _press_start.visible
+	_press_start.visible = not _press_start.visible and not _list.visible

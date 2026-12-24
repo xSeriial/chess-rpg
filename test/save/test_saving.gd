@@ -65,6 +65,10 @@ func test_b_closes_the_choice_on_the_title_screen() -> void:
 	var list: Control = _screen.get_node("TitleScreen/List")
 	_press(&"button_start")
 	assert_true(list.visible)
+	var press_start: Control = _screen.get_node("TitleScreen/PressStart")
+	for i in 2:
+		assert_false(press_start.visible, "does not blink behind the list")
+		(_screen.get_node("TitleScreen/BlinkTimer") as Timer).timeout.emit()
 	assert_eq(list.position, list.position.round())
 	assert_true(Rect2(0, 64, 240, 96).encloses(list.get_rect()), "below the logo")
 	_press(&"button_b")
