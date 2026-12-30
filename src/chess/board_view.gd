@@ -97,6 +97,13 @@ func reach_of(square: int) -> Vector2i:
 	)
 
 
+## True if one side holds the square with the X-ray. Highlighted squares keep their marker, so
+## that a hint and the last move stay visible.
+func is_coloured(square: int) -> bool:
+	var reach := reach_of(square)
+	return has_xray and reach.x != reach.y and square not in highlights
+
+
 ## Where the piece of a square is drawn, in whole pixels.
 func piece_position(square: int) -> Vector2i:
 	var start := _corner(square)
@@ -125,9 +132,10 @@ func _draw() -> void:
 	if has_xray:
 		for square in 64:
 			reaches.append(reach_of(square))
-			# A picked piece stays marked.
-			if targets.is_empty() or square not in highlights:
-				_draw_control(square, reaches[square])
+			if is_coloured(square):
+				var is_own := reaches[square].x > reaches[square].y
+				var holder := Holder.OWN if is_own else Holder.OPPONENT
+				_draw_tile(controls, Vector2i(holder, 0), _corner(square))
 	for square in 64:
 		if _sliding == null or square != _sliding.from:
 			_draw_piece(square)
@@ -145,12 +153,6 @@ func _draw_piece(square: int) -> void:
 	var kind := board.kind_at(square)
 	if kind != ChessPiece.Kind.NONE:
 		_draw_tile(pieces, Vector2i(kind - 1, board.side_at(square)), piece_position(square))
-
-
-func _draw_control(square: int, reach: Vector2i) -> void:
-	if reach.x != reach.y:
-		var holder := Holder.OWN if reach.x > reach.y else Holder.OPPONENT
-		_draw_tile(controls, Vector2i(holder, 0), _corner(square))
 
 
 ## The number of the bottom side is in the upper left corner, and the other one across. There is
