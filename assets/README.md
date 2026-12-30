@@ -112,6 +112,14 @@ Each theme has its own tile sheet in `tiles/`, and a map can use several of them
 3. Tick the custom data `solid` for tiles that block the player.
 4. For animated tiles, put the frames side by side and set up the animation of the tile.
 
+## Drafts by an AI
+`drafts/` has a second version of some art, with the same names and sizes. The player switches between both with ART on the title screen.
+
+- **Change a draft:** overwrite its file.
+- **Add a draft:** put a file with the path and the size of the normal one into `drafts/`, such as `drafts/tiles/overworld.png`. Nothing else is needed.
+- **Use a draft for good:** copy it over the normal file.
+- Art without a draft looks the same in both.
+
 ## Add a cosmetic
 1. Add the picture to `pieces/`, `boards/` or `clothes/`, with a row in the table above and a placeholder in the generator.
 2. Copy a file of the same kind in `src/items/`, such as `pieces_marble.tres`, and change its picture, name, description, rarity and price. The name of the file must never change later, because saves know it.
