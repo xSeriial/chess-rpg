@@ -13,6 +13,8 @@ enum Effect {
 	DISTRACTION,
 	## A win gives twice the coins.
 	DOUBLE_COINS,
+	## Shows until the next move which side controls each square.
+	XRAY,
 }
 
 @export var effect := Effect.TAKE_BACK

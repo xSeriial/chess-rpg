@@ -314,6 +314,33 @@ def board_markers():
     return image
 
 
+def board_controls():
+    """Squares held by the player and by the opponent."""
+    image = new(2 * TILE, TILE)
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((0, 0, 15, 15), fill="#88d078")
+    draw.rectangle((16, 0, 31, 15), fill="#f09888")
+    return image
+
+
+def board_numbers():
+    """1 to 9 in small letters. The first row is for the player, the second for the opponent."""
+    glyphs = (
+        "010110010010111", "111001111100111", "111001111001111", "101101111001001",
+        "111100111001111", "111100111101111", "111001001001001", "111101111101111", "111101111001111",
+    )
+    image = new(9 * 8, 2 * 8)
+    draw = ImageDraw.Draw(image)
+    for row, colour in enumerate(("#107030", "#b01828")):
+        for column, glyph in enumerate(glyphs):
+            left, top = column * 8 + 1 + row, row * 8 + row
+            draw.rectangle((left, top, left + 4, top + 6), fill=PAPER)
+            for i, bit in enumerate(glyph):
+                if bit == "1":
+                    draw.point((left + 1 + i % 3, top + 1 + i // 3), fill=colour)
+    return image
+
+
 def touch_pad():
     """Free, then with up, down, left and right pressed."""
     image = new(5 * 48, 48)
@@ -470,6 +497,8 @@ PLACEHOLDERS = {
     "ui/cursor.png": cursor,
     "ui/advance_arrow.png": advance_arrow,
     "ui/board_markers.png": board_markers,
+    "ui/board_controls.png": board_controls,
+    "ui/board_numbers.png": board_numbers,
     "ui/touch_pad.png": touch_pad,
     "ui/touch_round_buttons.png": lambda: touch_buttons(24, 24, ("A", "B"), "ellipse"),
     "ui/touch_flat_buttons.png": lambda: touch_buttons(48, 16, ("L", "R", "START", "SELECT"), "rectangle"),

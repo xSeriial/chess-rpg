@@ -86,6 +86,20 @@ func side_at(square: int) -> ChessPiece.Side:
 	return ChessPiece.Side.BLACK if _cells[square] > BLACK_PIECE else ChessPiece.Side.WHITE
 
 
+## How many pieces of a side could take on a square. Pieces lined up behind each other all count,
+## such as two rooks on a file, but pins do not matter.
+func count_attackers(square: int, by: ChessPiece.Side) -> int:
+	var offset := BLACK_PIECE if by == ChessPiece.Side.BLACK else 0
+	var count := 0
+	for jump in KNIGHT_JUMPS:
+		var from := _step(square, jump)
+		if from != NO_SQUARE and _cells[from] == ChessPiece.Kind.KNIGHT + offset:
+			count += 1
+	for direction in ALL_DIRECTIONS:
+		count += _count_line(square, direction, by)
+	return count
+
+
 ## Moves that do not leave the own king in check.
 func legal_moves() -> Array[ChessMove]:
 	var moves: Array[ChessMove] = []
@@ -226,6 +240,30 @@ func _is_king_attacked(side: ChessPiece.Side) -> bool:
 		ChessPiece.Kind.KING + (BLACK_PIECE if side == ChessPiece.Side.BLACK else 0)
 	)
 	return _is_attacked(king, ChessPiece.opponent(side))
+
+
+func _count_line(square: int, direction: Vector2i, by: ChessPiece.Side) -> int:
+	var is_straight := direction.x == 0 or direction.y == 0
+	var sliders: Array[ChessPiece.Kind] = [
+		ChessPiece.Kind.QUEEN, ChessPiece.Kind.ROOK if is_straight else ChessPiece.Kind.BISHOP
+	]
+	var is_pawn_line := not is_straight and direction.y == -_forward(by)
+	var count := 0
+	var from := _step(square, direction)
+	var is_next := true
+	while from != NO_SQUARE:
+		var kind := kind_at(from)
+		if kind != ChessPiece.Kind.NONE:
+			if side_at(from) != by:
+				break
+			if kind == ChessPiece.Kind.KING:
+				return count + (1 if is_next else 0)
+			if not (kind in sliders or (kind == ChessPiece.Kind.PAWN and is_next and is_pawn_line)):
+				break
+			count += 1
+		from = _step(from, direction)
+		is_next = false
+	return count
 
 
 func _is_attacked(square: int, by: ChessPiece.Side) -> bool:

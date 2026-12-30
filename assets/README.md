@@ -85,6 +85,8 @@ Use PNG with a transparent background, few colours and no smoothing.
 | `ui/cursor.png` | 8x8 | Points right |
 | `ui/advance_arrow.png` | 8x8 | Points down, shown when A continues the text or a list goes on. Upside down at the top of a list |
 | `ui/board_markers.png` | 64x16 | 16x16 markers: cursor, picked piece and last move, free target, capture |
+| `ui/board_controls.png` | 32x16 | 16x16 squares below the pieces: held by the player, held by the opponent |
+| `ui/board_numbers.png` | 72x16 | 8x8 numbers from 1 to 9 on these squares. Rows: player, opponent |
 | `ui/touch_pad.png` | 240x48 | 48x48 D-pads for touch screens: free, up, down, left, right pressed |
 | `ui/touch_round_buttons.png` | 48x48 | 24x24 buttons. Columns: A, B. Rows: free, pressed |
 | `ui/touch_flat_buttons.png` | 192x32 | 48x16 buttons. Columns: L, R, Start, Select. Rows: free, pressed |
