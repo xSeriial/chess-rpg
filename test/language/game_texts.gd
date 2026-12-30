@@ -6,7 +6,7 @@ extends RefCounted
 const DATA: Array[String] = ["fen", "moves", "first_map", "target_map", "maps"]
 ## Texts in constants. The last ones stand in the small panel next to the board.
 const LISTS: Array = [
-	[TitleScreen.CONTINUE, TitleScreen.NEW_GAME, TitleScreen.LANGUAGE],
+	[TitleScreen.CONTINUE, TitleScreen.NEW_GAME, TitleScreen.LANGUAGE, TitleScreen.ART],
 	StartMenu.ENTRIES,
 	[ButtonScreen.RESET, ButtonScreen.TOUCH],
 	ChessBattle.PROMOTION_LABELS,
@@ -38,6 +38,8 @@ func add_lists() -> void:
 	for list: Array in LISTS:
 		for text: String in list:
 			_add(text, "label" if list != LISTS[-1] else "status")
+	for label: String in ArtStyle.NAMES.values():
+		_add(label, "label")
 	for label: String in ButtonSettings.LABELS.values():
 		_add(label, "label")
 	for rarity: String in Cosmetic.Rarity.keys():

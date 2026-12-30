@@ -12,6 +12,7 @@ func before_each() -> void:
 	# The real saved game must not matter.
 	_main.save_file = SaveFile.new("user://no_save.json")
 	_main.language = GameLanguage.new("user://no_such_folder/settings.cfg")
+	_main.art = ArtStyle.new("user://no_such_folder/settings.cfg")
 	_main.buttons = ButtonSettings.new("user://no_such_folder/settings.cfg")
 	_main.touch_settings = TouchSettings.new("user://no_such_folder/settings.cfg")
 	add_child_autofree(_main)
@@ -30,6 +31,7 @@ func test_uses_the_stored_language_on_the_title_screen() -> void:
 	var main: Main = load(SCENE).instantiate()
 	main.save_file = SaveFile.new("user://no_save.json")
 	main.language = GameLanguage.new(PATH)
+	main.art = ArtStyle.new(PATH)
 	main.buttons = ButtonSettings.new(PATH)
 	main.touch_settings = TouchSettings.new(PATH)
 	add_child_autofree(main)
@@ -49,6 +51,7 @@ func test_uses_the_stored_buttons() -> void:
 	var main: Main = load(SCENE).instantiate()
 	main.save_file = SaveFile.new("user://no_save.json")
 	main.language = GameLanguage.new(PATH)
+	main.art = ArtStyle.new(PATH)
 	main.buttons = ButtonSettings.new(PATH)
 	main.touch_settings = TouchSettings.new(PATH)
 	add_child_autofree(main)

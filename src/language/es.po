@@ -1969,3 +1969,12 @@ msgstr "Los números cuentan las piezas que llegan a cada casilla."
 
 msgid "You are already wearing the X-RAY GOGGLES."
 msgstr "Ya llevas puestas las GAFAS DE RAYOS X."
+
+msgid "ART"
+msgstr "GRÁFICOS"
+
+msgid "CLASSIC"
+msgstr "CLÁSICO"
+
+msgid "AI DRAFTS"
+msgstr "BOCETOS DE IA"
