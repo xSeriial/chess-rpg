@@ -109,6 +109,46 @@ func test_spyglass_is_kept_in_check() -> void:
 	assert_eq(_battle.inventory.count(&"spyglass"), 1)
 
 
+func test_goggles_show_who_holds_the_squares_until_the_player_moves() -> void:
+	_start_with([&"xray_goggles", &"xray_goggles"])
+	assert_false(_view.has_xray)
+	_use_first()
+	assert_string_contains(_said(), "Green squares are yours")
+	_close_text()
+	assert_true(_view.has_xray)
+	assert_eq(_view.reach_of(ChessMove.square("f3")), Vector2i(4, 0))
+	assert_eq(_view.reach_of(ChessMove.square("d7")), Vector2i(0, 4))
+	_press(&"button_l")
+	assert_true(_view.has_xray, "nothing to look back at")
+	_use_first()
+	assert_eq(_said(), _item(&"xray_goggles").useless.pages[0])
+	_close_text()
+	assert_eq(_battle.inventory.count(&"xray_goggles"), 1)
+	_press_on("e2")
+	_press_on("e4")
+	assert_false(_view.has_xray)
+
+
+func test_goggles_count_for_the_side_of_the_player() -> void:
+	_start_as_black("4k3/8/8/8/8/8/8/R3K3 b - - 0 1")
+	assert_eq(_view.reach_of(ChessMove.square("a8")), Vector2i(0, 1))
+	assert_eq(_view.reach_of(ChessMove.square("e7")), Vector2i(1, 0))
+
+
+func test_goggles_keep_the_hint() -> void:
+	_start_with([&"hint", &"xray_goggles"], MATE_IN_ONE)
+	_use_first()
+	var end := Time.get_ticks_msec() + 5000
+	while _view.highlights.is_empty() and Time.get_ticks_msec() < end:
+		simulate(_battle, 1, 0.0, true)
+	var hint := _view.highlights
+	assert_eq(hint.size(), 2)
+	_use_first()
+	_close_text()
+	assert_true(_view.has_xray)
+	assert_eq(_view.highlights, hint)
+
+
 func test_cheese_distracts_for_one_move() -> void:
 	_start_with([&"smelly_cheese", &"smelly_cheese"])
 	_use_first()
