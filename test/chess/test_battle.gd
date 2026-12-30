@@ -206,6 +206,7 @@ func test_the_menu_asks_before_giving_up() -> void:
 func _choose_give_up() -> void:
 	_press(&"button_start")
 	_press(&"button_a")
-	_press(&"pad_down")
+	for i in 2:
+		_press(&"pad_down")
 	_press(&"button_a")
 	assert_true(_box.visible)
