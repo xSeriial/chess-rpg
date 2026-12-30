@@ -2231,8 +2231,8 @@ msgstr "Unser Bauer erreicht die fünfte Reihe."
 msgid "Black's pawn goes two steps and lands right next to ours."
 msgstr "Der schwarze Bauer zieht zwei Felder und landet direkt neben unserem."
 
-msgid "We take it as if it had gone only one step! Our pawn goes behind it, and it is gone."
-msgstr "Wir schlagen ihn, als wäre er nur ein Feld gezogen! Unser Bauer zieht hinter ihn, und er ist weg."
+msgid "We take it as if it had gone only one step! Our pawn goes behind it, and Black's pawn is gone."
+msgstr "Wir schlagen ihn, als wäre er nur ein Feld gezogen! Unser Bauer zieht hinter ihn, und der schwarze Bauer ist weg."
 
 msgid "Only a pawn can do this, and only right after the double step. One move later it is too late!"
 msgstr "Das kann nur ein Bauer, und nur direkt nach dem Doppelschritt. Einen Zug später ist es zu spät!"

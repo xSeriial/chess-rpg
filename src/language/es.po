@@ -2231,8 +2231,8 @@ msgstr "Nuestro peón llega a la quinta fila."
 msgid "Black's pawn goes two steps and lands right next to ours."
 msgstr "El peón negro avanza dos casillas y queda justo al lado del nuestro."
 
-msgid "We take it as if it had gone only one step! Our pawn goes behind it, and it is gone."
-msgstr "¡Lo capturamos como si hubiera avanzado solo una casilla! Nuestro peón pasa detrás de él, y desaparece."
+msgid "We take it as if it had gone only one step! Our pawn goes behind it, and Black's pawn is gone."
+msgstr "¡Lo capturamos como si hubiera avanzado solo una casilla! Nuestro peón pasa detrás de él, y el peón negro desaparece."
 
 msgid "Only a pawn can do this, and only right after the double step. One move later it is too late!"
-msgstr "Solo puede hacerlo un peón, y solo justo después del doble paso. ¡Una jugada más tarde ya no se puede!"
+msgstr "Solo puede hacerlo un peón, y únicamente justo después del doble paso. ¡Una jugada más tarde ya no se puede!"

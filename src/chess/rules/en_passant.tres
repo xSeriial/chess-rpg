@@ -22,6 +22,6 @@ moves = "d4e5 d7d5 e5d6"
 script = ExtResource("lesson")
 title = "En Passant Capture"
 shown = SubResource("Shown")
-comments = Array[String](["Our pawn reaches the fifth rank.", "Black's pawn goes two steps and lands right next to ours.", "We take it as if it had gone only one step! Our pawn goes behind it, and it is gone."])
+comments = Array[String](["Our pawn reaches the fifth rank.", "Black's pawn goes two steps and lands right next to ours.", "We take it as if it had gone only one step! Our pawn goes behind it, and Black's pawn is gone."])
 tip = "Only a pawn can do this, and only right after the double step. One move later it is too late!"
 exercises = Array[ExtResource("puzzle")]([SubResource("Exercise1"), SubResource("Exercise2")])
