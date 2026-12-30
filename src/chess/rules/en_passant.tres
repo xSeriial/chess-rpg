@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="PatternLesson" format=3]
+
+[ext_resource type="Script" path="res://src/chess/pattern_lesson.gd" id="lesson"]
+[ext_resource type="Script" path="res://src/chess/puzzle.gd" id="puzzle"]
+
+[sub_resource type="Resource" id="Shown"]
+script = ExtResource("puzzle")
+fen = "4k3/3p4/8/8/4P3/8/8/4K3 w - - 0 1"
+moves = "e4e5 d7d5 e5d6"
+
+[sub_resource type="Resource" id="Exercise1"]
+script = ExtResource("puzzle")
+fen = "4k3/8/8/4p3/3N4/8/2P5/4K3 b - - 0 1"
+moves = "e5d4 c2c4 d4c3"
+
+[sub_resource type="Resource" id="Exercise2"]
+script = ExtResource("puzzle")
+fen = "4k3/3p4/8/4np2/3P4/8/8/4K3 w - - 0 1"
+moves = "d4e5 d7d5 e5d6"
+
+[resource]
+script = ExtResource("lesson")
+title = "En Passant Capture"
+shown = SubResource("Shown")
+comments = Array[String](["Our pawn reaches the fifth rank.", "Black's pawn goes two steps and lands right next to ours.", "We take it as if it had gone only one step! Our pawn goes behind it, and it is gone."])
+tip = "Only a pawn can do this, and only right after the double step. One move later it is too late!"
+exercises = Array[ExtResource("puzzle")]([SubResource("Exercise1"), SubResource("Exercise2")])

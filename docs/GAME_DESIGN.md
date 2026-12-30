@@ -19,7 +19,7 @@ This is the most important requirement: it must look and feel like a GBA RPG.
   On routes they challenge the player on sight. After a loss the player can go on, and come back for another game.
 - **Arenas:** extra hard leaders. Each is weak to certain openings, one for each colour, which the player can learn shortly before the arena. A win gives a badge. The first arena is in Rookford. Its leader Torva is weak to the Scotch Game and the Scandinavian Defence. The second one is in Bishops Bay, where Marisol is weak to the King's Gambit and the Slav Defence. The third one is in Knightholm, where Solveig is weak to the English Opening and the King's Indian Defence.
 - **Teachers:** people around the map who teach openings and strategies. All teachers of openings look the same, so the player knows them at once.
-- **School:** the fixed place to learn mating patterns and other basics.
+- **School:** the fixed place to learn mating patterns and other basics, such as en passant. The coach in the chess club teaches them.
 - **Puzzles:** challenges that give money or random items.
 - **Side missions:** optional tasks away from the story. In a cave on Route 1 the player pushes stones, answers riddles and solves a chess puzzle to rescue a dog. It walks behind the player from then on.
 - **Shop:** sells surprise packs, battle items and three random cosmetics that change every day. Higher rarities cost more. The first shop is in Pawnfield.
