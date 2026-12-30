@@ -118,8 +118,6 @@ func test_goggles_show_who_holds_the_squares_until_the_player_moves() -> void:
 	assert_true(_view.has_xray)
 	assert_eq(_view.reach_of(ChessMove.square("f3")), Vector2i(4, 0))
 	assert_eq(_view.reach_of(ChessMove.square("d7")), Vector2i(0, 4))
-	_press(&"button_l")
-	assert_true(_view.has_xray, "nothing to look back at")
 	_use_first()
 	assert_eq(_said(), _item(&"xray_goggles").useless.pages[0])
 	_close_text()
@@ -131,6 +129,10 @@ func test_goggles_show_who_holds_the_squares_until_the_player_moves() -> void:
 
 func test_goggles_count_for_the_side_of_the_player() -> void:
 	_start_as_black("4k3/8/8/8/8/8/8/R3K3 b - - 0 1")
+	_battle.inventory.add(&"xray_goggles")
+	_use_first()
+	_close_text()
+	assert_true(_view.is_coloured(ChessMove.square("a8")))
 	assert_eq(_view.reach_of(ChessMove.square("a8")), Vector2i(0, 1))
 	assert_eq(_view.reach_of(ChessMove.square("e7")), Vector2i(1, 0))
 
@@ -147,6 +149,24 @@ func test_goggles_keep_the_hint() -> void:
 	_close_text()
 	assert_true(_view.has_xray)
 	assert_eq(_view.highlights, hint)
+	for square in hint:
+		assert_false(_view.is_coloured(square), "the marker of the hint is visible")
+	assert_true(_view.is_coloured(ChessMove.square("a2")))
+
+
+func test_goggles_also_work_while_looking_back() -> void:
+	_start_with([&"xray_goggles"])
+	_play("e2", "e4")
+	_use_first()
+	_close_text()
+	assert_eq(_view.reach_of(ChessMove.square("d5")).x, 1, "the pawn on e4")
+	for i in 2:
+		_press(&"button_l")
+	assert_eq(_status(), "MOVE\n0/2")
+	assert_true(_view.has_xray)
+	assert_eq(_view.reach_of(ChessMove.square("d5")).x, 0, "the pawn was still on e2")
+	_press(&"button_b")
+	assert_true(_view.is_coloured(ChessMove.square("e2")))
 
 
 func test_cheese_distracts_for_one_move() -> void:
