@@ -1942,3 +1942,15 @@ msgstr "RESTABLECER"
 
 msgid "DONE"
 msgstr "LISTO"
+
+msgid "MOVE"
+msgstr "JUGADA"
+
+msgid "LOOK BACK"
+msgstr "VER ANTERIORES"
+
+msgid "Press L to see the moves before, and R to go forward again."
+msgstr "Pulsa L para ver las jugadas de antes y R para volver a avanzar."
+
+msgid "B leads back to the game."
+msgstr "B te devuelve a la partida."

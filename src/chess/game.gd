@@ -26,7 +26,8 @@ var legal_moves: Array[ChessMove] = []
 
 ## The boards before the current one, oldest first.
 var _past: Array[ChessBoard] = []
-var _last_move: ChessMove
+## The move from each of them to the next one.
+var _moves: Array[ChessMove] = []
 
 
 func _init(start: ChessBoard = ChessBoard.from_fen()) -> void:
@@ -38,7 +39,7 @@ func play(move: ChessMove) -> bool:
 	if result != Result.ONGOING or not legal_moves.any(move.equals):
 		return false
 	_past.append(board)
-	_last_move = move
+	_moves.append(move)
 	_set_board(board.after(move))
 	return true
 
@@ -48,6 +49,7 @@ func play(move: ChessMove) -> bool:
 func take_back() -> bool:
 	if _past.is_empty():
 		return false
+	_moves.pop_back()
 	_set_board(_past.pop_back())
 	return true
 
@@ -55,6 +57,19 @@ func take_back() -> bool:
 ## Moves of both sides.
 func move_count() -> int:
 	return _past.size()
+
+
+## The position after a number of moves. 0 is the start.
+func board_after(moves: int) -> ChessBoard:
+	return board if moves == move_count() else _past[moves]
+
+
+## The squares of the last one of a number of moves, or nothing at the start.
+func squares_of(moves: int) -> Array[int]:
+	if moves == 0:
+		return []
+	var move := _moves[moves - 1]
+	return [move.from, move.to]
 
 
 ## How many hundredths of a pawn one side is ahead. Takes the worst of the last positions, so
@@ -75,11 +90,12 @@ func last_win() -> ChessPiece.Kind:
 	if _past.is_empty():
 		return ChessPiece.Kind.NONE
 	var before: ChessBoard = _past[-1]
-	var square := _last_move.to
+	var last_move: ChessMove = _moves[-1]
+	var square := last_move.to
 	var victim := before.kind_at(square)
 	var gain: int = ChessEvaluation.VALUES[victim]
 	if legal_moves.any(func(answer: ChessMove) -> bool: return answer.to == square):
-		gain -= ChessEvaluation.VALUES[before.kind_at(_last_move.from)]
+		gain -= ChessEvaluation.VALUES[before.kind_at(last_move.from)]
 	if _past.size() > 1 and _past[-2].side_at(square) == before.turn:
 		gain -= ChessEvaluation.VALUES[_past[-2].kind_at(square)]
 	return victim if gain >= CLEAR_WIN else ChessPiece.Kind.NONE

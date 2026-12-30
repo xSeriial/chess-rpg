@@ -62,6 +62,15 @@ choices = Array[ExtResource("4")]([SubResource("no"), SubResource("yes")])
 script = ExtResource("4")
 label = "ITEMS"
 
+[sub_resource type="Resource" id="look_back"]
+script = ExtResource("3")
+pages = Array[String](["Press L to see the moves before, and R to go forward again.", "B leads back to the game."])
+
+[sub_resource type="Resource" id="ask_look_back"]
+script = ExtResource("4")
+label = "LOOK BACK"
+next = SubResource("look_back")
+
 [sub_resource type="Resource" id="ask_give_up"]
 script = ExtResource("4")
 label = "GIVE UP"
@@ -74,7 +83,7 @@ label = "BACK"
 [sub_resource type="Resource" id="menu"]
 script = ExtResource("3")
 pages = Array[String](["What do you want to do?"])
-choices = Array[ExtResource("4")]([SubResource("items"), SubResource("ask_give_up"), SubResource("back")])
+choices = Array[ExtResource("4")]([SubResource("items"), SubResource("ask_look_back"), SubResource("ask_give_up"), SubResource("back")])
 
 [node name="ChessBattle" type="CanvasLayer"]
 layer = 5

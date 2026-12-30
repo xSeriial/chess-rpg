@@ -1942,3 +1942,15 @@ msgstr "ZURÜCKSETZEN"
 
 msgid "DONE"
 msgstr "FERTIG"
+
+msgid "MOVE"
+msgstr "ZUG"
+
+msgid "LOOK BACK"
+msgstr "ZURÜCKBLICKEN"
+
+msgid "Press L to see the moves before, and R to go forward again."
+msgstr "Mit L siehst du die Züge davor, mit R geht es wieder vorwärts."
+
+msgid "B leads back to the game."
+msgstr "B führt zurück zur Partie."
