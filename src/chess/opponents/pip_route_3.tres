@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://src/chess/opening.gd" id="2"]
 [ext_resource type="Resource" path="res://src/chess/openings/scotch_game.tres" id="scotch_game"]
 [ext_resource type="Resource" path="res://src/chess/openings/slav_defence.tres" id="slav_defence"]
+[ext_resource type="Resource" path="res://src/chess/lines/pip.tres" id="lines"]
 
 [resource]
 script = ExtResource("1")
@@ -14,3 +15,4 @@ min_thinking_msec = 500
 max_thinking_msec = 2500
 weaknesses = Array[ExtResource("2")]([ExtResource("scotch_game"), ExtResource("slav_defence")])
 weakness_text = "This is not in my chess book!"
+lines = ExtResource("lines")

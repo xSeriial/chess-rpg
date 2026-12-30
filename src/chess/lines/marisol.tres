@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BattleLines" format=3]
+
+[ext_resource type="Script" path="res://src/chess/battle_lines.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+queen_lost = Array[String](["A storm took my queen!", "My flagship is sinking!"])
+rook_lost = Array[String](["The wave broke my lighthouse!", "One tower less. The sea stays calm."])
+bishop_lost = Array[String](["Not my bishop! It saw so far!", "One of my sails is torn!"])
+knight_lost = Array[String](["My sea horse swims away.", "What the tide takes, it brings back."])
+queen_won = Array[String](["Your queen swam out too far!", "I only had to wait for your queen."])
+rook_won = Array[String](["The sea wears down every tower.", "Your rook went under."])
+bishop_won = Array[String](["Two bishops at sea? Only mine!", "Your bishop sailed into my net."])
+knight_won = Array[String](["Horses should not go into the sea.", "A fine catch for a quiet day!"])

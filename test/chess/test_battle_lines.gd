@@ -2,6 +2,8 @@ extends BattleTest
 ## What the opponent says about lost and won pieces.
 
 const LINES: BattleLines = preload("res://src/chess/lines.tres")
+const OWN_LINES_DIR := "res://src/chess/lines/"
+const OPPONENTS_DIR := "res://src/chess/opponents/"
 const KINDS: Array[ChessPiece.Kind] = [
 	ChessPiece.Kind.QUEEN, ChessPiece.Kind.ROOK, ChessPiece.Kind.BISHOP, ChessPiece.Kind.KNIGHT
 ]
@@ -32,18 +34,43 @@ func test_the_opponent_comments_on_a_won_piece() -> void:
 
 func test_every_piece_has_its_own_lines() -> void:
 	var seen: Array[String] = []
-	for is_lost: bool in [true, false]:
-		for kind in KINDS:
-			var lines := LINES.about(kind, is_lost)
-			assert_gt(lines.size(), 1)
-			for line in lines:
-				assert_does_not_have(seen, line)
-				seen.append(line)
-				for code: String in GameLanguage.NAMES:
-					TranslationServer.set_locale(code)
-					assert_eq(TextPager.paginate([tr(line)]).size(), 1, tr(line))
+	var all: Array[BattleLines] = [LINES]
+	for file in ResourceLoader.list_directory(OWN_LINES_DIR):
+		all.append(load(OWN_LINES_DIR + file))
+	assert_eq(all.size(), 6)
+	for lines in all:
+		for is_lost: bool in [true, false]:
+			for kind in KINDS:
+				assert_gt(lines.about(kind, is_lost).size(), 1, lines.resource_path)
+				for line in lines.about(kind, is_lost):
+					assert_does_not_have(seen, line)
+					seen.append(line)
+	for line in seen:
+		for code: String in GameLanguage.NAMES:
+			TranslationServer.set_locale(code)
+			assert_eq(TextPager.paginate([tr(line)]).size(), 1, tr(line))
 	TranslationServer.set_locale("en")
 	assert_eq(LINES.about(ChessPiece.Kind.PAWN, true), [] as Array[String])
+
+
+func test_important_opponents_have_their_own_lines() -> void:
+	const OWN: Dictionary[String, String] = {
+		"vera": "vera",
+		"torva": "torva",
+		"marisol": "marisol",
+		"solveig": "solveig",
+		"friend": "pip",
+		"pip_route_1": "pip",
+		"pip_route_2": "pip",
+		"pip_route_3": "pip",
+	}
+	for file in ResourceLoader.list_directory(OPPONENTS_DIR):
+		var opponent: ChessOpponent = load(OPPONENTS_DIR + file)
+		var name := file.get_basename()
+		var path := LINES.resource_path
+		if name in OWN:
+			path = OWN_LINES_DIR + OWN[name] + ".tres"
+		assert_eq(opponent.lines.resource_path, path, name)
 
 
 func test_only_clear_wins_count() -> void:
