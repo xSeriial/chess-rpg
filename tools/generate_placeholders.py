@@ -341,20 +341,22 @@ def board_numbers():
     return image
 
 
-def touch_pad():
+def touch_pad(size):
     """Free, then with up, down, left and right pressed."""
-    image = new(5 * 48, 48)
+    image = new(5 * size, size)
     draw = ImageDraw.Draw(image)
-    arms = ((16, 0, 31, 15), (16, 32, 31, 47), (0, 16, 15, 31), (32, 16, 47, 31))
+    low, high = size // 3, size - size // 3 - 1  # The arms are between these.
+    end, letter = size - 1, (low - 8) // 2
+    arms = ((low, 0, high, low - 1), (low, high + 1, high, end), (0, low, low - 1, high), (high + 1, low, end, high))
     for frame in range(5):
-        x = frame * 48
-        draw.rectangle((x + 16, 0, x + 31, 47), fill=GREY, outline=PAPER)
-        draw.rectangle((x, 16, x + 47, 31), fill=GREY, outline=PAPER)
-        draw.rectangle((x + 16, 16, x + 31, 31), fill=GREY)
+        x = frame * size
+        draw.rectangle((x + low, 0, x + high, end), fill=GREY, outline=PAPER)
+        draw.rectangle((x, low, x + end, high), fill=GREY, outline=PAPER)
+        draw.rectangle((x + low, low, x + high, high), fill=GREY)
         for arm, (left, top, right, bottom) in enumerate(arms, start=1):
             if arm == frame:
                 draw.rectangle((x + left, top, x + right, bottom), fill=PAPER)
-            text(image, (x + left + 4, top + 4), "UDLR"[arm - 1], INK if arm == frame else PAPER)
+            text(image, (x + left + letter, top + letter), "UDLR"[arm - 1], INK if arm == frame else PAPER)
     return image
 
 
@@ -499,9 +501,15 @@ PLACEHOLDERS = {
     "ui/board_markers.png": board_markers,
     "ui/board_controls.png": board_controls,
     "ui/board_numbers.png": board_numbers,
-    "ui/touch_pad.png": touch_pad,
+    "ui/touch_pad.png": lambda: touch_pad(48),
+    "ui/touch_pad_medium.png": lambda: touch_pad(64),
+    "ui/touch_pad_large.png": lambda: touch_pad(80),
     "ui/touch_round_buttons.png": lambda: touch_buttons(24, 24, ("A", "B"), "ellipse"),
+    "ui/touch_round_buttons_medium.png": lambda: touch_buttons(32, 32, ("A", "B"), "ellipse"),
+    "ui/touch_round_buttons_large.png": lambda: touch_buttons(40, 40, ("A", "B"), "ellipse"),
     "ui/touch_flat_buttons.png": lambda: touch_buttons(48, 16, ("L", "R", "START", "SELECT"), "rectangle"),
+    "ui/touch_flat_buttons_medium.png": lambda: touch_buttons(64, 22, ("L", "R", "START", "SELECT"), "rectangle"),
+    "ui/touch_flat_buttons_large.png": lambda: touch_buttons(80, 26, ("L", "R", "START", "SELECT"), "rectangle"),
     "ui/battle_background.png": battle_background,
     "ui/world_map_background.png": world_map_background,
     "ui/world_map_icons.png": world_map_icons,

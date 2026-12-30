@@ -88,8 +88,14 @@ Use PNG with a transparent background, few colours and no smoothing.
 | `ui/board_controls.png` | 32x16 | 16x16 squares below the pieces: held by the player, held by the opponent |
 | `ui/board_numbers.png` | 72x16 | 8x8 numbers from 1 to 9 on these squares. Rows: player, opponent |
 | `ui/touch_pad.png` | 240x48 | 48x48 D-pads for touch screens: free, up, down, left, right pressed |
+| `ui/touch_pad_medium.png` | 320x64 | The same with 64x64 D-pads. The double size uses the normal art |
+| `ui/touch_pad_large.png` | 400x80 | The same with 80x80 D-pads |
 | `ui/touch_round_buttons.png` | 48x48 | 24x24 buttons. Columns: A, B. Rows: free, pressed |
+| `ui/touch_round_buttons_medium.png` | 64x64 | The same with 32x32 buttons |
+| `ui/touch_round_buttons_large.png` | 80x80 | The same with 40x40 buttons |
 | `ui/touch_flat_buttons.png` | 192x32 | 48x16 buttons. Columns: L, R, Start, Select. Rows: free, pressed |
+| `ui/touch_flat_buttons_medium.png` | 256x44 | The same with 64x22 buttons |
+| `ui/touch_flat_buttons_large.png` | 320x52 | The same with 80x26 buttons |
 | `ui/battle_background.png` | 240x160 | Full screen. The board covers 128x128 pixels from (8, 16) |
 | `ui/world_map_background.png` | 240x160 | Full screen. The name of the place covers the top 32 pixels |
 | `ui/world_map_icons.png` | 48x32 | 16x16 parts of the world map. Columns: city, route across, route down. Rows: known, unknown |
