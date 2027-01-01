@@ -23,9 +23,11 @@ func test_every_draft_has_the_size_of_the_normal_art() -> void:
 		assert_eq(_file(ArtStyle.DRAFT_DIR, path).get_size(), _file(ArtStyle.DIR, path).get_size())
 
 
-func test_characters_tiles_and_buildings_have_drafts_of_their_own() -> void:
+func test_every_picture_has_a_draft_of_its_own() -> void:
 	var drafts := ArtStyle.drafts()
-	for folder: String in ["characters/", "tiles/", "buildings/"]:
+	for folder in ResourceLoader.list_directory(ArtStyle.DIR):
+		if not folder.ends_with("/") or folder in ["drafts/", "fonts/"]:
+			continue
 		var files := ResourceLoader.list_directory(ArtStyle.DIR + folder)
 		var pictures := {}
 		for file in files:
