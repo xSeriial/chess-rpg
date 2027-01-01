@@ -1,12 +1,18 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/ui/touch_controls.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/ui/touch_pad.png" id="2"]
-[ext_resource type="Texture2D" path="res://assets/ui/touch_round_buttons.png" id="3"]
-[ext_resource type="Texture2D" path="res://assets/ui/touch_flat_buttons.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/ui/touch_pad.png" id="pad"]
+[ext_resource type="Texture2D" path="res://assets/ui/touch_pad_medium.png" id="pad_medium"]
+[ext_resource type="Texture2D" path="res://assets/ui/touch_pad_large.png" id="pad_large"]
+[ext_resource type="Texture2D" path="res://assets/ui/touch_round_buttons.png" id="round_buttons"]
+[ext_resource type="Texture2D" path="res://assets/ui/touch_round_buttons_medium.png" id="round_buttons_medium"]
+[ext_resource type="Texture2D" path="res://assets/ui/touch_round_buttons_large.png" id="round_buttons_large"]
+[ext_resource type="Texture2D" path="res://assets/ui/touch_flat_buttons.png" id="flat_buttons"]
+[ext_resource type="Texture2D" path="res://assets/ui/touch_flat_buttons_medium.png" id="flat_buttons_medium"]
+[ext_resource type="Texture2D" path="res://assets/ui/touch_flat_buttons_large.png" id="flat_buttons_large"]
 
 [node name="TouchControls" type="Node2D"]
 script = ExtResource("1")
-pad = ExtResource("2")
-round_buttons = ExtResource("3")
-flat_buttons = ExtResource("4")
+pads = Array[Texture2D]([ExtResource("pad"), ExtResource("pad_medium"), ExtResource("pad_large"), ExtResource("pad")])
+round_buttons = Array[Texture2D]([ExtResource("round_buttons"), ExtResource("round_buttons_medium"), ExtResource("round_buttons_large"), ExtResource("round_buttons")])
+flat_buttons = Array[Texture2D]([ExtResource("flat_buttons"), ExtResource("flat_buttons_medium"), ExtResource("flat_buttons_large"), ExtResource("flat_buttons")])

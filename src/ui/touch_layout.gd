@@ -9,18 +9,15 @@ const PAD_SIZE := 48
 const ROUND_SIZE := 24
 const FLAT_SIZE := Vector2i(48, 16)
 const MARGIN := 8
-## The size of the art by button.
-const SIZES: Dictionary[StringName, Vector2i] = {
-	&"button_l": FLAT_SIZE,
-	&"button_r": FLAT_SIZE,
-	PAD: Vector2i(PAD_SIZE, PAD_SIZE),
-	&"button_a": Vector2i(ROUND_SIZE, ROUND_SIZE),
-	&"button_b": Vector2i(ROUND_SIZE, ROUND_SIZE),
-	&"button_select": FLAT_SIZE,
-	&"button_start": FLAT_SIZE,
-}
-## Only whole numbers keep the pixels of the art equal.
-const MAX_FACTOR := 2
+## The sizes of the round buttons, from normal to double. The other ones grow in the same way.
+const ROUND_SIZES: Array[int] = [24, 32, 40, 48]
+const PAD_SIZES: Array[int] = [48, 64, 80, 96]
+const FLAT_SIZES: Array[Vector2i] = [
+	FLAT_SIZE, Vector2i(64, 22), Vector2i(80, 26), Vector2i(96, 32)
+]
+const BUTTONS: Array[StringName] = [
+	&"button_l", &"button_r", PAD, &"button_a", &"button_b", &"button_select", &"button_start"
+]
 ## A thumb does not have to hit the art exactly.
 const REACH := 8
 ## In the middle of the D-pad no direction is pressed.
@@ -46,22 +43,37 @@ func _init(window: Vector2i, picture: Rect2i, settings: TouchSettings = null) ->
 ## Moves the centre of a button as near to a point as the window allows. Returns false and changes
 ## nothing if another button is in the way.
 func move(button: StringName, center: Vector2) -> bool:
-	return _place(button, center, factor_of(button))
+	return _place(button, center, step_of(button))
 
 
-## Gives a button the next size, and the first one after the largest. Returns false and changes
-## nothing if there is too little space.
+## Gives a button the next size that has enough space. The first one follows the largest. Returns
+## false and changes nothing if there is no other one.
 func resize(button: StringName) -> bool:
-	return _place(button, rects[button].get_center(), factor_of(button) % MAX_FACTOR + 1)
+	var step := step_of(button)
+	for i in range(1, ROUND_SIZES.size()):
+		if _place(button, rects[button].get_center(), (step + i) % ROUND_SIZES.size()):
+			return true
+	return false
 
 
-func factor_of(button: StringName) -> int:
-	return rects[button].size.x / SIZES[button].x
+## 0 is the normal size.
+func step_of(button: StringName) -> int:
+	return range(ROUND_SIZES.size()).find_custom(
+		func(step: int) -> bool: return size_of(button, step) == rects[button].size
+	)
+
+
+static func size_of(button: StringName, step: int) -> Vector2i:
+	if button == PAD:
+		return Vector2i(PAD_SIZES[step], PAD_SIZES[step])
+	if button in TouchControls.ROUND_BUTTONS:
+		return Vector2i(ROUND_SIZES[step], ROUND_SIZES[step])
+	return FLAT_SIZES[step]
 
 
 func write_to(settings: TouchSettings, button: StringName) -> void:
 	settings.centers[button] = Vector2(rects[button].get_center()) / Vector2(_window.size)
-	settings.factors[button] = factor_of(button)
+	settings.steps[button] = step_of(button)
 
 
 ## The nearest button in reach, or an empty name.
@@ -95,7 +107,7 @@ func _use(settings: TouchSettings) -> void:
 		rects = first.duplicate()
 		for button: StringName in changed:
 			var center := settings.centers[button] * Vector2(_window.size)
-			rects[button] = _rect_at(button, center, settings.factors[button])
+			rects[button] = _rect_at(button, center, settings.steps[button])
 		var is_in_the_way := func(button: StringName) -> bool:
 			return not _is_free(button, rects[button])
 		var index := changed.find_custom(is_in_the_way)
@@ -104,8 +116,8 @@ func _use(settings: TouchSettings) -> void:
 		changed.remove_at(index)
 
 
-func _place(button: StringName, center: Vector2, factor: int) -> bool:
-	var rect := _rect_at(button, center, factor)
+func _place(button: StringName, center: Vector2, step: int) -> bool:
+	var rect := _rect_at(button, center, step)
 	if not _is_free(button, rect):
 		return false
 	rects[button] = rect
@@ -114,8 +126,8 @@ func _place(button: StringName, center: Vector2, factor: int) -> bool:
 
 
 ## On whole pixels and inside of the window.
-func _rect_at(button: StringName, center: Vector2, factor: int) -> Rect2i:
-	var size := SIZES[button] * clampi(factor, 1, MAX_FACTOR)
+func _rect_at(button: StringName, center: Vector2, step: int) -> Rect2i:
+	var size := size_of(button, step)
 	var corner := Vector2i((center - size / 2.0).round())
 	return Rect2i(corner.clamp(Vector2i.ZERO, _window.size - size), size)
 
@@ -126,7 +138,9 @@ func _is_free(button: StringName, rect: Rect2i) -> bool:
 		if other == button or not rect.intersects(rects[other]):
 			continue
 		var distance := Vector2(rect.get_center()).distance_to(rects[other].get_center())
-		var is_round := SIZES[button].x == ROUND_SIZE and SIZES[other].x == ROUND_SIZE
+		var is_round := (
+			button in TouchControls.ROUND_BUTTONS and other in TouchControls.ROUND_BUTTONS
+		)
 		if not is_round or distance < (rect.size.x + rects[other].size.x) / 2.0:
 			return false
 	return true

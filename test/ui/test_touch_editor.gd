@@ -34,13 +34,44 @@ func test_dragging_moves_a_button_and_the_game_gets_nothing() -> void:
 	_touch(_rect(A).get_center(), false)
 
 
-func test_a_tap_changes_between_two_sizes_if_there_is_space() -> void:
-	_tap(_rect(A).get_center())
-	assert_eq(_rect(A).size, Vector2i(24, 24), "B is too near")
+func test_a_tap_gives_the_next_size_that_has_space() -> void:
 	_drag(_rect(A).get_center(), Vector2(-60, -50))
-	for size: int in [48, 24, 48]:
+	for size: int in [32, 40, 48, 24, 32]:
 		_tap(_rect(A).get_center())
 		assert_eq(_rect(A).size, Vector2i(size, size))
+
+
+func test_skips_sizes_without_space() -> void:
+	const L := &"button_l"
+	const PAD := TouchLayout.PAD
+	_main.touch_settings.centers = {PAD: Vector2(0.5, 0.5), L: Vector2(0.5, 0.2)}
+	_main.touch_settings.steps = {PAD: 0, L: 0}
+	_main.arrange(WINDOW)
+	for size: int in [64, 80, 48]:
+		_tap(_rect(PAD).get_center())
+		assert_eq(_rect(PAD).size.x, size, "96 would touch L")
+
+
+func test_every_size_has_art_of_its_own_or_is_double() -> void:
+	for sheets: Array in [
+		[_controls.pads, Vector2i(5, 1), TouchLayout.PAD],
+		[_controls.round_buttons, Vector2i(2, 2), A],
+		[_controls.flat_buttons, Vector2i(4, 2), &"button_l"],
+	]:
+		for step in 4:
+			var art := Vector2i((sheets[0][step] as Texture2D).get_size()) / (sheets[1] as Vector2i)
+			assert_eq(art * (2 if step == 3 else 1), TouchLayout.size_of(sheets[2], step))
+
+
+func test_layouts_of_the_version_before_keep_their_size() -> void:
+	var file := ConfigFile.new()
+	file.set_value(TouchSettings.SECTION, A, Vector3(0.7, 0.4, 2))
+	file.set_value(TouchSettings.SECTION, &"button_l", Vector3(0.3, 0.2, 1))
+	file.save(PATH)
+	_main.free()
+	_start()
+	assert_eq(_rect(A).size, Vector2i(48, 48))
+	assert_eq(_rect(&"button_l").size, Vector2i(48, 16))
 
 
 func test_buttons_stay_in_the_window_and_apart() -> void:
@@ -49,8 +80,8 @@ func test_buttons_stay_in_the_window_and_apart() -> void:
 	var before := _rect(A)
 	_controls.layout().move(A, _rect(TouchLayout.PAD).get_center())
 	assert_eq(_rect(A), before, "the pad is in the way")
-	for button in TouchLayout.SIZES:
-		for i in 3:
+	for button in TouchLayout.BUTTONS:
+		for i in 5:
 			_tap(_rect(button).get_center())
 			_assert_all_apart()
 
@@ -83,7 +114,7 @@ func test_a_moved_button_keeps_its_place_in_other_windows() -> void:
 func test_a_button_without_space_does_not_move_the_others() -> void:
 	var settings := _main.touch_settings
 	settings.centers = {&"button_l": Vector2(0.5, 0.5), A: Vector2(0.1, 0.65)}
-	settings.factors = {&"button_l": 2, A: 1}
+	settings.steps = {&"button_l": 3, A: 0}
 	var first := TouchLayout.new(WINDOW, Rect2i(80, 10, 240, 160)).rects
 	_main.arrange(WINDOW)
 	assert_eq(_rect(&"button_l"), Rect2i(152, 74, 96, 32))
@@ -91,10 +122,12 @@ func test_a_button_without_space_does_not_move_the_others() -> void:
 
 
 func test_a_refused_change_is_not_stored() -> void:
+	_put_b_next_to_a()
 	_tap(_rect(A).get_center())
-	assert_false(FileAccess.file_exists(PATH), "B is too near")
+	assert_eq(_rect(A).size, Vector2i(24, 24), "B is too near")
+	assert_false(FileAccess.file_exists(PATH))
 	_drag(_rect(A).get_center(), Vector2(-40, -60))
-	assert_eq(_main.touch_settings.centers.keys(), [A])
+	assert_eq(_main.touch_settings.centers.keys(), [&"button_b", A])
 
 
 func test_a_key_during_a_drag_keeps_the_change() -> void:
@@ -162,6 +195,13 @@ func test_the_menu_leads_to_it_only_with_a_touch_screen() -> void:
 	assert_true(_editor.visible)
 	_tap(DONE)
 	assert_true(screen.visible, "back in the menu")
+
+
+func _put_b_next_to_a() -> void:
+	var center := Vector2(_rect(A).get_center() - Vector2i(25, 0))
+	_main.touch_settings.centers = {&"button_b": center / Vector2(WINDOW)}
+	_main.touch_settings.steps = {&"button_b": 0}
+	_main.arrange(WINDOW)
 
 
 func _start() -> void:

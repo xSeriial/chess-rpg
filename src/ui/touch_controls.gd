@@ -11,9 +11,10 @@ const FLAT_BUTTONS: Array[StringName] = [
 ]
 const COVERING_ALPHA := 0.5
 
-@export var pad: Texture2D
-@export var round_buttons: Texture2D
-@export var flat_buttons: Texture2D
+## Sheets by size, as in TouchLayout.step_of().
+@export var pads: Array[Texture2D] = []
+@export var round_buttons: Array[Texture2D] = []
+@export var flat_buttons: Array[Texture2D] = []
 
 ## Can be replaced before arrange() is called.
 var settings := TouchSettings.new()
@@ -131,14 +132,19 @@ func _draw() -> void:
 	var direction := PAD_FRAMES.find_custom(
 		func(action: StringName) -> bool: return action and action in pressed
 	)
-	_draw_frame(pad, Vector2i(maxi(direction, 0), 0), TouchLayout.PAD)
+	_draw_frame(TouchLayout.PAD, pads, Vector2i(5, 1), Vector2i(maxi(direction, 0), 0))
 	for i in ROUND_BUTTONS.size():
-		_draw_frame(round_buttons, Vector2i(i, int(ROUND_BUTTONS[i] in pressed)), ROUND_BUTTONS[i])
+		var button := ROUND_BUTTONS[i]
+		_draw_frame(button, round_buttons, Vector2i(2, 2), Vector2i(i, int(button in pressed)))
 	for i in FLAT_BUTTONS.size():
-		_draw_frame(flat_buttons, Vector2i(i, int(FLAT_BUTTONS[i] in pressed)), FLAT_BUTTONS[i])
+		var button := FLAT_BUTTONS[i]
+		_draw_frame(button, flat_buttons, Vector2i(4, 2), Vector2i(i, int(button in pressed)))
 
 
-func _draw_frame(sheet: Texture2D, frame: Vector2i, button: StringName) -> void:
-	var rect := _layout.rects[button]
-	var size := TouchLayout.SIZES[button]
-	draw_texture_rect_region(sheet, rect, Rect2(frame * size, size))
+## grid is the number of columns and rows of the sheets.
+func _draw_frame(
+	button: StringName, sheets: Array[Texture2D], grid: Vector2i, frame: Vector2i
+) -> void:
+	var sheet := sheets[_layout.step_of(button)]
+	var size := Vector2i(sheet.get_size()) / grid
+	draw_texture_rect_region(sheet, _layout.rects[button], Rect2(frame * size, size))

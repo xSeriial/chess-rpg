@@ -25,7 +25,7 @@ godot --path .
 
 The keys and gamepad buttons can be changed with BUTTONS in the start menu.
 
-Touch screens show all buttons beside the picture. TOUCH BUTTONS, the last entry of BUTTONS, moves and resizes them.
+Touch screens show all buttons beside the picture. TOUCH BUTTONS, the last entry of BUTTONS, moves them and gives them four sizes.
 
 ## Test
 ```bash
