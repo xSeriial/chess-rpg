@@ -1978,3 +1978,243 @@ msgstr "CLÁSICO"
 
 msgid "AI DRAFTS"
 msgstr "BOCETOS DE IA"
+
+msgid "My queen? That never happens to me!"
+msgstr "¿Mi dama? ¡Eso nunca me pasa!"
+
+msgid "Even the best can lose a queen."
+msgstr "Hasta los mejores pierden una dama."
+
+msgid "I meant to do that. Really!"
+msgstr "Lo hice a propósito. ¡De verdad!"
+
+msgid "My rook! Did anyone see that?"
+msgstr "¡Mi torre! ¿Lo ha visto alguien?"
+
+msgid "I can beat you without that bishop."
+msgstr "Te gano también sin ese alfil."
+
+msgid "Fine, keep the bishop!"
+msgstr "¡Vale, quédate el alfil!"
+
+msgid "You found that one? Not bad."
+msgstr "¿Has visto eso? No está mal."
+
+msgid "My knight was bored anyway."
+msgstr "Mi caballo ya se aburría."
+
+msgid "Your queen! That is why I am the best."
+msgstr "¡Tu dama! Por eso gano siempre."
+
+msgid "A queen for my collection!"
+msgstr "¡Una dama para mi colección!"
+
+msgid "Your rook. As expected."
+msgstr "Tu torre. Como esperaba."
+
+msgid "Did they not teach you to guard rooks?"
+msgstr "¿No te enseñaron a cuidar las torres?"
+
+msgid "That bishop was too easy."
+msgstr "Ese alfil fue demasiado fácil."
+
+msgid "I saw that three moves ago."
+msgstr "Lo vi hace tres jugadas."
+
+msgid "Your knight needs more lessons."
+msgstr "Tu caballo necesita más clases."
+
+msgid "One knight less. Give up?"
+msgstr "Un caballo menos. ¿Te rindes?"
+
+msgid "The top of my tower breaks!"
+msgstr "¡Se rompe la cima de mi torre!"
+
+msgid "My queen falls, but my walls stand!"
+msgstr "¡Cae mi dama, pero no mis muros!"
+
+msgid "Not my rook! It holds everything up!"
+msgstr "¡Mi torre no! ¡Lo sostiene todo!"
+
+msgid "You broke a wall of my tower!"
+msgstr "¡Has roto un muro de mi torre!"
+
+msgid "Only a window. The tower stands."
+msgstr "Solo una ventana. La torre sigue en pie."
+
+msgid "You chip at my stones, one by one."
+msgstr "Me quitas piedra tras piedra."
+
+msgid "My guard at the gate is gone!"
+msgstr "¡Mi guardia de la puerta ha caído!"
+
+msgid "A crack in the wall. No more!"
+msgstr "Una grieta en el muro. ¡Nada más!"
+
+msgid "Your queen ran into my wall!"
+msgstr "¡Tu dama chocó con mi muro!"
+
+msgid "No queen gets past my tower!"
+msgstr "¡Ninguna dama pasa por mi torre!"
+
+msgid "Your tower was built on sand!"
+msgstr "¡Tu torre estaba hecha sobre arena!"
+
+msgid "There is only one tower here. Mine!"
+msgstr "Aquí solo hay una torre. ¡La mía!"
+
+msgid "Your bishop makes a fine brick."
+msgstr "Tu alfil será un buen ladrillo."
+
+msgid "My gate is closed for bishops!"
+msgstr "¡Mi puerta no se abre a los alfiles!"
+
+msgid "No horse jumps over my wall!"
+msgstr "¡Ningún caballo salta mi muro!"
+
+msgid "Your knight stays in my dungeon."
+msgstr "Tu caballo se queda en mi mazmorra."
+
+msgid "A storm took my queen!"
+msgstr "¡Una tormenta se llevó a mi dama!"
+
+msgid "My flagship is sinking!"
+msgstr "¡Se hunde mi buque insignia!"
+
+msgid "The wave broke my lighthouse!"
+msgstr "¡La ola rompió mi faro!"
+
+msgid "One tower less. The sea stays calm."
+msgstr "Una torre menos. El mar sigue en calma."
+
+msgid "Not my bishop! It saw so far!"
+msgstr "¡Mi alfil no! ¡Veía tan lejos!"
+
+msgid "One of my sails is torn!"
+msgstr "¡Se ha roto una de mis velas!"
+
+msgid "My sea horse swims away."
+msgstr "Mi caballito de mar se va nadando."
+
+msgid "What the tide takes, it brings back."
+msgstr "La marea quita y la marea devuelve."
+
+msgid "Your queen swam out too far!"
+msgstr "¡Tu dama nadó demasiado lejos!"
+
+msgid "I only had to wait for your queen."
+msgstr "Solo tuve que esperar a tu dama."
+
+msgid "The sea wears down every tower."
+msgstr "El mar desgasta todas las torres."
+
+msgid "Your rook went under."
+msgstr "Tu torre se ha hundido."
+
+msgid "Two bishops at sea? Only mine!"
+msgstr "¿Alfiles en el mar? ¡Solo los míos!"
+
+msgid "Your bishop sailed into my net."
+msgstr "Tu alfil navegó hasta mi red."
+
+msgid "Horses should not go into the sea."
+msgstr "Los caballos no deben entrar al mar."
+
+msgid "A fine catch for a quiet day!"
+msgstr "¡Buena pesca para un día tranquilo!"
+
+msgid "My queen melts like snow!"
+msgstr "¡Mi dama se derrite como la nieve!"
+
+msgid "Now it gets cold without my queen."
+msgstr "Sin mi dama hará mucho frío."
+
+msgid "My tower of ice breaks!"
+msgstr "¡Se rompe mi torre de hielo!"
+
+msgid "Rooks are slow in deep snow anyway."
+msgstr "Las torres van lentas en la nieve."
+
+msgid "My bishop slipped on the ice!"
+msgstr "¡Mi alfil resbaló en el hielo!"
+
+msgid "Take it. I ride on without a bishop."
+msgstr "Tómalo. Yo cabalgo sin alfil."
+
+msgid "You caught my knight in the snow?"
+msgstr "¿Has atrapado a mi caballo?"
+
+msgid "Nobody has done that all winter!"
+msgstr "¡Nadie lo hizo en todo el invierno!"
+
+msgid "Your queen is frozen in place!"
+msgstr "¡Tu dama se ha congelado!"
+
+msgid "My riders have found your queen!"
+msgstr "¡Mis jinetes hallaron a tu dama!"
+
+msgid "We rode right over your tower!"
+msgstr "¡Cabalgamos sobre tu torre!"
+
+msgid "An avalanche took your rook."
+msgstr "Un alud se llevó tu torre."
+
+msgid "Your bishop left tracks in the snow."
+msgstr "Tu alfil dejó huellas en la nieve."
+
+msgid "No bishop is as quick as my riders."
+msgstr "Ningún alfil es tan rápido."
+
+msgid "My stable has room for your knight!"
+msgstr "¡Hay sitio en mi establo!"
+
+msgid "You call that riding?"
+msgstr "¿A eso lo llamas cabalgar?"
+
+msgid "Wait, was that my good one?"
+msgstr "Espera, ¿esa era la buena?"
+
+msgid "My queen! Can I have her back? Please?"
+msgstr "¡Mi dama! ¿Me la devuelves? ¿Sí?"
+
+msgid "My castle! I had just tidied it up!"
+msgstr "¡Mi castillo! ¡Lo acababa de ordenar!"
+
+msgid "Whoops! It looked safe there."
+msgstr "¡Uy! Parecía un lugar seguro."
+
+msgid "Oh, the pointy one is gone!"
+msgstr "¡Oh, se fue el de la punta!"
+
+msgid "I always forget that you can do that."
+msgstr "Siempre olvido que puedes hacer eso."
+
+msgid "No, not the horse! I love the horse!"
+msgstr "¡No, el caballo no! ¡Me encanta!"
+
+msgid "Be nice to my horse, okay?"
+msgstr "Cuida bien de mi caballo, ¿vale?"
+
+msgid "I got your queen! Is that good?"
+msgstr "¡Tengo tu dama! ¿Eso es bueno?"
+
+msgid "Wow! I did not plan that at all!"
+msgstr "¡Vaya! ¡No lo había planeado!"
+
+msgid "Ha! Your castle is mine now!"
+msgstr "¡Ja! ¡Tu castillo ahora es mío!"
+
+msgid "Look, I took the big one!"
+msgstr "¡Mira, me llevé la grande!"
+
+msgid "Got one! I am getting better, right?"
+msgstr "¡Uno! Estoy mejorando, ¿verdad?"
+
+msgid "Sorry, friend! I had to take it."
+msgstr "¡Perdona! Tenía que tomarlo."
+
+msgid "Come here, little horse!"
+msgstr "¡Ven aquí, caballito!"
+
+msgid "Now I have more horses than you!"
+msgstr "¡Ahora tengo más caballos que tú!"

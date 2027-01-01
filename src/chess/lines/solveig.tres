@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BattleLines" format=3]
+
+[ext_resource type="Script" path="res://src/chess/battle_lines.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+queen_lost = Array[String](["My queen melts like snow!", "Now it gets cold without my queen."])
+rook_lost = Array[String](["My tower of ice breaks!", "Rooks are slow in deep snow anyway."])
+bishop_lost = Array[String](["My bishop slipped on the ice!", "Take it. I ride on without a bishop."])
+knight_lost = Array[String](["You caught my knight in the snow?", "Nobody has done that all winter!"])
+queen_won = Array[String](["Your queen is frozen in place!", "My riders have found your queen!"])
+rook_won = Array[String](["We rode right over your tower!", "An avalanche took your rook."])
+bishop_won = Array[String](["Your bishop left tracks in the snow.", "No bishop is as quick as my riders."])
+knight_won = Array[String](["My stable has room for your knight!", "You call that riding?"])

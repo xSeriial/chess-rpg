@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BattleLines" format=3]
+
+[ext_resource type="Script" path="res://src/chess/battle_lines.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+queen_lost = Array[String](["The top of my tower breaks!", "My queen falls, but my walls stand!"])
+rook_lost = Array[String](["Not my rook! It holds everything up!", "You broke a wall of my tower!"])
+bishop_lost = Array[String](["Only a window. The tower stands.", "You chip at my stones, one by one."])
+knight_lost = Array[String](["My guard at the gate is gone!", "A crack in the wall. No more!"])
+queen_won = Array[String](["Your queen ran into my wall!", "No queen gets past my tower!"])
+rook_won = Array[String](["Your tower was built on sand!", "There is only one tower here. Mine!"])
+bishop_won = Array[String](["Your bishop makes a fine brick.", "My gate is closed for bishops!"])
+knight_won = Array[String](["No horse jumps over my wall!", "Your knight stays in my dungeon."])

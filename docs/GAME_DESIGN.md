@@ -48,7 +48,7 @@ The game uses its own engine, written in GDScript on top of the rules in `src/ch
 - The player gets white or black at random, unless the opponent has a fixed colour. As black, the player sees the board turned around.
 - The last move is always marked. On their turn, the player looks at earlier positions with L and R.
 - An opponent who is far behind may give up before a move. The chance is almost zero for a missing bishop or knight, and grows with every further piece.
-- Opponents react when they lose or win a piece for free. The lines are in `src/chess/lines.tres`.
+- Opponents react when they lose or win a piece for free. Most share the lines in `src/chess/lines.tres`. Pip, Vera and the leaders have their own ones in `src/chess/lines/`.
 - It runs on every platform without native builds.
 - It can play as weakly as a beginner, make human-like mistakes and be weak against certain openings.
 - It will not reach the strength of Stockfish. If it gets too slow or too weak, its slow parts can move to native code.

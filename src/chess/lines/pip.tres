@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BattleLines" format=3]
+
+[ext_resource type="Script" path="res://src/chess/battle_lines.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+queen_lost = Array[String](["Wait, was that my good one?", "My queen! Can I have her back? Please?"])
+rook_lost = Array[String](["My castle! I had just tidied it up!", "Whoops! It looked safe there."])
+bishop_lost = Array[String](["Oh, the pointy one is gone!", "I always forget that you can do that."])
+knight_lost = Array[String](["No, not the horse! I love the horse!", "Be nice to my horse, okay?"])
+queen_won = Array[String](["I got your queen! Is that good?", "Wow! I did not plan that at all!"])
+rook_won = Array[String](["Ha! Your castle is mine now!", "Look, I took the big one!"])
+bishop_won = Array[String](["Got one! I am getting better, right?", "Sorry, friend! I had to take it."])
+knight_won = Array[String](["Come here, little horse!", "Now I have more horses than you!"])

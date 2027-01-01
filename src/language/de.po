@@ -1978,3 +1978,243 @@ msgstr "KLASSISCH"
 
 msgid "AI DRAFTS"
 msgstr "KI-ENTWÜRFE"
+
+msgid "My queen? That never happens to me!"
+msgstr "Meine Dame? Das passiert mir nie!"
+
+msgid "Even the best can lose a queen."
+msgstr "Auch die Besten verlieren mal eine Dame."
+
+msgid "I meant to do that. Really!"
+msgstr "Das war Absicht. Wirklich!"
+
+msgid "My rook! Did anyone see that?"
+msgstr "Mein Turm! Hat das jemand gesehen?"
+
+msgid "I can beat you without that bishop."
+msgstr "Ich schlage dich auch ohne den Läufer."
+
+msgid "Fine, keep the bishop!"
+msgstr "Na gut, behalt den Läufer!"
+
+msgid "You found that one? Not bad."
+msgstr "Das hast du gesehen? Nicht schlecht."
+
+msgid "My knight was bored anyway."
+msgstr "Meinem Springer war sowieso langweilig."
+
+msgid "Your queen! That is why I am the best."
+msgstr "Deine Dame! Darum bin ich die Nummer eins."
+
+msgid "A queen for my collection!"
+msgstr "Eine Dame für meine Sammlung!"
+
+msgid "Your rook. As expected."
+msgstr "Dein Turm. Wie erwartet."
+
+msgid "Did they not teach you to guard rooks?"
+msgstr "Lernt man nicht, Türme zu decken?"
+
+msgid "That bishop was too easy."
+msgstr "Der Läufer war zu leicht."
+
+msgid "I saw that three moves ago."
+msgstr "Das sah ich schon vor drei Zügen."
+
+msgid "Your knight needs more lessons."
+msgstr "Dein Springer braucht mehr Unterricht."
+
+msgid "One knight less. Give up?"
+msgstr "Ein Springer weniger. Gibst du auf?"
+
+msgid "The top of my tower breaks!"
+msgstr "Die Spitze meines Turms bricht!"
+
+msgid "My queen falls, but my walls stand!"
+msgstr "Meine Dame fällt, doch die Mauern stehen!"
+
+msgid "Not my rook! It holds everything up!"
+msgstr "Nicht mein Turm! Er trägt doch alles!"
+
+msgid "You broke a wall of my tower!"
+msgstr "Du hast eine meiner Mauern zerstört!"
+
+msgid "Only a window. The tower stands."
+msgstr "Nur ein Fenster. Der Turm steht."
+
+msgid "You chip at my stones, one by one."
+msgstr "Du brichst Stein für Stein heraus."
+
+msgid "My guard at the gate is gone!"
+msgstr "Meine Wache am Tor ist weg!"
+
+msgid "A crack in the wall. No more!"
+msgstr "Ein Riss in der Mauer. Mehr nicht!"
+
+msgid "Your queen ran into my wall!"
+msgstr "Deine Dame lief gegen meine Mauer!"
+
+msgid "No queen gets past my tower!"
+msgstr "Keine Dame kommt an meinem Turm vorbei!"
+
+msgid "Your tower was built on sand!"
+msgstr "Dein Turm war auf Sand gebaut!"
+
+msgid "There is only one tower here. Mine!"
+msgstr "Hier steht nur ein Turm. Meiner!"
+
+msgid "Your bishop makes a fine brick."
+msgstr "Dein Läufer gibt einen guten Ziegel ab."
+
+msgid "My gate is closed for bishops!"
+msgstr "Mein Tor ist für Läufer zu!"
+
+msgid "No horse jumps over my wall!"
+msgstr "Kein Pferd springt über meine Mauer!"
+
+msgid "Your knight stays in my dungeon."
+msgstr "Dein Springer bleibt in meinem Kerker."
+
+msgid "A storm took my queen!"
+msgstr "Ein Sturm hat meine Dame geholt!"
+
+msgid "My flagship is sinking!"
+msgstr "Mein Flaggschiff sinkt!"
+
+msgid "The wave broke my lighthouse!"
+msgstr "Die Welle hat meinen Leuchtturm zerstört!"
+
+msgid "One tower less. The sea stays calm."
+msgstr "Ein Turm weniger. Das Meer bleibt ruhig."
+
+msgid "Not my bishop! It saw so far!"
+msgstr "Nicht mein Läufer! Er sah so weit!"
+
+msgid "One of my sails is torn!"
+msgstr "Eines meiner Segel ist gerissen!"
+
+msgid "My sea horse swims away."
+msgstr "Mein Seepferd schwimmt davon."
+
+msgid "What the tide takes, it brings back."
+msgstr "Was die Flut nimmt, bringt sie zurück."
+
+msgid "Your queen swam out too far!"
+msgstr "Deine Dame schwamm zu weit hinaus!"
+
+msgid "I only had to wait for your queen."
+msgstr "Auf deine Dame musste ich nur warten."
+
+msgid "The sea wears down every tower."
+msgstr "Das Meer bricht jeden Turm."
+
+msgid "Your rook went under."
+msgstr "Dein Turm ist untergegangen."
+
+msgid "Two bishops at sea? Only mine!"
+msgstr "Läufer auf See? Nur meine!"
+
+msgid "Your bishop sailed into my net."
+msgstr "Dein Läufer segelte in mein Netz."
+
+msgid "Horses should not go into the sea."
+msgstr "Pferde sollten nicht ins Meer gehen."
+
+msgid "A fine catch for a quiet day!"
+msgstr "Ein guter Fang für einen ruhigen Tag!"
+
+msgid "My queen melts like snow!"
+msgstr "Meine Dame schmilzt wie Schnee!"
+
+msgid "Now it gets cold without my queen."
+msgstr "Ohne meine Dame wird es kalt."
+
+msgid "My tower of ice breaks!"
+msgstr "Mein Turm aus Eis zerbricht!"
+
+msgid "Rooks are slow in deep snow anyway."
+msgstr "Türme sind im Schnee sowieso langsam."
+
+msgid "My bishop slipped on the ice!"
+msgstr "Mein Läufer ist ausgerutscht!"
+
+msgid "Take it. I ride on without a bishop."
+msgstr "Nimm ihn. Ich reite ohne Läufer weiter."
+
+msgid "You caught my knight in the snow?"
+msgstr "Du hast meinen Springer eingeholt?"
+
+msgid "Nobody has done that all winter!"
+msgstr "Das schaffte den ganzen Winter niemand!"
+
+msgid "Your queen is frozen in place!"
+msgstr "Deine Dame ist festgefroren!"
+
+msgid "My riders have found your queen!"
+msgstr "Meine Reiter haben deine Dame gefunden!"
+
+msgid "We rode right over your tower!"
+msgstr "Wir ritten einfach über deinen Turm!"
+
+msgid "An avalanche took your rook."
+msgstr "Eine Lawine hat deinen Turm geholt."
+
+msgid "Your bishop left tracks in the snow."
+msgstr "Dein Läufer ließ Spuren im Schnee."
+
+msgid "No bishop is as quick as my riders."
+msgstr "Kein Läufer ist so schnell wie wir."
+
+msgid "My stable has room for your knight!"
+msgstr "Mein Stall hat Platz für dein Pferd!"
+
+msgid "You call that riding?"
+msgstr "Das nennst du Reiten?"
+
+msgid "Wait, was that my good one?"
+msgstr "Moment, war das meine Gute?"
+
+msgid "My queen! Can I have her back? Please?"
+msgstr "Meine Dame! Krieg ich sie zurück? Bitte?"
+
+msgid "My castle! I had just tidied it up!"
+msgstr "Meine Burg! Ich hatte aufgeräumt!"
+
+msgid "Whoops! It looked safe there."
+msgstr "Hoppla! Da sah er sicher aus."
+
+msgid "Oh, the pointy one is gone!"
+msgstr "Oh, der mit der Spitze ist weg!"
+
+msgid "I always forget that you can do that."
+msgstr "Ich vergesse immer, dass das geht."
+
+msgid "No, not the horse! I love the horse!"
+msgstr "Nein, nicht das Pferd! Das mag ich so!"
+
+msgid "Be nice to my horse, okay?"
+msgstr "Sei nett zu meinem Pferd, ja?"
+
+msgid "I got your queen! Is that good?"
+msgstr "Ich hab deine Dame! Ist das gut?"
+
+msgid "Wow! I did not plan that at all!"
+msgstr "Wow! Das war gar nicht geplant!"
+
+msgid "Ha! Your castle is mine now!"
+msgstr "Ha! Deine Burg gehört jetzt mir!"
+
+msgid "Look, I took the big one!"
+msgstr "Schau, ich hab den Großen!"
+
+msgid "Got one! I am getting better, right?"
+msgstr "Erwischt! Ich werde besser, oder?"
+
+msgid "Sorry, friend! I had to take it."
+msgstr "Tut mir leid! Den musste ich nehmen."
+
+msgid "Come here, little horse!"
+msgstr "Komm her, kleines Pferd!"
+
+msgid "Now I have more horses than you!"
+msgstr "Jetzt hab ich mehr Pferde als du!"

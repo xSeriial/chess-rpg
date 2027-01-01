@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://src/chess/opening.gd" id="2"]
 [ext_resource type="Resource" path="res://src/chess/openings/london_system.tres" id="london_system"]
 [ext_resource type="Resource" path="res://src/chess/openings/sicilian_defence.tres" id="sicilian_defence"]
+[ext_resource type="Resource" path="res://src/chess/lines/vera.tres" id="lines"]
 
 [resource]
 script = ExtResource("1")
@@ -14,3 +15,4 @@ min_thinking_msec = 500
 max_thinking_msec = 2500
 weaknesses = Array[ExtResource("2")]([ExtResource("london_system"), ExtResource("sicilian_defence")])
 weakness_text = "Who told you that I hate this opening?"
+lines = ExtResource("lines")
