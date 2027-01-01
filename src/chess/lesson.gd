@@ -6,7 +6,7 @@ extends CanvasLayer
 ## The lesson is over or was stopped.
 signal finished(is_complete: bool)
 
-enum State { TALKING, WAITING, SLIDING, CHOOSING }
+enum State { TALKING, WAITING, SLIDING, CHOOSING, PROMOTING }
 
 ## A short break before the teacher moves a piece.
 const WAITING_TICKS := 20
@@ -46,6 +46,7 @@ var _interrupted: Dialogue
 
 @onready var _view: BoardView = $Board
 @onready var _status: Label = $Status/Text
+@onready var _promotions: ChoiceList = $Promotions
 @onready var _box: DialogueBox = $DialogueBox
 
 
@@ -67,9 +68,11 @@ func _physics_process(_delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _is_over or _state not in [State.TALKING, State.CHOOSING]:
+	if _state == State.PROMOTING:
+		_choose_promotion(event)
+	elif _is_over or _state not in [State.TALKING, State.CHOOSING]:
 		return
-	if Input.is_action_just_pressed_by_event(&"button_start", event):
+	elif Input.is_action_just_pressed_by_event(&"button_start", event):
 		_ask_to_stop()
 	elif _state == State.CHOOSING:
 		_input.handle(event)
@@ -140,6 +143,27 @@ func _on_slid() -> void:
 
 
 func _on_move_chosen(move: ChessMove) -> void:
+	if _game.legal_moves.any(move.equals):
+		_answer(move)
+	else:
+		# Only a promotion is not legal without a piece.
+		_move = move
+		_state = State.PROMOTING
+		_promotions.open(ChessBattle.PROMOTION_LABELS)
+
+
+func _choose_promotion(event: InputEvent) -> void:
+	if Input.is_action_just_pressed_by_event(&"button_a", event):
+		_promotions.hide()
+		_move.promotion = ChessBoard.PROMOTIONS[_promotions.selected]
+		_answer(_move)
+	elif Input.is_action_just_pressed_by_event(&"button_b", event):
+		_promotions.hide()
+		_state = State.CHOOSING
+
+
+## Plays the move if it is right.
+func _answer(move: ChessMove) -> void:
 	if _puzzle.is_right(_game, _index, move):
 		_play(move)
 		return

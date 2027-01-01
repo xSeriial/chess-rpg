@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" path="res://assets/pieces/classic.png" id="9"]
 [ext_resource type="Texture2D" path="res://assets/ui/board_markers.png" id="10"]
 [ext_resource type="Texture2D" path="res://assets/ui/text_box.png" id="11"]
+[ext_resource type="PackedScene" path="res://src/ui/choice_list.tscn" id="promotions"]
 
 [sub_resource type="Resource" id="intro"]
 script = ExtResource("3")
@@ -91,6 +92,11 @@ offset_bottom = 36.0
 text = "WATCH"
 theme_override_colors/font_color = Color(0.1254902, 0.1254902, 0.21960784, 1)
 theme_override_constants/line_spacing = 8
+
+[node name="Promotions" parent="." instance=ExtResource("promotions")]
+visible = false
+offset_left = 144.0
+offset_top = 64.0
 
 [node name="DialogueBox" parent="." instance=ExtResource("5")]
 layer = 6
