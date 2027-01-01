@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3]
+
+[ext_resource type="Script" path="res://src/items/battle_item.gd" id="item"]
+[ext_resource type="Script" path="res://src/dialogue/dialogue.gd" id="dialogue"]
+
+[sub_resource type="Resource" id="Used"]
+script = ExtResource("dialogue")
+pages = Array[String](["Green squares are yours, and red ones are your opponent's.", "The numbers count the pieces that reach each square."])
+
+[sub_resource type="Resource" id="Useless"]
+script = ExtResource("dialogue")
+pages = Array[String](["You are already wearing the X-RAY GOGGLES."])
+
+[resource]
+script = ExtResource("item")
+effect = 5
+used = SubResource("Used")
+useless = SubResource("Useless")
+name = "X-RAY GOGGLES"
+type = "BATTLE ITEM"
+description = "Show who holds a square."
+price = 50

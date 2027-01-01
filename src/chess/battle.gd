@@ -156,6 +156,7 @@ func _start_move(move: ChessMove) -> void:
 	_state = State.SLIDING
 	_move = move
 	_shown = null
+	_view.has_xray = false
 	_input.last_move = [move.from, move.to]
 	_input.pick(ChessBoard.NO_SQUARE)
 	_view.slide(move)
@@ -216,25 +217,30 @@ func _use(item: BattleItem) -> void:
 			_is_opponent_distracted = true
 		BattleItem.Effect.DOUBLE_COINS:
 			money_factor = 2
+		BattleItem.Effect.XRAY:
+			_view.has_xray = true
 	if item.used:
 		_talk(item.used)
 
 
 func _can_help(item: BattleItem) -> bool:
+	# A move that is already shown does not help again.
+	var can_help := _shown != item
 	match item.effect:
 		BattleItem.Effect.TAKE_BACK:
-			return game.move_count() >= 2
+			can_help = game.move_count() >= 2
 		BattleItem.Effect.THREAT:
 			# In check, passing would lose the king.
-			if _shown == item or game.board.is_check():
-				return false
-			return not game.board.after_passing().legal_moves().is_empty()
+			if game.board.is_check() or game.board.after_passing().legal_moves().is_empty():
+				can_help = false
 		BattleItem.Effect.DISTRACTION:
 			# Some opponents never look at the answer anyway.
-			return not _is_opponent_distracted and opponent.mistake_chance < 100
+			can_help = not _is_opponent_distracted and opponent.mistake_chance < 100
 		BattleItem.Effect.DOUBLE_COINS:
-			return money_factor == 1
-	return _shown != item
+			can_help = money_factor == 1
+		BattleItem.Effect.XRAY:
+			can_help = not _view.has_xray
+	return can_help
 
 
 func _take_back() -> void:

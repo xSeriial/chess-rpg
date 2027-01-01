@@ -1954,3 +1954,18 @@ msgstr "Pulsa L para ver las jugadas de antes y R para volver a avanzar."
 
 msgid "B leads back to the game."
 msgstr "B te devuelve a la partida."
+
+msgid "X-RAY GOGGLES"
+msgstr "GAFAS DE RAYOS X"
+
+msgid "Show who holds a square."
+msgstr "Ven de quién es cada casa."
+
+msgid "Green squares are yours, and red ones are your opponent's."
+msgstr "Las casillas verdes son tuyas y las rojas son de tu rival."
+
+msgid "The numbers count the pieces that reach each square."
+msgstr "Los números cuentan las piezas que llegan a cada casilla."
+
+msgid "You are already wearing the X-RAY GOGGLES."
+msgstr "Ya llevas puestas las GAFAS DE RAYOS X."

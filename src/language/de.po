@@ -1954,3 +1954,18 @@ msgstr "Mit L siehst du die Züge davor, mit R geht es wieder vorwärts."
 
 msgid "B leads back to the game."
 msgstr "B führt zurück zur Partie."
+
+msgid "X-RAY GOGGLES"
+msgstr "RÖNTGENBRILLE"
+
+msgid "Show who holds a square."
+msgstr "Zeigt, wem Felder gehören."
+
+msgid "Green squares are yours, and red ones are your opponent's."
+msgstr "Grüne Felder gehören dir, rote gehören deinem Gegenüber."
+
+msgid "The numbers count the pieces that reach each square."
+msgstr "Die Zahlen zählen die Figuren, die das Feld erreichen."
+
+msgid "You are already wearing the X-RAY GOGGLES."
+msgstr "Du trägst die RÖNTGENBRILLE schon."

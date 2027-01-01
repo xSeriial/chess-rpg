@@ -35,6 +35,7 @@ This is the most important requirement: it must look and feel like a GBA RPG.
   - **Drawback:** takes back the last move of the player and the answer to it.
   - **Hint:** the engine shows the best move.
   - **Spyglass:** shows the biggest threat, which is the best move of the opponent if it were their turn.
+  - **X-ray goggles:** colour each square by who reaches it with more pieces, and show how many. They work until the player moves.
   - **Smelly cheese:** the opponent plays its next move carelessly.
   - **Lucky coin:** a win gives twice the coins.
 

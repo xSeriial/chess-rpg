@@ -136,6 +136,26 @@ func test_same_position_ignores_en_passant_that_nobody_can_play() -> void:
 	)
 
 
+func test_counts_the_pieces_that_reach_a_square() -> void:
+	for case: Array in [
+		["4k3/8/8/3p4/8/8/8/3RK3", "d5", 1, 0, "a rook"],
+		["4k3/8/8/3p4/8/8/3R4/3RK3", "d5", 2, 0, "two rooks in a line"],
+		["4k3/8/8/3p4/8/3B4/8/3RK3", "d5", 0, 0, "a bishop in the way"],
+		["4k3/8/8/3p4/8/3p4/8/3RK3", "d5", 0, 0, "the other side in the way"],
+		["4k3/8/2p5/3p4/4P3/8/6B1/4K3", "d5", 2, 1, "a bishop behind a pawn"],
+		["4k3/8/8/3p4/8/5P2/6B1/4K3", "d5", 0, 0, "a pawn that is not next to it"],
+		["4k3/8/8/8/3p4/3P4/8/4K3", "d4", 0, 0, "a pawn does not take ahead"],
+		["4k3/8/8/3p4/3K4/3R4/8/8", "d5", 1, 0, "nothing goes through a king"],
+		["4k3/8/5n2/3p4/8/2N5/8/4K3", "d5", 1, 1, "knights"],
+		["4k3/8/8/8/8/8/8/4K3", "e7", 0, 1, "an empty square"],
+		["4k3/8/8/8/8/8/8/4K3", "e8", 0, 0, "a king does not defend itself"],
+	]:
+		var board := ChessBoard.from_fen(case[0] + " w - - 0 1")
+		var square := ChessMove.square(case[1])
+		assert_eq(board.count_attackers(square, ChessPiece.Side.WHITE), case[2], case[4])
+		assert_eq(board.count_attackers(square, ChessPiece.Side.BLACK), case[3], case[4])
+
+
 func _perft(board: ChessBoard, depth: int) -> int:
 	var moves := board.legal_moves()
 	if depth == 1:
