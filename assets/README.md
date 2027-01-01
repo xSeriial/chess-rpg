@@ -113,7 +113,7 @@ Each theme has its own tile sheet in `tiles/`, and a map can use several of them
 4. For animated tiles, put the frames side by side and set up the animation of the tile.
 
 ## Drafts by an AI
-`drafts/` has a second version of some art, with the same names and sizes. The player switches between both with ART on the title screen.
+`drafts/` has a second version of every picture, with the same names and sizes. The player switches between both with ART on the title screen.
 
 - **Change a draft:** overwrite its file.
 - **Add a draft:** put a file with the path and the size of the normal one into `drafts/`, such as `drafts/tiles/overworld.png`. Nothing else is needed.
