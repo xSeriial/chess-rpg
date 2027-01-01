@@ -2,7 +2,6 @@ extends LessonTest
 ## Lessons about checkmates, and the positions in them.
 
 const PATTERNS_DIR := "res://src/chess/patterns/"
-const COACH: NpcData = preload("res://src/overworld/npcs/coach.tres")
 
 
 func test_the_player_practises_in_new_positions() -> void:
@@ -74,7 +73,7 @@ func test_another_checkmate_is_played_as_chosen() -> void:
 
 func test_every_pattern_is_taught_and_ends_in_checkmate() -> void:
 	var taught: Array[LessonPlan] = []
-	for choice in COACH.dialogue.choices:
+	for choice in _coach_choices():
 		if choice.lesson:
 			taught.append(choice.lesson)
 			assert_eq(choice.label, choice.lesson.topic().to_upper())

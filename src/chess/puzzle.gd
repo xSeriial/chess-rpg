@@ -3,7 +3,7 @@ extends Resource
 ## A position and the moves of both sides that solve it.
 
 @export var fen := ChessBoard.START_FEN
-## The solution, e.g. "e2e8". Promotions are not possible.
+## The solution, e.g. "e2e8". A promotion ends with the letter of the piece, e.g. "a7a8q".
 @export var moves := ""
 
 

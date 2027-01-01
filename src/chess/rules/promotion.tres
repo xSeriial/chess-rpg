@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="PatternLesson" format=3]
+
+[ext_resource type="Script" path="res://src/chess/pattern_lesson.gd" id="lesson"]
+[ext_resource type="Script" path="res://src/chess/puzzle.gd" id="puzzle"]
+
+[sub_resource type="Resource" id="Shown"]
+script = ExtResource("puzzle")
+fen = "8/P5k1/8/8/8/8/6K1/8 w - - 0 1"
+moves = "a7a8q"
+
+[sub_resource type="Resource" id="Exercise1"]
+script = ExtResource("puzzle")
+fen = "6k1/1P3ppp/8/8/8/8/5PPP/6K1 w - - 0 1"
+moves = "b7b8q"
+
+[sub_resource type="Resource" id="Exercise2"]
+script = ExtResource("puzzle")
+fen = "8/3q1P1k/8/8/8/8/6PP/6K1 w - - 0 1"
+moves = "f7f8n h7g8 f8d7"
+
+[resource]
+script = ExtResource("lesson")
+title = "Pawn Promotion"
+shown = SubResource("Shown")
+comments = Array[String](["Our pawn reaches the last rank and becomes a queen! It can also become a rook, a bishop or a knight."])
+tip = "Nearly always take the queen. But sometimes a knight is better, because it can attack two pieces at once!"
+exercises = Array[ExtResource("puzzle")]([SubResource("Exercise1"), SubResource("Exercise2")])

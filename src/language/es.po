@@ -2236,3 +2236,42 @@ msgstr "¡Lo capturamos como si hubiera avanzado solo una casilla! Nuestro peón
 
 msgid "Only a pawn can do this, and only right after the double step. One move later it is too late!"
 msgstr "Solo puede hacerlo un peón, y únicamente justo después del doble paso. ¡Una jugada más tarde ya no se puede!"
+
+msgid "Castling Move"
+msgstr "Enroque"
+
+msgid "Our king goes two squares to the side, and the rook jumps over it! Nothing may stand between them, and neither may have moved before."
+msgstr "¡Nuestro rey avanza dos casillas hacia un lado, y la torre salta por encima! Entre ellos no puede haber nada, y ninguno de los dos puede haberse movido antes."
+
+msgid "Black castles on the long side. The king may not be in check, and may not pass or reach an attacked square."
+msgstr "Las negras hacen el enroque largo. El rey no puede estar en jaque, ni pasar por una casilla atacada, ni llegar a ella."
+
+msgid "Castle early! Then your king is safe behind its pawns, and your rook joins the game."
+msgstr "¡Enroca pronto! Así tu rey está seguro detrás de sus peones, y tu torre entra en juego."
+
+msgid "Pawn Promotion"
+msgstr "Coronación"
+
+msgid "Our pawn reaches the last rank and becomes a queen! It can also become a rook, a bishop or a knight."
+msgstr "¡Nuestro peón llega a la última fila y se convierte en dama! También puede ser torre, alfil o caballo."
+
+msgid "Nearly always take the queen. But sometimes a knight is better, because it can attack two pieces at once!"
+msgstr "Elige casi siempre la dama. Pero a veces es mejor un caballo, ¡porque puede atacar dos piezas a la vez!"
+
+msgid "CASTLING MOVE"
+msgstr "ENROQUE"
+
+msgid "PAWN PROMOTION"
+msgstr "CORONACIÓN"
+
+msgid "CHECKMATES"
+msgstr "MATES"
+
+msgid "SPECIAL MOVES"
+msgstr "JUGADAS ESPECIALES"
+
+msgid "Which checkmate do you want to practise?"
+msgstr "¿Qué mate quieres practicar?"
+
+msgid "Which special move do you want to practise?"
+msgstr "¿Qué jugada especial quieres practicar?"
