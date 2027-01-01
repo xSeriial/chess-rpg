@@ -2,6 +2,8 @@
 extends BattleTest
 ## Helpers for lessons, played with real button presses.
 
+const COACH: NpcData = preload("res://src/overworld/npcs/coach.tres")
+
 var _lesson: ChessLesson
 
 
@@ -66,6 +68,15 @@ func _page(page: int) -> String:
 
 func _uci(index: int) -> String:
 	return _lesson.lesson.example().moves.split(" ")[index]
+
+
+## Of all menus of the coach.
+func _coach_choices() -> Array[DialogueChoice]:
+	var choices := COACH.dialogue.choices.duplicate()
+	for choice in COACH.dialogue.choices:
+		if choice.next:
+			choices.append_array(choice.next.choices)
+	return choices
 
 
 func _lesson_status() -> String:

@@ -3,7 +3,6 @@ extends LessonTest
 
 const RULES_DIR := "res://src/chess/rules/"
 const EN_PASSANT := RULES_DIR + "en_passant"
-const COACH: NpcData = preload("res://src/overworld/npcs/coach.tres")
 
 
 func test_the_player_captures_en_passant() -> void:
@@ -44,9 +43,85 @@ func test_every_position_ends_with_en_passant_right_after_the_double_step() -> v
 		assert_eq(game.board.kind_at(moves[-2].to), ChessPiece.Kind.NONE, "the pawn is gone")
 
 
+func test_the_player_castles_on_both_sides() -> void:
+	_start_lesson(RULES_DIR + "castling")
+	_watch()
+	_play_uci("e1g1")
+	assert_eq(_view.board.kind_at(ChessMove.square("f1")), ChessPiece.Kind.ROOK)
+	_let_the_teacher_move()
+	_close_text()
+	_close_text()
+	_play_uci("e1c1")
+	assert_eq(_view.board.kind_at(ChessMove.square("d1")), ChessPiece.Kind.ROOK)
+	_close_text()
+	_close_text()
+	_press_on("e1")
+	assert_does_not_have(_view.targets, ChessMove.square("g1"), "f1 is attacked")
+	_press_on("c1")
+	simulate(_lesson, SLIDE, 0.0, true)
+	_close_text()
+	assert_signal_emitted_with_parameters(_lesson, "finished", [true])
+
+
+func test_the_player_chooses_the_piece_of_a_promotion() -> void:
+	var promotions := _start_promotion()
+	_promote("a7", "a8", 0)
+	assert_eq(_view.board.kind_at(ChessMove.square("a8")), ChessPiece.Kind.QUEEN)
+	_close_text()
+	_close_text()
+	_promote("b7", "b8", 1)
+	assert_eq(_view.board.kind_at(ChessMove.square("b8")), ChessPiece.Kind.ROOK, "also mate")
+	_close_text()
+	_close_text()
+	_promote("f7", "f8", 0)
+	assert_true(_box.visible, "a queen does not win the other one")
+	assert_eq(_view.board.kind_at(ChessMove.square("f8")), ChessPiece.Kind.NONE)
+	_close_text()
+	assert_eq(_view.highlights, _squares("f7"))
+	_press_on("f8")
+	_choose(3)
+	_let_the_teacher_move()
+	_play_uci("f8d7")
+	assert_false(promotions.visible)
+	_close_text()
+	assert_signal_emitted_with_parameters(_lesson, "finished", [true])
+
+
+func test_b_cancels_a_promotion() -> void:
+	var promotions := _start_promotion()
+	_press_on("a7")
+	_press_on("a8")
+	assert_true(promotions.visible)
+	_press(&"button_b")
+	assert_false(promotions.visible)
+	assert_false(_box.visible)
+	assert_eq(_view.targets, _squares("a8"), "the pawn is still picked")
+
+
 func test_the_coach_teaches_every_rule() -> void:
-	var taught := COACH.dialogue.choices.map(func(c: DialogueChoice) -> LessonPlan: return c.lesson)
+	var taught := _coach_choices().map(func(c: DialogueChoice) -> LessonPlan: return c.lesson)
 	for file in ResourceLoader.list_directory(RULES_DIR):
 		var plan: PatternLesson = load(RULES_DIR + file)
 		assert_has(taught, plan, file)
 		assert_eq(plan.comments.size(), plan.example().solution().size(), file)
+
+
+## Skips to the first turn of the player.
+func _start_promotion() -> ChoiceList:
+	_start_lesson(RULES_DIR + "promotion")
+	_watch()
+	return _lesson.get_node("Promotions")
+
+
+func _promote(from: String, to: String, index: int) -> void:
+	_press_on(from)
+	_press_on(to)
+	_choose(index)
+
+
+func _choose(index: int) -> void:
+	assert_true((_lesson.get_node("Promotions") as ChoiceList).visible)
+	for i in index:
+		_press(&"pad_down")
+	_press(&"button_a")
+	simulate(_lesson, SLIDE, 0.0, true)

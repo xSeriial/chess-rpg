@@ -8,7 +8,9 @@
 [ext_resource type="Resource" path="res://src/chess/patterns/ladder_mate.tres" id="ladder_mate"]
 [ext_resource type="Resource" path="res://src/chess/patterns/smothered_mate.tres" id="smothered_mate"]
 [ext_resource type="Resource" path="res://src/chess/patterns/scholars_mate.tres" id="scholars_mate"]
+[ext_resource type="Resource" path="res://src/chess/rules/castling.tres" id="castling"]
 [ext_resource type="Resource" path="res://src/chess/rules/en_passant.tres" id="en_passant"]
+[ext_resource type="Resource" path="res://src/chess/rules/promotion.tres" id="promotion"]
 
 [sub_resource type="Resource" id="back_rank_mate_choice"]
 script = ExtResource("choice")
@@ -30,19 +32,49 @@ script = ExtResource("choice")
 label = "SCHOLAR'S MATE"
 lesson = ExtResource("scholars_mate")
 
+[sub_resource type="Resource" id="castling_choice"]
+script = ExtResource("choice")
+label = "CASTLING MOVE"
+lesson = ExtResource("castling")
+
 [sub_resource type="Resource" id="en_passant_choice"]
 script = ExtResource("choice")
 label = "EN PASSANT CAPTURE"
 lesson = ExtResource("en_passant")
 
+[sub_resource type="Resource" id="promotion_choice"]
+script = ExtResource("choice")
+label = "PAWN PROMOTION"
+lesson = ExtResource("promotion")
+
 [sub_resource type="Resource" id="later"]
 script = ExtResource("choice")
 label = "NOT NOW"
 
+[sub_resource type="Resource" id="Checkmates"]
+script = ExtResource("dialogue")
+pages = Array[String](["Which checkmate do you want to practise?"])
+choices = Array[ExtResource("choice")]([SubResource("back_rank_mate_choice"), SubResource("ladder_mate_choice"), SubResource("smothered_mate_choice"), SubResource("scholars_mate_choice"), SubResource("later")])
+
+[sub_resource type="Resource" id="SpecialMoves"]
+script = ExtResource("dialogue")
+pages = Array[String](["Which special move do you want to practise?"])
+choices = Array[ExtResource("choice")]([SubResource("castling_choice"), SubResource("en_passant_choice"), SubResource("promotion_choice"), SubResource("later")])
+
+[sub_resource type="Resource" id="checkmates_choice"]
+script = ExtResource("choice")
+label = "CHECKMATES"
+next = SubResource("Checkmates")
+
+[sub_resource type="Resource" id="special_moves_choice"]
+script = ExtResource("choice")
+label = "SPECIAL MOVES"
+next = SubResource("SpecialMoves")
+
 [sub_resource type="Resource" id="Dialogue"]
 script = ExtResource("dialogue")
 pages = Array[String](["I am the coach. A game is only won with checkmate!", "What do you want to practise?"])
-choices = Array[ExtResource("choice")]([SubResource("back_rank_mate_choice"), SubResource("ladder_mate_choice"), SubResource("smothered_mate_choice"), SubResource("scholars_mate_choice"), SubResource("en_passant_choice"), SubResource("later")])
+choices = Array[ExtResource("choice")]([SubResource("checkmates_choice"), SubResource("special_moves_choice"), SubResource("later")])
 
 [resource]
 script = ExtResource("npc")

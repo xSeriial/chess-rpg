@@ -2236,3 +2236,42 @@ msgstr "Wir schlagen ihn, als wäre er nur ein Feld gezogen! Unser Bauer zieht h
 
 msgid "Only a pawn can do this, and only right after the double step. One move later it is too late!"
 msgstr "Das kann nur ein Bauer, und nur direkt nach dem Doppelschritt. Einen Zug später ist es zu spät!"
+
+msgid "Castling Move"
+msgstr "Rochade"
+
+msgid "Our king goes two squares to the side, and the rook jumps over it! Nothing may stand between them, and neither may have moved before."
+msgstr "Unser König zieht zwei Felder zur Seite, und der Turm springt über ihn! Dazwischen darf nichts stehen, und beide dürfen noch nicht gezogen haben."
+
+msgid "Black castles on the long side. The king may not be in check, and may not pass or reach an attacked square."
+msgstr "Schwarz rochiert auf der langen Seite. Der König darf nicht im Schach stehen und über kein angegriffenes Feld ziehen, auch nicht dorthin."
+
+msgid "Castle early! Then your king is safe behind its pawns, and your rook joins the game."
+msgstr "Rochiere früh! Dann steht dein König sicher hinter seinen Bauern, und dein Turm spielt mit."
+
+msgid "Pawn Promotion"
+msgstr "Bauernumwandlung"
+
+msgid "Our pawn reaches the last rank and becomes a queen! It can also become a rook, a bishop or a knight."
+msgstr "Unser Bauer erreicht die letzte Reihe und wird zur Dame! Er kann auch ein Turm, ein Läufer oder ein Springer werden."
+
+msgid "Nearly always take the queen. But sometimes a knight is better, because it can attack two pieces at once!"
+msgstr "Nimm fast immer die Dame. Aber manchmal ist ein Springer besser, weil er zwei Figuren auf einmal angreifen kann!"
+
+msgid "CASTLING MOVE"
+msgstr "ROCHADE"
+
+msgid "PAWN PROMOTION"
+msgstr "BAUERNUMWANDLUNG"
+
+msgid "CHECKMATES"
+msgstr "MATTBILDER"
+
+msgid "SPECIAL MOVES"
+msgstr "BESONDERE ZÜGE"
+
+msgid "Which checkmate do you want to practise?"
+msgstr "Welches Matt willst du üben?"
+
+msgid "Which special move do you want to practise?"
+msgstr "Welchen besonderen Zug willst du üben?"

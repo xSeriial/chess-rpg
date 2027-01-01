@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="PatternLesson" format=3]
+
+[ext_resource type="Script" path="res://src/chess/pattern_lesson.gd" id="lesson"]
+[ext_resource type="Script" path="res://src/chess/puzzle.gd" id="puzzle"]
+
+[sub_resource type="Resource" id="Shown"]
+script = ExtResource("puzzle")
+fen = "r3k3/ppp2ppp/8/8/8/8/PPP2PPP/4K2R w Kq - 0 1"
+moves = "e1g1 e8c8"
+
+[sub_resource type="Resource" id="Exercise1"]
+script = ExtResource("puzzle")
+fen = "4k3/ppp2ppp/8/8/8/8/PPP2PPP/R3K3 w Q - 0 1"
+moves = "e1c1"
+
+[sub_resource type="Resource" id="Exercise2"]
+script = ExtResource("puzzle")
+fen = "4k3/pp3ppp/8/8/2b5/8/PP3PPP/R3K2R w KQ - 0 1"
+moves = "e1c1"
+
+[resource]
+script = ExtResource("lesson")
+title = "Castling Move"
+shown = SubResource("Shown")
+comments = Array[String](["Our king goes two squares to the side, and the rook jumps over it! Nothing may stand between them, and neither may have moved before.", "Black castles on the long side. The king may not be in check, and may not pass or reach an attacked square."])
+tip = "Castle early! Then your king is safe behind its pawns, and your rook joins the game."
+exercises = Array[ExtResource("puzzle")]([SubResource("Exercise1"), SubResource("Exercise2")])
