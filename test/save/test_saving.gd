@@ -101,6 +101,7 @@ func _open_game() -> void:
 	_main = load("res://src/main/main.tscn").instantiate()
 	_main.save_file = _file
 	_main.language = GameLanguage.new("user://no_such_folder/settings.cfg")
+	_main.art = ArtStyle.new("user://no_such_folder/settings.cfg")
 	add_child_autofree(_main)
 	_screen = _main.get_node("Picture/Screen")
 

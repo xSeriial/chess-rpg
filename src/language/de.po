@@ -1969,3 +1969,12 @@ msgstr "Die Zahlen zählen die Figuren, die das Feld erreichen."
 
 msgid "You are already wearing the X-RAY GOGGLES."
 msgstr "Du trägst die RÖNTGENBRILLE schon."
+
+msgid "ART"
+msgstr "GRAFIK"
+
+msgid "CLASSIC"
+msgstr "KLASSISCH"
+
+msgid "AI DRAFTS"
+msgstr "KI-ENTWÜRFE"

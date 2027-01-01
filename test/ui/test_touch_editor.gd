@@ -208,6 +208,7 @@ func _start() -> void:
 	_main = load(SCENE).instantiate()
 	_main.save_file = SaveFile.new("user://no_save.json")
 	_main.language = GameLanguage.new("user://no_such_folder/settings.cfg")
+	_main.art = ArtStyle.new("user://no_such_folder/settings.cfg")
 	_main.buttons = ButtonSettings.new("user://no_such_folder/settings.cfg")
 	_main.touch_settings = TouchSettings.new(PATH)
 	add_child_autofree(_main)

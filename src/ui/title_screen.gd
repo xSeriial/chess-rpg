@@ -1,12 +1,14 @@
 class_name TitleScreen
 extends Control
-## First screen of the game. Start opens a menu, where the player also picks the language.
+## First screen of the game. Start opens a menu, where the player also picks the language and
+## the art.
 
 signal start_pressed(is_continued: bool)
 
 const CONTINUE := "CONTINUE"
 const NEW_GAME := "NEW GAME"
 const LANGUAGE := "LANGUAGE"
+const ART := "ART"
 ## The menu is in the middle of the space below the logo.
 const LOGO_BOTTOM := 64
 
@@ -14,9 +16,12 @@ const LOGO_BOTTOM := 64
 var has_save := false
 ## Can be replaced before the screen is used.
 var language := GameLanguage.new()
+## Can be replaced before the screen is used.
+var art := ArtStyle.new()
 
 var _entries: Array[String] = []
-var _is_picking_language := false
+## The entry whose choices are open: LANGUAGE, ART or nothing.
+var _setting := ""
 
 @onready var _press_start: Label = $PressStart
 @onready var _list: ChoiceList = $List
@@ -32,35 +37,41 @@ func _unhandled_input(event: InputEvent) -> void:
 	):
 		_confirm()
 	elif Input.is_action_just_pressed_by_event(&"button_b", event):
-		if _is_picking_language:
-			_open_menu(LANGUAGE)
+		if _setting:
+			_open_menu(_setting)
 		else:
 			_list.hide()
 
 
 func _confirm() -> void:
-	if _is_picking_language:
-		language.choose(GameLanguage.NAMES.keys()[_list.selected])
-		_open_menu(LANGUAGE)
-	elif _entries[_list.selected] == LANGUAGE:
-		_open_languages()
+	var entry := _setting if _setting else _entries[_list.selected]
+	if _setting:
+		if entry == LANGUAGE:
+			language.choose(GameLanguage.NAMES.keys()[_list.selected])
+		else:
+			art.choose(ArtStyle.NAMES.keys()[_list.selected])
+		_open_menu(entry)
+	elif entry == LANGUAGE:
+		_open_setting(entry, GameLanguage.NAMES, language.current())
+	elif entry == ART:
+		_open_setting(entry, ArtStyle.NAMES, art.current())
 	else:
 		# The screen may still be there for a moment.
 		set_process_unhandled_input(false)
-		start_pressed.emit(_entries[_list.selected] == CONTINUE)
+		start_pressed.emit(entry == CONTINUE)
 
 
 func _open_menu(selected := "") -> void:
-	_is_picking_language = false
-	_entries = [NEW_GAME, LANGUAGE]
+	_setting = ""
+	_entries = [NEW_GAME, LANGUAGE, ART]
 	if has_save:
 		_entries.push_front(CONTINUE)
 	_open_list(_entries, maxi(0, _entries.find(selected)))
 
 
-func _open_languages() -> void:
-	_is_picking_language = true
-	_open_list(GameLanguage.NAMES.values(), GameLanguage.NAMES.keys().find(language.current()))
+func _open_setting(entry: String, names: Dictionary[String, String], current: String) -> void:
+	_setting = entry
+	_open_list(names.values(), names.keys().find(current))
 
 
 func _open_list(labels: Array[String], selected: int) -> void:

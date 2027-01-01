@@ -10,6 +10,8 @@ var save_file := SaveFile.new()
 ## Can be replaced before the game enters the tree.
 var language := GameLanguage.new()
 ## Can be replaced before the game enters the tree.
+var art := ArtStyle.new()
+## Can be replaced before the game enters the tree.
 var buttons := ButtonSettings.new()
 ## Can be replaced before the game enters the tree.
 var touch_settings := TouchSettings.new()
@@ -23,10 +25,12 @@ var touch_settings := TouchSettings.new()
 
 func _ready() -> void:
 	language.restore()
+	art.restore()
 	buttons.restore()
 	touch_settings.restore()
 	_touch.settings = touch_settings
 	_title.language = language
+	_title.art = art
 	_title.has_save = save_file.exists()
 	_title.start_pressed.connect(_on_start_pressed, CONNECT_ONE_SHOT)
 	get_window().size_changed.connect(_on_size_changed)

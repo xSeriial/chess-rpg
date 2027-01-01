@@ -6,6 +6,7 @@ const SETTINGS := "user://test_title_settings.cfg"
 
 func after_each() -> void:
 	TranslationServer.set_locale("en")
+	ArtStyle.new(SETTINGS).choose(ArtStyle.NORMAL)
 	DirAccess.remove_absolute(SETTINGS)
 
 
@@ -23,7 +24,7 @@ func test_press_start_blinks() -> void:
 
 func test_the_menu_starts_a_new_game() -> void:
 	var screen := _open(false)
-	assert_eq(_labels(screen), "NEW GAME\nLANGUAGE")
+	assert_eq(_labels(screen), "NEW GAME\nLANGUAGE\nART")
 	_press(&"button_a")
 	assert_signal_emitted_with_parameters(screen, "start_pressed", [false])
 	_press(&"button_a")
@@ -32,7 +33,7 @@ func test_the_menu_starts_a_new_game() -> void:
 
 func test_the_menu_continues_a_saved_game() -> void:
 	var screen := _open(true)
-	assert_eq(_labels(screen), "CONTINUE\nNEW GAME\nLANGUAGE")
+	assert_eq(_labels(screen), "CONTINUE\nNEW GAME\nLANGUAGE\nART")
 	_press(&"button_start")
 	assert_signal_emitted_with_parameters(screen, "start_pressed", [true])
 
@@ -45,11 +46,29 @@ func test_the_menu_changes_the_language() -> void:
 	assert_eq(_labels(screen), "ENGLISH\nDEUTSCH\nESPAÑOL")
 	list.select(1)
 	_press(&"button_a")
-	assert_eq(_labels(screen), "WEITER\nNEUES SPIEL\nSPRACHE")
+	assert_eq(_labels(screen), "WEITER\nNEUES SPIEL\nSPRACHE\nGRAFIK")
 	assert_eq(list.selected, 2, "stays on the language")
 	assert_eq(screen.tr("PRESS START"), "START DRÜCKEN")
 	_press(&"button_a")
 	assert_eq(list.selected, 1, "the current language")
+	assert_signal_not_emitted(screen, "start_pressed")
+
+
+func test_the_menu_changes_the_art() -> void:
+	var screen := _open(false)
+	var list: ChoiceList = screen.get_node("List")
+	list.select(2)
+	_press(&"button_a")
+	assert_eq(_labels(screen), "CLASSIC\nAI DRAFTS")
+	assert_eq(list.selected, 0, "the art at first")
+	list.select(1)
+	_press(&"button_a")
+	assert_eq(screen.art.current(), ArtStyle.DRAFTS)
+	assert_eq(list.selected, 2, "stays on the art")
+	_press(&"button_a")
+	assert_eq(list.selected, 1, "the current art")
+	_press(&"button_b")
+	assert_eq(list.selected, 2)
 	assert_signal_not_emitted(screen, "start_pressed")
 
 
@@ -60,7 +79,7 @@ func test_b_leaves_the_languages_and_the_menu() -> void:
 	_press(&"button_a")
 	list.select(2)
 	_press(&"button_b")
-	assert_eq(_labels(screen), "NEW GAME\nLANGUAGE", "nothing changed")
+	assert_eq(_labels(screen), "NEW GAME\nLANGUAGE\nART", "nothing changed")
 	_press(&"button_b")
 	assert_false(list.visible)
 
@@ -86,6 +105,7 @@ func test_uses_the_pixel_font() -> void:
 func test_web_updates_reload_the_page_only_on_the_title_screen() -> void:
 	var main: Main = load("res://src/main/main.tscn").instantiate()
 	main.language = GameLanguage.new(SETTINGS)
+	main.art = ArtStyle.new(SETTINGS)
 	add_child_autofree(main)
 	var updates := main.find_children("*", "WebUpdate", true, false)
 	assert_eq(updates.size(), 1)
@@ -97,6 +117,7 @@ func _open(has_save: bool) -> TitleScreen:
 	var screen: TitleScreen = load(SCENE).instantiate()
 	screen.has_save = has_save
 	screen.language = GameLanguage.new(SETTINGS)
+	screen.art = ArtStyle.new(SETTINGS)
 	add_child_autofree(screen)
 	watch_signals(screen)
 	_press(&"button_start")
