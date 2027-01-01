@@ -1001,8 +1001,8 @@ msgstr "SCHÄFERMATT"
 msgid "I am the coach. A game is only won with checkmate!"
 msgstr "Ich trainiere den Club. Eine Partie gewinnt man nur mit Schachmatt!"
 
-msgid "Which checkmate do you want to practise?"
-msgstr "Welches Matt willst du üben?"
+msgid "What do you want to practise?"
+msgstr "Was willst du üben?"
 
 msgid "FENNA: Nothing bites today. But you look like a good catch!"
 msgstr "FENNA: Heute beißt nichts an. Aber du siehst nach einem guten Fang aus!"
@@ -2218,3 +2218,21 @@ msgstr "Komm her, kleines Pferd!"
 
 msgid "Now I have more horses than you!"
 msgstr "Jetzt hab ich mehr Pferde als du!"
+
+msgid "EN PASSANT CAPTURE"
+msgstr "EN-PASSANT-SCHLAG"
+
+msgid "En Passant Capture"
+msgstr "En-passant-Schlag"
+
+msgid "Our pawn reaches the fifth rank."
+msgstr "Unser Bauer erreicht die fünfte Reihe."
+
+msgid "Black's pawn goes two steps and lands right next to ours."
+msgstr "Der schwarze Bauer zieht zwei Felder und landet direkt neben unserem."
+
+msgid "We take it as if it had gone only one step! Our pawn goes behind it, and Black's pawn is gone."
+msgstr "Wir schlagen ihn, als wäre er nur ein Feld gezogen! Unser Bauer zieht hinter ihn, und der schwarze Bauer ist weg."
+
+msgid "Only a pawn can do this, and only right after the double step. One move later it is too late!"
+msgstr "Das kann nur ein Bauer, und nur direkt nach dem Doppelschritt. Einen Zug später ist es zu spät!"

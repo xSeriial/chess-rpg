@@ -1001,8 +1001,8 @@ msgstr "MATE DEL PASTOR"
 msgid "I am the coach. A game is only won with checkmate!"
 msgstr "Yo entreno al club. ¡Una partida solo se gana con jaque mate!"
 
-msgid "Which checkmate do you want to practise?"
-msgstr "¿Qué mate quieres practicar?"
+msgid "What do you want to practise?"
+msgstr "¿Qué quieres practicar?"
 
 msgid "FENNA: Nothing bites today. But you look like a good catch!"
 msgstr "FENNA: Hoy no pica nada. ¡Pero tú pareces una buena captura!"
@@ -2218,3 +2218,21 @@ msgstr "¡Ven aquí, caballito!"
 
 msgid "Now I have more horses than you!"
 msgstr "¡Ahora tengo más caballos que tú!"
+
+msgid "EN PASSANT CAPTURE"
+msgstr "CAPTURA AL PASO"
+
+msgid "En Passant Capture"
+msgstr "Captura al paso"
+
+msgid "Our pawn reaches the fifth rank."
+msgstr "Nuestro peón llega a la quinta fila."
+
+msgid "Black's pawn goes two steps and lands right next to ours."
+msgstr "El peón negro avanza dos casillas y queda justo al lado del nuestro."
+
+msgid "We take it as if it had gone only one step! Our pawn goes behind it, and Black's pawn is gone."
+msgstr "¡Lo capturamos como si hubiera avanzado solo una casilla! Nuestro peón pasa detrás de él, y el peón negro desaparece."
+
+msgid "Only a pawn can do this, and only right after the double step. One move later it is too late!"
+msgstr "Solo puede hacerlo un peón, y únicamente justo después del doble paso. ¡Una jugada más tarde ya no se puede!"
