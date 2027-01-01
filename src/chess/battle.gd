@@ -5,7 +5,7 @@ extends CanvasLayer
 ## The result was read and the battle can be closed.
 signal finished(player_won: bool)
 
-enum State { CHOOSING, PROMOTING, SLIDING, THINKING, ANALYSING, ENDING, TALKING }
+enum State { CHOOSING, LOOKING_BACK, PROMOTING, SLIDING, THINKING, ANALYSING, ENDING, TALKING }
 
 ## Time to look at the final position before the text box covers a part of it.
 const ENDING_TICKS := 60
@@ -24,7 +24,8 @@ const ANALYST: ChessOpponent = preload("res://src/chess/opponents/analyst.tres")
 @export var insufficient_material: Dialogue
 @export var threefold_repetition: Dialogue
 @export var fifty_move_rule: Dialogue
-## Opens with Start. The first choice opens the items, and another one leads to give_up.
+## Opens with Start. The first choice opens the items, and others explain how to look back and
+## lead to give_up.
 @export var menu: Dialogue
 ## The last choice gives up.
 @export var give_up: Dialogue
@@ -43,6 +44,8 @@ var _player_side := ChessPiece.Side.WHITE
 var _input: BoardInput
 var _move: ChessMove
 var _ticks := 0
+## After how many moves the shown position was, while the player looks back.
+var _shown_moves := 0
 var _is_over := false
 var _has_opponent_given_up := false
 var _is_weakness_told := false
@@ -104,8 +107,39 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif _state == State.CHOOSING:
 		if Input.is_action_just_pressed_by_event(&"button_start", event):
 			_talk(menu)
+		elif Input.is_action_just_pressed_by_event(&"button_l", event):
+			_look_at(game.move_count() - 1)
 		else:
 			_input.handle(event)
+	elif _state == State.LOOKING_BACK:
+		_look_around(event)
+
+
+func _look_around(event: InputEvent) -> void:
+	if Input.is_action_just_pressed_by_event(&"button_l", event):
+		_look_at(_shown_moves - 1)
+	elif Input.is_action_just_pressed_by_event(&"button_r", event):
+		_look_at(_shown_moves + 1)
+	else:
+		for action: StringName in [&"button_a", &"button_b", &"button_start"]:
+			if Input.is_action_just_pressed_by_event(action, event):
+				_look_at(game.move_count())
+
+
+## Shows the position after a number of moves. The last one leads back to the game.
+func _look_at(moves: int) -> void:
+	if moves < 0:
+		return
+	_shown_moves = moves
+	_input.pick(ChessBoard.NO_SQUARE)
+	_view.board = game.board_after(moves)
+	if moves == game.move_count():
+		_state = State.CHOOSING
+		_status.text = _status_text()
+	else:
+		_state = State.LOOKING_BACK
+		_view.highlights = game.squares_of(moves)
+		_status.text = tr("MOVE") + "\n%d/%d" % [moves, game.move_count()]
 
 
 func _on_move_chosen(move: ChessMove) -> void:
@@ -208,7 +242,7 @@ func _take_back() -> void:
 		game.take_back()
 	_shown = null
 	_view.board = game.board
-	_input.last_move = []
+	_input.last_move = game.squares_of(game.move_count())
 	_input.pick(ChessBoard.NO_SQUARE)
 
 

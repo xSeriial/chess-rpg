@@ -9,8 +9,8 @@ var _bag: BattleBag
 func test_the_menu_offers_items_and_giving_up() -> void:
 	_start()
 	_open_menu()
-	assert_eq(_labels(_choices()), "ITEMS\nGIVE UP\nBACK")
-	for i in 2:
+	assert_eq(_labels(_choices()), "ITEMS\nLOOK BACK\nGIVE UP\nBACK")
+	for i in 3:
 		_press(&"pad_down")
 	_press(&"button_a")
 	assert_false(_box.visible)
@@ -41,13 +41,14 @@ func test_drawback_takes_back_the_last_move_and_the_answer() -> void:
 	_start_with([&"drawback"])
 	_play("e2", "e4")
 	var after_one := _battle.game.board
+	var answer := _view.highlights
 	_play("a2", "a3")
 	_use_first()
 	assert_string_contains(_text(), "take back")
 	_close_text()
 	assert_true(after_one.is_same_position(_battle.game.board))
 	assert_eq(_view.board, _battle.game.board)
-	assert_eq(_view.highlights, NONE)
+	assert_eq(_view.highlights, answer, "the last move is marked again")
 	assert_eq(_battle.inventory.count(&"drawback"), 0)
 	_play("d2", "d4")
 	assert_eq(_battle.game.move_count(), 4, "the game goes on")
