@@ -2244,7 +2244,7 @@ msgid "Our king goes two squares to the side, and the rook jumps over it! Nothin
 msgstr "Unser König zieht zwei Felder zur Seite, und der Turm springt über ihn! Dazwischen darf nichts stehen, und beide dürfen noch nicht gezogen haben."
 
 msgid "Black castles on the long side. The king may not be in check, and may not pass or reach an attacked square."
-msgstr "Schwarz rochiert auf der langen Seite. Der König darf nicht im Schach stehen und über kein angegriffenes Feld ziehen, auch nicht dorthin."
+msgstr "Schwarz rochiert auf der langen Seite. Der König darf nicht im Schach stehen und kein angegriffenes Feld überqueren oder betreten."
 
 msgid "Castle early! Then your king is safe behind its pawns, and your rook joins the game."
 msgstr "Rochiere früh! Dann steht dein König sicher hinter seinen Bauern, und dein Turm spielt mit."

@@ -2244,7 +2244,7 @@ msgid "Our king goes two squares to the side, and the rook jumps over it! Nothin
 msgstr "¡Nuestro rey avanza dos casillas hacia un lado, y la torre salta por encima! Entre ellos no puede haber nada, y ninguno de los dos puede haberse movido antes."
 
 msgid "Black castles on the long side. The king may not be in check, and may not pass or reach an attacked square."
-msgstr "Las negras enrocan en el lado largo. El rey no puede estar en jaque, ni pasar por una casilla atacada, ni llegar a ella."
+msgstr "Las negras hacen el enroque largo. El rey no puede estar en jaque, ni pasar por una casilla atacada, ni llegar a ella."
 
 msgid "Castle early! Then your king is safe behind its pawns, and your rook joins the game."
 msgstr "¡Enroca pronto! Así tu rey está seguro detrás de sus peones, y tu torre entra en juego."
