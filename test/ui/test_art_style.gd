@@ -23,14 +23,15 @@ func test_every_draft_has_the_size_of_the_normal_art() -> void:
 		assert_eq(_file(ArtStyle.DRAFT_DIR, path).get_size(), _file(ArtStyle.DIR, path).get_size())
 
 
-func test_every_character_has_a_draft_of_its_own() -> void:
-	var pictures := {}
-	for file in ResourceLoader.list_directory(ArtStyle.DIR + "characters"):
-		var path := "characters/" + file
-		assert_has(ArtStyle.drafts(), path)
-		pictures[_file(ArtStyle.DRAFT_DIR, path).get_data()] = path
-	var count := ResourceLoader.list_directory(ArtStyle.DIR + "characters").size()
-	assert_eq(pictures.size(), count, "no two look the same")
+func test_characters_tiles_and_buildings_have_drafts_of_their_own() -> void:
+	var drafts := ArtStyle.drafts()
+	for folder: String in ["characters/", "tiles/", "buildings/"]:
+		var files := ResourceLoader.list_directory(ArtStyle.DIR + folder)
+		var pictures := {}
+		for file in files:
+			assert_has(drafts, folder + file)
+			pictures[_file(ArtStyle.DRAFT_DIR, folder + file).get_data()] = file
+		assert_eq(pictures.size(), files.size(), "no two look the same in " + folder)
 
 
 ## Without a display the engine does not replace textures, so this only looks at the files.
